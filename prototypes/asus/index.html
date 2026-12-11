@@ -1010,6 +1010,7 @@ setInterval(()=>{if($('#obs').classList.contains('open')&&!document.activeElemen
 ['kickoff','corner','a1-broken','a2-dot','a3-nudge','a4-where','a5-copy','a6-fixed','a7-next','b1-compare','b2-preview','b3-phone','b4-lock','e1-rate','e2c-copy','org'].forEach(n=>{const i=new Image();i.src=IMG(n)});
 const baseEl=$('#base');let lastSrc=baseEl.getAttribute('src');
 new MutationObserver(()=>{const n=baseEl.getAttribute('src');if(n!==lastSrc){lastSrc=n;baseEl.classList.remove('swap');void baseEl.offsetWidth;baseEl.classList.add('swap')}}).observe(baseEl,{attributes:true,attributeFilter:['src']});
+{const h=location.hash.slice(1);if(STEPS.includes(h)){S.step=h;}}
 render();
 </script>
 </body>

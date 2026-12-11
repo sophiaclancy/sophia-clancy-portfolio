@@ -162,3 +162,11 @@
 .cs-asus .ax-pf img{width:72px;opacity:.9}
 .cs-asus .ax-pf{grid-template-columns:1fr 72px 1fr}
 .cs-asus .ax-pf p{font-size:15px!important}
+
+/* Prototype-first pass: each moment is a live demo, text stays short */
+.cs-asus .ax-moment{padding-top:8px}
+.cs-asus .ax-moment>.m{margin-bottom:10px}
+.cs-asus .ax-moment>h3{border-top:0!important;padding-top:0!important}
+.cs-asus .ax-demo .device{aspect-ratio:16/10.4;background:#0b0b0d}
+.cs-asus .ax-own{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px!important}
+.cs-asus .ax-g4 .ax-stat p{font-size:13px!important}
