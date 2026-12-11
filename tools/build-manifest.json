@@ -475,6 +475,202 @@
       "out": "assets/fields/clouds.webp",
       "from": 1221446,
       "to": 146884
+    },
+    "assets/asus/aff-final.jpg": {
+      "src": "140966:1796971766792.8013",
+      "used": true,
+      "out": "assets/asus/aff-final.webp",
+      "from": 140966,
+      "to": 79392
+    },
+    "assets/asus/aff-v1.jpg": {
+      "src": "208551:1796971766784.4438",
+      "used": true,
+      "out": "assets/asus/aff-v1.webp",
+      "from": 208551,
+      "to": 104198
+    },
+    "assets/asus/aff-v2.jpg": {
+      "src": "175121:1796971766788.4932",
+      "used": true,
+      "out": "assets/asus/aff-v2.webp",
+      "from": 175121,
+      "to": 89670
+    },
+    "assets/asus/ava-ring.png": {
+      "src": "104664:1796971766869.0671",
+      "used": true,
+      "out": "assets/asus/ava-ring.webp",
+      "from": 104664,
+      "to": 37820
+    },
+    "assets/asus/competitive.jpg": {
+      "src": "202345:1796971766853.3718",
+      "used": true,
+      "out": "assets/asus/competitive.webp",
+      "from": 202345,
+      "to": 106084
+    },
+    "assets/asus/corner.jpg": {
+      "src": "111819:1796971766846.266",
+      "used": true,
+      "out": "assets/asus/corner.webp",
+      "from": 111819,
+      "to": 43200
+    },
+    "assets/asus/flow-hint.jpg": {
+      "src": "163797:1796971766834.4849",
+      "used": true,
+      "out": "assets/asus/flow-hint.webp",
+      "from": 163797,
+      "to": 80674
+    },
+    "assets/asus/hf-a2-dot.png": {
+      "src": "169884:1796971766941.9155",
+      "used": true,
+      "out": "assets/asus/hf-a2-dot.webp",
+      "from": 169884,
+      "to": 36314
+    },
+    "assets/asus/hf-a3-nudge.png": {
+      "src": "194999:1796971766949.5989",
+      "used": true,
+      "out": "assets/asus/hf-a3-nudge.webp",
+      "from": 194999,
+      "to": 38116
+    },
+    "assets/asus/hf-a5-copy.png": {
+      "src": "196736:1796971766956.9812",
+      "used": true,
+      "out": "assets/asus/hf-a5-copy.webp",
+      "from": 196736,
+      "to": 42008
+    },
+    "assets/asus/hf-a7-next.png": {
+      "src": "196886:1796971766963.5918",
+      "used": true,
+      "out": "assets/asus/hf-a7-next.webp",
+      "from": 196886,
+      "to": 39054
+    },
+    "assets/asus/hf-b1-compare.png": {
+      "src": "172741:1796971766912.115",
+      "used": true,
+      "out": "assets/asus/hf-b1-compare.webp",
+      "from": 172741,
+      "to": 46052
+    },
+    "assets/asus/hf-b2-preview.png": {
+      "src": "163855:1796971766920.2979",
+      "used": true,
+      "out": "assets/asus/hf-b2-preview.webp",
+      "from": 163855,
+      "to": 47156
+    },
+    "assets/asus/hf-b3-phone.png": {
+      "src": "140727:1796971766927.2788",
+      "used": true,
+      "out": "assets/asus/hf-b3-phone.webp",
+      "from": 140727,
+      "to": 41944
+    },
+    "assets/asus/hf-b4-lock.png": {
+      "src": "127064:1796971766934.2732",
+      "used": true,
+      "out": "assets/asus/hf-b4-lock.webp",
+      "from": 127064,
+      "to": 38922
+    },
+    "assets/asus/hf-corner.png": {
+      "src": "204303:1796971766890.2417",
+      "used": true,
+      "out": "assets/asus/hf-corner.webp",
+      "from": 204303,
+      "to": 41534
+    },
+    "assets/asus/hf-e1-rate.png": {
+      "src": "179151:1796971766971.5615",
+      "used": true,
+      "out": "assets/asus/hf-e1-rate.webp",
+      "from": 179151,
+      "to": 42610
+    },
+    "assets/asus/hf-e2-reveal.png": {
+      "src": "195919:1796971766982.2336",
+      "used": true,
+      "out": "assets/asus/hf-e2-reveal.webp",
+      "from": 195919,
+      "to": 53506
+    },
+    "assets/asus/hf-e2b-flag.png": {
+      "src": "210410:1796971766990.0195",
+      "used": true,
+      "out": "assets/asus/hf-e2b-flag.webp",
+      "from": 210410,
+      "to": 56350
+    },
+    "assets/asus/hf-kickoff.png": {
+      "src": "202762:1796971766881.061",
+      "used": true,
+      "out": "assets/asus/hf-kickoff.webp",
+      "from": 202762,
+      "to": 52430
+    },
+    "assets/asus/hf-org.png": {
+      "src": "217666:1796971766898.5073",
+      "used": true,
+      "out": "assets/asus/hf-org.webp",
+      "from": 217666,
+      "to": 52678
+    },
+    "assets/asus/midfi.jpg": {
+      "src": "109010:1796971766842.0247",
+      "used": true,
+      "out": "assets/asus/midfi.webp",
+      "from": 109010,
+      "to": 36592
+    },
+    "assets/asus/sb-cmp.jpg": {
+      "src": "224002:1796971766823.3574",
+      "used": true,
+      "out": "assets/asus/sb-cmp.webp",
+      "from": 224002,
+      "to": 111586
+    },
+    "assets/asus/sb-hint.jpg": {
+      "src": "230412:1796971766826.8567",
+      "used": true,
+      "out": "assets/asus/sb-hint.webp",
+      "from": 230412,
+      "to": 118360
+    },
+    "assets/asus/sb-org.jpg": {
+      "src": "221324:1796971766819.5051",
+      "used": true,
+      "out": "assets/asus/sb-org.webp",
+      "from": 221324,
+      "to": 112168
+    },
+    "assets/asus/sb-rev.jpg": {
+      "src": "241106:1796971766830.834",
+      "used": true,
+      "out": "assets/asus/sb-rev.webp",
+      "from": 241106,
+      "to": 117364
+    },
+    "assets/asus/sketch-kylie.jpg": {
+      "src": "131620:1796971766809.4834",
+      "used": true,
+      "out": "assets/asus/sketch-kylie.webp",
+      "from": 131620,
+      "to": 86750
+    },
+    "assets/asus/sketch-vit.jpg": {
+      "src": "223176:1796971766815.309",
+      "used": true,
+      "out": "assets/asus/sketch-vit.webp",
+      "from": 223176,
+      "to": 127808
     }
   },
   "outputs": {
@@ -531,7 +727,8 @@
     "_build/motion-v2.css": "motion-v2.css",
     "_build/mock-next.js": "mock-next.js",
     "_build/mock-next.css": "mock-next.css",
-    "_build/writing.js": "writing.jsx"
+    "_build/writing.js": "writing.jsx",
+    "_build/asus-deck.css": "asus-deck.css"
   },
   "fonts": {
     "vendor/fonts/e8c39833b2.css": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=Space+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap",

@@ -1,0 +1,131 @@
+/* asus-deck.css: ASUS case study components, drawn in the style of the Productive deck.
+   Dark poster panels, gold mono labels, and one accent per agent concept. Layout still follows case-b. */
+.cs-asus{--ax-bg:#141518;--ax-card:#1b1c20;--ax-line:rgba(239,236,228,.1);--ax-ink:#efece4;--ax-soft:rgba(239,236,228,.72);--ax-mute:rgba(239,236,228,.5);
+  --gold:#d3b384;--blue:#6f8cf0;--teal:#2f9a92;--green:#9cc77a;--coral:#e07a5f;--violet:#8a6fd1;--mono:"Fragment Mono",ui-monospace,Menlo,monospace}
+.cs-asus .ax{position:relative;padding:28px;border-radius:16px;background:var(--ax-bg);color:var(--ax-ink);font-family:Figtree,var(--sans),sans-serif}
+.cs-asus .ax p{color:var(--ax-soft);font-size:14.5px;line-height:1.55;margin:0}
+.cs-asus .ax b{font-weight:500;color:var(--ax-ink)}
+.cs-asus .ax .m{display:block;font-family:var(--mono);font-size:11px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--gold))}
+.cs-asus .ax .cap{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-mute)}
+.cs-asus .ax-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--ax-line);font-size:13.5px!important;color:var(--ax-mute)!important}
+.cs-asus .ax-note::before{content:"Why ";font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.cs-asus .ax img{display:block;width:100%;height:auto;border-radius:8px}
+
+/* grids */
+.cs-asus .ax-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cs-asus .ax-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cs-asus .ax-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cs-asus .ax-card{padding:18px;border-radius:12px;background:var(--ax-card);border:1px solid color-mix(in srgb,var(--c,var(--gold)) 34%,transparent)}
+.cs-asus .ax-card b{display:block;margin:8px 0 6px;font-size:16px;line-height:1.3}
+.cs-asus .ax-card .dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--c,var(--gold));vertical-align:1px}
+
+/* numbered steps */
+.cs-asus .ax-steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cs-asus .ax-steps li{padding-top:14px;border-top:2px solid var(--c,var(--gold))}
+.cs-asus .ax-steps b{display:block;margin:6px 0 4px;font-size:15px;line-height:1.3}
+.cs-asus .ax-steps p{font-size:13px!important;line-height:1.45!important}
+
+/* chips */
+.cs-asus .ax-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cs-asus .ax-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--ax-line);font-size:13px;color:var(--ax-ink);background:var(--ax-card)}
+.cs-asus .ax-chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--gold))}
+.cs-asus .ax-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.cs-asus .ax-row>.m{margin-right:6px;color:var(--ax-mute)}
+
+/* big stats with dot grids */
+.cs-asus .ax-stat .n{font-size:56px;line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--c,var(--gold))}
+.cs-asus .ax-stat b{display:block;margin:6px 0 14px;font-size:15px}
+.cs-asus .ax-dots{display:grid;grid-template-columns:repeat(var(--per,19),var(--s,8px));gap:var(--g,4px)}
+.cs-asus .ax-dots i{width:var(--s,8px);height:var(--s,8px);border-radius:50%;background:var(--c,var(--gold))}
+
+/* horizontal bars */
+.cs-asus .ax-hb{display:grid;gap:12px}
+.cs-asus .ax-hb div{display:grid;grid-template-columns:190px minmax(0,1fr) 28px;align-items:center;gap:14px;font-size:14px;color:var(--ax-soft)}
+.cs-asus .ax-hb i{display:block;height:10px;border-radius:0 5px 5px 0;background:var(--c);width:var(--v)}
+.cs-asus .ax-hb b{text-align:right}
+/* vertical bars */
+.cs-asus .ax-vb{display:flex;align-items:flex-end;gap:18px;height:200px;margin-top:18px}
+.cs-asus .ax-vb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.cs-asus .ax-vb em{font-style:normal;font-size:18px;font-weight:500;color:var(--ax-ink)}
+.cs-asus .ax-vb i{display:block;width:100%;max-width:64px;height:var(--v);border-radius:6px 6px 0 0;background:var(--c)}
+.cs-asus .ax-vb span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-mute)}
+
+/* key insights + findings */
+.cs-asus .ax-num{font-family:var(--mono);font-size:22px;line-height:1;color:var(--c,var(--gold))}
+.cs-asus .ax-tag{display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#141518;background:var(--c)}
+.cs-asus .ax-q{margin-top:10px!important;padding-left:12px;border-left:2px solid var(--c,var(--gold));font-style:italic;color:var(--ax-ink)!important}
+
+/* personas */
+.cs-asus .ax-pers{text-align:center}
+.cs-asus .ax-pers img{width:84px!important;height:84px;margin:0 auto 14px;border-radius:50%!important;box-shadow:0 0 0 4px var(--c)}
+.cs-asus .ax-pers .m{margin-bottom:6px}
+.cs-asus .ax-pers b{display:block;font-size:16px}
+.cs-asus .ax-pers small{display:block;margin:4px 0 10px;font-size:12.5px;color:var(--ax-mute)}
+.cs-asus .ax-pers.pri{background:linear-gradient(180deg,rgba(111,140,240,.1),transparent 60%),var(--ax-card)}
+.cs-asus .ax-ava{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
+.cs-asus .ax-ava img{width:150px;border-radius:50%}
+.cs-asus .ax-ava ul{margin:6px 0 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--ax-soft)}
+
+/* journey map */
+.cs-asus .ax-jm{display:grid;grid-template-columns:78px repeat(6,minmax(0,1fr));gap:6px;font-size:11.5px;line-height:1.4}
+.cs-asus .ax-jm .h{padding:8px 6px;border-radius:0 0 8px 8px;border-top:3px solid var(--c);background:var(--ax-card);font-size:12.5px;font-weight:500;color:var(--ax-ink)}
+.cs-asus .ax-jm .h span{display:block;font-family:var(--mono);font-size:10px;color:var(--ax-mute)}
+.cs-asus .ax-jm .l{align-self:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--ax-mute))}
+.cs-asus .ax-jm .c{padding:8px 6px;border-radius:6px;background:var(--ax-card);color:var(--ax-soft)}
+.cs-asus .ax-jm .c.p{background:rgba(156,199,122,.1)}.cs-asus .ax-jm .c.u{background:rgba(224,122,95,.1)}
+.cs-asus .ax-jm .t{padding:6px;border-radius:6px;background:var(--c);color:#141518;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.cs-asus .ax-jm .e{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ax-soft);font-size:11px}
+.cs-asus .ax-jm .e i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* productive friction split */
+.cs-asus .ax-pf{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;gap:20px}
+.cs-asus .ax-pf img{width:96px;border-radius:0}
+.cs-asus .ax-pf div:last-child{text-align:right}
+.cs-asus .ax-pf p{padding:10px 0;border-bottom:1px solid var(--ax-line);color:var(--ax-ink)!important;font-size:15px!important}
+
+/* agent rules */
+.cs-asus .ax-rules div{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--ax-line);font-size:14px;color:var(--ax-soft)}
+.cs-asus .ax-rules em{font-style:normal;color:var(--ax-mute)}
+.cs-asus .ax-prin p{padding:10px 0 10px 18px;border-bottom:1px solid var(--ax-line);color:var(--ax-ink)!important;position:relative}
+.cs-asus .ax-prin p::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* flows: four screens + who owns what */
+.cs-asus .ax-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cs-asus .ax-shots figure{margin:0}
+.cs-asus .ax-shots img{border-radius:6px;box-shadow:0 0 0 1px var(--ax-line)}
+.cs-asus .ax-shots figcaption{margin-top:8px;font-size:12.5px;color:var(--ax-mute)}
+.cs-asus .ax-own{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ax-line)}
+.cs-asus .ax-own p{margin-top:4px!important;color:var(--ax-ink)!important}
+.cs-asus .ax-flowhd{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.cs-asus .ax-flowhd i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cs-asus .ax-flowhd b{font-size:18px}
+.cs-asus .ax-flowhd span{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-mute)}
+
+/* evolution strip */
+.cs-asus .ax-evo{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:start;gap:10px}
+.cs-asus .ax-evo>span{align-self:center;color:var(--ax-mute);text-align:center}
+.cs-asus .ax-evo figure{margin:0}.cs-asus .ax-evo img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.cs-asus .ax-evo figcaption{margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--ax-mute)}
+.cs-asus .ax-evo figcaption b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:400}
+
+/* results table */
+.cs-asus .ax-res{display:grid;grid-template-columns:120px 1fr 1fr;font-size:13.5px;line-height:1.45}
+.cs-asus .ax-res>*{padding:11px 10px 11px 0;border-bottom:1px solid var(--ax-line);color:var(--ax-soft)}
+.cs-asus .ax-res b{color:var(--ax-ink)}
+.cs-asus .ax-res .m{border-bottom-color:var(--ax-line)}
+
+/* hero device matches the demo window */
+.cs-asus .cb-hero .device{aspect-ratio:16/10.4;background:#0b0b0d}
+
+@media (max-width:900px){
+  .cs-asus .ax{padding:18px}
+  .cs-asus .ax-g2,.cs-asus .ax-g3,.cs-asus .ax-g4,.cs-asus .ax-own,.cs-asus .ax-ava,.cs-asus .ax-pf{grid-template-columns:minmax(0,1fr)}
+  .cs-asus .ax-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-asus .ax-jm{overflow-x:auto;grid-template-columns:70px repeat(6,140px)}
+  .cs-asus .ax-hb div{grid-template-columns:120px minmax(0,1fr) 24px}
+  .cs-asus .ax-pf div:last-child{text-align:left}.cs-asus .ax-pf img{margin:0 auto}
+  .cs-asus .ax-res{grid-template-columns:90px 1fr 1fr;font-size:12.5px}
+}
+.cs-asus .ax-jm .t{padding:6px 2px;font-size:9px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-asus .ax-g2>figure img{aspect-ratio:5/6;object-fit:cover;object-position:top}
+@media (max-width:900px){.cs-asus .ax-jm{grid-template-columns:92px repeat(6,140px)}}
