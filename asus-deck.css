@@ -129,3 +129,36 @@
 .cs-asus .ax-jm .t{padding:6px 2px;font-size:9px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-asus .ax-g2>figure img{aspect-ratio:5/6;object-fit:cover;object-position:top}
 @media (max-width:900px){.cs-asus .ax-jm{grid-template-columns:92px repeat(6,140px)}}
+
+/* ===== Subtle pass: same light page as the other case studies. The deck shows up only in
+   mono labels, accent dots, and thin step lines. No dark panels. ===== */
+.cs-asus{--ax-bg:transparent;--ax-card:#fff;--ax-line:rgba(42,37,32,.1);--ax-ink:#2a2520;--ax-soft:rgba(42,37,32,.7);--ax-mute:rgba(42,37,32,.5);
+  --gold:#a07a45;--blue:#4c68cf;--teal:#22807a;--green:#5d8a3c;--coral:#c0583f;--violet:#7256bd}
+.cs-asus .ax{padding:0;border-radius:0;background:none;font-family:inherit}
+.cs-asus .ax-card{border:1px solid var(--ax-line);border-radius:12px;background:#fff}
+.cs-asus .ax-card b{font-size:16px}
+.cs-asus .ax-note{border-top:0;padding-top:0;margin-top:14px}
+.cs-asus .ax-chip{background:#fff;color:var(--ax-soft)}
+.cs-asus .ax-row{margin-top:18px}
+/* media sits in the soft fill frame used across the site */
+.cs-asus .ax-evo,.cs-asus .ax>img,.cs-asus .ax-shots,.cs-asus .ax>.ax-g2:has(>figure){padding:var(--pad,24px);border-radius:12px;background:var(--cb-fill,#f5f4f0)}
+.cs-asus .ax-shots img{box-shadow:0 10px 24px -18px rgba(42,37,32,.45)}
+.cs-asus .ax .cap{color:var(--ax-mute)}
+.cs-asus .ax-own{border-top:0;padding-top:0}
+.cs-asus .ax-flowhd b{font-size:16px}
+/* charts */
+.cs-asus .ax-hb i{height:8px}
+.cs-asus .ax-vb em{font-size:16px}
+/* personas */
+.cs-asus .ax-pers img{box-shadow:0 0 0 3px var(--c)}
+.cs-asus .ax-pers.pri{background:#fff;border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.cs-asus .ax-ava{padding:24px;border:1px solid var(--ax-line);border-radius:12px}
+/* journey map: soft cells, tinted tags */
+.cs-asus .ax-jm .h{background:var(--cb-fill,#f5f4f0);border-top-width:2px}
+.cs-asus .ax-jm .c{background:var(--cb-fill,#f5f4f0)}
+.cs-asus .ax-jm .c.p{background:rgba(93,138,60,.09)}.cs-asus .ax-jm .c.u{background:rgba(192,88,63,.08)}
+.cs-asus .ax-jm .t,.cs-asus .ax-tag{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+/* creator keeps / agent handles */
+.cs-asus .ax-pf img{width:72px;opacity:.9}
+.cs-asus .ax-pf{grid-template-columns:1fr 72px 1fr}
+.cs-asus .ax-pf p{font-size:15px!important}
