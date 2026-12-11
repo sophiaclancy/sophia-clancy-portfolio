@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Productive · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Figtree:wght@500;600&family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#161616;--panel2:#131313;--input:#101010;--line:#2a2a2a;--line2:#3a3a3a;--ink:#f2f0ec;--mute:#8a857e;--mute2:#a09c95;--gold:#cdab82;--gold2:#c9a77d;--paper:#eceae5;--doc:#f7f6f3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050505;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* top bar */
+#bar{position:fixed;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;background:#0f0f0f;border-bottom:1px solid #222;z-index:50}
+#bar .brand{font-family:Figtree;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+#bar .step{font-size:13px;color:var(--mute2);white-space:nowrap}
+#bar .tt{flex:1;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line2);background:#161616;border-radius:8px;padding:8px 14px;font-size:13px;color:var(--ink)}
+.btn:hover{border-color:#555}
+.btn.gold{background:linear-gradient(180deg,#dcc09a,#b8946a);border-color:transparent;color:#1b150e;font-weight:600}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:6px}
+.btn.on{border-color:var(--gold2);background:rgba(201,167,125,.12);color:#f2e6d4}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* stage */
+#wrap{position:fixed;left:0;right:0;top:56px;bottom:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1440px;height:900px;transform-origin:center center;flex:none;overflow:hidden;background:#000}
+#base{image-rendering:auto;position:absolute;left:0;top:0;width:1440px;height:900px;display:block;user-select:none;-webkit-user-drag:none}
+#ov{position:absolute;inset:0}
+.hs{position:absolute;cursor:pointer;border-radius:6px}
+.showhs .hs{outline:2px dashed rgba(255,80,80,.8);background:rgba(255,80,80,.08)}
+.p{position:absolute;overflow:hidden}
+.crop{position:absolute;background-repeat:no-repeat;background-size:1440px 900px}
+
+/* in-canvas replicas */
+.chip{position:absolute;height:28px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#1e1f21;background:var(--paper);border:1px solid #b9b7b3;cursor:pointer}
+.chip.on{background:#1e1f21;color:#fff;border-color:#1e1f21}
+.dim{position:absolute;background:rgba(236,234,229,.86);pointer-events:none;transition:opacity .15s}
+.valfield{position:absolute;left:1205px;top:299px;width:221px;height:32px;border:1px solid var(--line2);border-radius:6px;background:#161616;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden}
+.valfield span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.valfield svg{margin-left:auto;flex:none}
+.valfield.hl{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2)}
+.menu{position:absolute;left:1205px;top:334px;width:221px;background:#1c1c1c;border:1px solid var(--line2);border-radius:8px;padding:4px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.menu div{padding:8px 10px;font-size:12.5px;border-radius:5px;cursor:pointer}
+.menu div:hover{background:#2a2a2a}
+.menu div.cur{color:var(--gold)}
+.status{position:absolute;left:345px;top:668px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mute2)}
+.status b{background:#1e1f21;color:#fff;border-radius:999px;padding:6px 12px;font-weight:500}
+.status b.bad{background:#3a1e1c;color:#f3c3b8}
+.bubble{position:absolute;left:1020px;top:718px;width:146px;height:32px;border-radius:9px;background:var(--gold);color:#14110d;font-size:13.5px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.layerhl{position:absolute;left:10px;width:179px;height:27px;border-radius:6px;background:#282828;color:var(--ink);font-size:13px;display:flex;align-items:center;padding-left:41px}
+
+/* agent-style popovers/panels */
+.pop{position:absolute;min-height:184px;background:#161616;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:14px 14px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.pop .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute2);margin-bottom:10px}
+.pop .num{width:18px;height:18px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:var(--ink)}
+.pop .x{margin-left:auto;background:none;border:0;color:var(--mute2);font-size:16px}
+.pop p{margin:0 0 10px}
+.pop .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pop .link{margin-left:auto;background:none;border:0;text-decoration:underline;color:var(--ink);font-size:13px}
+.face{width:28px;height:28px;min-height:28px;border-radius:8px;background:linear-gradient(180deg,#e9cfa6,#b8946a);display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center}
+.face i{display:inline-block;width:5px;height:10px;border-radius:3px;background:#1b150e;margin:0 1.5px}
+.toast{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:#1c1c1c;border:1px solid var(--line2);border-radius:10px;padding:10px 16px;font-size:13.5px;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:30;display:flex;gap:12px;align-items:center;white-space:nowrap}
+
+/* docs */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding-top:60px}
+.doc{width:720px;max-height:760px;overflow:auto;background:var(--doc);color:#252525;border-radius:6px;padding:52px 64px 48px;font-size:15px;line-height:1.6;position:relative}
+.doc h1{font-family:Figtree;font-size:30px;margin:0 0 4px;color:#1e1f21}
+.doc .meta{font-size:13px;color:#88837c;margin-bottom:22px}
+.doc h2{font-family:Figtree;font-size:17px;margin:22px 0 6px;color:#1e1f21}
+.doc p{margin:0 0 10px}
+.doc ul{margin:0;padding-left:20px}
+.doc .hl{background:#ebe2d3;padding:1px 2px}
+.doc .close{position:absolute;right:18px;top:16px;border:1px solid #cfcac1;background:#fff;border-radius:6px;padding:5px 10px;font-size:12.5px;color:#252525}
+.doc .sw{display:flex;gap:14px}.doc .sw div{font-size:12px;color:#555}.doc .sw i{display:block;width:96px;height:44px;border-radius:4px;border:1px solid #ddd;margin-bottom:4px}
+.doc .rule{background:#efe9df;border-left:3px solid #a27c55;padding:10px 14px;border-radius:4px}
+.doc .ph{display:flex;gap:16px;margin-top:12px}.doc figure{margin:0;font-size:12.5px;color:#555}
+.doc figure div{width:201px;height:125px;border-radius:3px;margin-bottom:6px}
+
+/* sources */
+.srcp{position:absolute;left:310px;top:150px;width:820px;height:545px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);z-index:21}
+
+/* review panel */
+.rv{position:absolute;left:1111px;top:39px;width:329px;height:813px;background:var(--panel2);overflow:auto;padding:12px 14px 30px;font-size:13px}
+.rv h4{margin:6px 0 2px;font-size:15px;font-weight:500}
+.rv .sub{color:var(--mute2);font-size:12.5px;margin-bottom:12px}
+.card{background:#161616;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.card .t{font-weight:600;font-size:13.5px;margin-bottom:9px}
+.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--line2);background:#111;border-radius:6px;padding:6px 0;font-size:12px;font-weight:500}
+.seg button.on{border-color:var(--gold2);background:rgba(201,167,125,.12);color:#f2e6d4}
+.diff{margin-top:10px;border:1px dashed #6b5a44;border-radius:8px;padding:10px}
+.diff .yo{font-size:12px;color:var(--mute2);margin-bottom:6px}.diff .yo b{color:var(--ink);font-weight:500;margin-right:10px}
+.diff p{margin:0 0 9px;line-height:1.45;color:#dcd8d1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 button,.g3 button{border:1px solid var(--line2);background:#111;border-radius:7px;padding:7px 4px;font-size:12px;font-weight:500}
+.g2 button.on,.g3 button.on{border-color:var(--gold2);background:rgba(201,167,125,.12)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.inp{width:100%;background:var(--input);border:1px solid var(--line2);border-radius:7px;padding:8px 10px;font-size:12.5px;outline:none}
+.inp:focus{border-color:var(--gold2)}
+.ok{color:#a9c98d;font-size:12px}
+.hidden-read{border:1px dashed var(--line2);border-radius:10px;padding:12px;color:var(--mute2);display:flex;gap:10px;align-items:center;font-size:12.5px;margin-bottom:12px}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.flagpop{position:absolute;width:300px;z-index:12;min-height:0}
+.flagmark{position:absolute;border:2px dashed var(--gold2);border-radius:3px;pointer-events:none}
+.flagtag{position:absolute;background:var(--gold);color:#14110d;font-size:12px;padding:2px 8px;border-radius:5px;pointer-events:none}
+
+/* decided card */
+.dec{position:absolute;left:228px;top:236px;width:934px;height:540px;background:var(--bg);font-size:13.5px;overflow:auto}
+.pills{display:flex;gap:8px}.pills span{border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:500}
+.pills span.on{border-color:var(--gold2)}
+.pickrow{display:flex;gap:10px;align-items:center}
+.pickrow .pk{width:44px;height:34px;border:1px solid var(--line2);border-radius:6px;background:transparent;font-size:13.5px}
+.pickrow .pk.wide{width:73px}
+.pickrow .pk.on{border-color:var(--gold2);background:rgba(201,167,125,.12)}
+.pickrow input{flex:1;height:34px;background:#101010;border:1px solid var(--line2);border-radius:6px;padding:0 12px;font-size:13.5px;outline:none}
+.pickrow .lock{height:34px;padding:0 14px;border-radius:6px;border:0;background:#6b5a44;color:#f2e6d4;font-size:13.5px}
+.pickrow .lock.ready{background:linear-gradient(180deg,#dcc09a,#b8946a);color:#1b150e;font-weight:600}
+.read{border:1px solid var(--line);background:#161616;border-radius:10px;padding:12px 14px;margin-top:12px}
+.read .h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.read .h b{font-weight:600}.read .h small{color:var(--mute2)}
+.read .big{font-weight:600;font-size:14.5px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#0f0f0f}
+.cols h6{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:var(--mute2);font-weight:500}
+.cols ul{margin:0;padding-left:16px;line-height:1.6}
+.cols li::marker{color:var(--gold)}
+.chipq{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chipq button{border:1px solid var(--line2);background:#111;border-radius:999px;padding:5px 11px;font-size:12.5px}
+.chipq button.on{border-color:var(--gold2);background:rgba(201,167,125,.12)}
+
+/* preview replacements (A/C) */
+.pvw{position:absolute;left:243px;top:295px;width:636px;height:262px;background:#0b0b0b;border-radius:6px;overflow:hidden}
+.pvinfo{position:absolute;left:880px;top:295px;width:268px;height:262px;background:#161616;padding:6px 12px 0;font-size:12.5px;line-height:1.35}
+.pvinfo .t{font-weight:600;font-size:13px}.pvinfo .s{color:var(--mute2);font-size:12px;margin-bottom:6px}
+.pvinfo .r{border-top:1px solid var(--line);padding:6px 0}.pvinfo .r small{display:block;color:var(--mute2);font-size:11px;margin-bottom:2px}
+.pvinfo .gold{color:var(--gold)}
+.phone{position:absolute;left:216px;top:2px;width:204px;height:258px;border-radius:22px;background:var(--paper);border:2px solid #d7d4ce;overflow:hidden;color:#1e1f21}
+.phone .wm{font-family:"Libre Caslon Text",serif;font-size:8px;letter-spacing:.18em;margin:20px 0 0 12px}
+.phone h3{font-family:"Libre Caslon Text",serif;font-size:20px;margin:4px 12px 8px}
+.phone .chs{display:flex;flex-wrap:wrap;gap:4px;margin:0 12px 8px}.phone .chs span{font-size:8.5px;border:1px solid #b9b7b3;padding:3px 6px}.phone .chs span.on{background:#1e1f21;color:#fff}
+.phone .dd{margin:0 12px 8px;border:1px solid #b9b7b3;font-size:9px;padding:5px 7px;display:flex;justify-content:space-between}
+.phone .img{margin:0 12px;height:74px;background:url(img/a1-broken.png) -381px -274px/1440px 900px}
+.phone .nm{font-family:"Libre Caslon Text",serif;font-size:9px;margin:4px 12px 0}
+.note{position:absolute;left:10px;top:10px;font-size:11.5px;color:var(--mute2);background:rgba(0,0,0,.6);padding:4px 8px;border-radius:5px}
+
+/* modal sheets */
+.sheet{position:absolute;inset:0;background:rgba(5,5,5,.78);z-index:40;display:flex;align-items:center;justify-content:center}
+.sheet .box{width:720px;max-height:820px;overflow:auto;background:#121212;border:1px solid #262626;border-radius:16px;padding:36px 40px;font-size:16px;line-height:1.55}
+.sheet h2{font-family:Figtree;font-weight:600;font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sheet .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sheet p{margin:0 0 12px;color:#dedad3}
+.sheet .note2{border:1px solid #2a2a2a;background:#0d0d0d;border-radius:10px;padding:12px 16px;font-size:14px;color:var(--mute2);margin:14px 0}
+.sheet .note2 b{color:var(--ink);font-weight:500}
+.sheet .email{border-left:3px solid var(--gold);background:#181613;padding:12px 16px;border-radius:0 8px 8px 0;margin:6px 0 14px;color:#eee9e0;font-size:15.5px}
+.sheet .email small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.sheet .acts{display:flex;gap:10px;margin-top:20px;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.opts button{border:1px solid var(--line2);background:#161616;border-radius:999px;padding:8px 14px;font-size:14px}
+.opts button.on{border-color:var(--gold2);background:rgba(201,167,125,.14);color:#f2e6d4}
+.scale{display:flex;gap:6px;margin:8px 0 4px}.scale button{width:44px;height:40px;border:1px solid var(--line2);background:#161616;border-radius:8px;font-size:14px}
+.scale button.on{border-color:var(--gold2);background:rgba(201,167,125,.16)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);max-width:var(--w,520px)}
+.q{margin:22px 0 4px;font-weight:500;color:var(--ink)}
+.ta{width:100%;min-height:70px;background:#0d0d0d;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14.5px;outline:none;resize:vertical}
+.ta:focus,.ti:focus{border-color:var(--gold2)}
+.ti{width:100%;background:#0d0d0d;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:14.5px;outline:none}
+.clicktest{position:relative;width:640px;height:400px;background:url(img/corner.png) 0 0/640px 400px;border-radius:8px;cursor:crosshair;margin-top:8px;overflow:hidden}
+.clicktest .patch{position:absolute;left:465px;top:196px;width:175px;height:183px;background:url(img/a1-broken.png) -465px -196px/640px 400px}
+.clicktest i{position:absolute;width:18px;height:18px;border-radius:50%;border:3px solid #ff5a4a;transform:translate(-50%,-50%)}
+.full{position:absolute;inset:0;background:#0b0b0b;z-index:35;overflow:auto}
+
+/* observer */
+#obs{position:fixed;right:12px;top:68px;bottom:12px;width:400px;background:#101010;border:1px solid #2c2c2c;border-radius:12px;z-index:100;display:none;flex-direction:column;font-size:12.5px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#obs.open{display:flex}
+#obs .oh{padding:12px 14px;border-bottom:1px solid #222;display:flex;align-items:center;gap:8px}
+#obs .ob{padding:10px 14px;overflow:auto;flex:1}
+#obs h5{margin:14px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#obs .r{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#obs table{width:100%;border-collapse:collapse}
+#obs td{border-top:1px solid #1f1f1f;padding:5px 4px;vertical-align:top}
+#obs td:last-child{text-align:right;white-space:nowrap}
+#obs .pass{color:#a9c98d}#obs .fail{color:#e79a8a}#obs .na{color:#777}
+#obs .ring{border:1px solid #3a3020;background:#17130d;border-radius:8px;padding:8px;margin-bottom:6px}
+#obs .log{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:#aaa;max-height:180px;overflow:auto;background:#0a0a0a;border-radius:6px;padding:6px}
+#obsbtn{position:fixed;left:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#1a1a1a;border:1px solid #2a2a2a;z-index:60;cursor:pointer;opacity:.5}
+
+/* ===== demo skin ===== */
+html,body{background:radial-gradient(1200px 700px at 50% 0%,#1b1c22 0%,#0b0b0d 55%,#060607 100%)}
+#bar{height:64px;background:transparent;border:0;padding:0 28px;gap:22px}
+#bar .brand{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:-.01em}
+#bar .bf{width:24px;height:24px;min-height:24px;border-radius:7px}#bar .bf i{width:4px;height:9px}
+#chap{flex:1;display:flex;justify-content:center;gap:4px}
+#chap button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;color:#8a857e;transition:all .2s}
+#chap button span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1px solid #3a3a3a;color:#8a857e;transition:all .2s}
+#chap button:hover{color:#e9e5de}
+#chap button.past{color:#bdb7ad}#chap button.past span{background:#2a241c;border-color:#6b5a44;color:#e8d3b5}
+#chap button.on{color:#f2f0ec;background:rgba(255,255,255,.05);border-color:#2f2f2f}#chap button.on span{background:var(--gold);border-color:var(--gold);color:#1b150e}
+.nx{display:flex;align-items:center;gap:8px;border:1px solid #3a3a3a;background:#151515;border-radius:999px;padding:9px 16px 9px 18px;font-size:13.5px;color:#f2f0ec;transition:all .25s}
+.nx:hover{border-color:#6b5a44}
+.nx.glow{background:linear-gradient(180deg,#dcc09a,#b8946a);color:#1b150e;border-color:transparent;font-weight:600}
+#wrap{top:64px;bottom:40px}
+#stage{border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 120px rgba(0,0,0,.7),0 10px 30px rgba(0,0,0,.5)}
+.hs{transition:box-shadow .18s,background .18s}
+.hs:hover{outline:1.5px solid rgba(205,171,130,.5);outline-offset:0;background:rgba(205,171,130,.05)}
+.chip{transition:background .15s,color .15s,transform .12s}.chip:active{transform:scale(.96)}
+.dim{transition:opacity .25s}
+.bubble{box-shadow:0 8px 20px rgba(0,0,0,.45);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.btn,.g2 button,.g3 button,.seg button,.chipq button,.pk{transition:all .15s}
+.endv{background:radial-gradient(700px 500px at 50% 40%,rgba(205,171,130,.10),transparent 70%),#0a0a0b;display:flex;align-items:center;justify-content:center}
+.endin{text-align:center;display:flex;flex-direction:column;align-items:center}
+.endin h2{font-family:Figtree;font-weight:600;font-size:56px;letter-spacing:-.03em;margin:26px 0 6px}
+.endin p{color:var(--mute2);font-size:18px;margin:0}
+.endrow{display:flex;gap:10px;margin-top:34px}.endrow span{display:flex;gap:8px;align-items:center;border:1px solid #2f2f2f;border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;color:#cfcac2}
+.endrow b{width:20px;height:20px;border-radius:50%;background:#2a241c;color:#e8d3b5;display:grid;place-items:center;font-size:11px;font-weight:500}
+#hint-key{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:11.5px;color:#55524d;letter-spacing:.02em}
+@media (max-width:1100px){#bar{height:48px;padding:0 14px;gap:10px}#bar .brand{font-size:0;gap:0}#chap{gap:2px}#chap button{font-size:0;padding:4px;gap:0}#chap button span{font-size:10px}#wrap{top:48px;bottom:12px}.nx{padding:6px 10px 6px 12px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="bar"><span class="brand"><span class="face bf"><i></i><i></i></span>Productive</span><nav id="chap"></nav><button class="nx" data-act="next" id="nextbtn">Next<svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<div id="wrap"><div id="stage"><img id="base" src="img/kickoff.png" alt="Prototype screen"><div id="ov"></div></div></div>
+<div id="obs" hidden></div>
+
+<script>
+/* ============================================================
+   Productive · final user test (hi-fi screens)
+   One task story, six moments. Every moment has one designed
+   friction point; the app logs what the tester did with it.
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG=n=>`img/${n}.png`;
+const DEFAULT_GOALS=['Feels crafted and calm','Credible to commercial developers','Easy to browse by type and location'];
+const LOCS=['Bay Area','Seattle','Portland'];
+const PROJ=[ // name, type, loc, col, row  (grid slot in the build canvas)
+ ['Oak House','Residential','Bay Area',0,0],['Hill Residence','Residential','Seattle',1,0],['Canyon Cabin','Residential','Portland',2,0],
+ ['Harbor Tower','Commercial','Seattle',0,1],['Civic Library','Commercial','Portland',1,1],['Atrium Offices','Commercial','Bay Area',2,1]];
+const STEPS=['kickoff','build','check','decide','sources','review','end'];
+const CHAP={kickoff:'Kickoff',build:'Hint ladder',check:'On her own',decide:'Compare',sources:'Sources',review:'Review'};
+const TASKS={
+ kickoff:{n:1,title:'Set up the Arden Hale project',
+  body:`<p>You’re a freelance web designer. <b>Arden Hale</b>, an architecture studio, hired you to refresh their website.</p>
+  <p>Read their brief, then set up the project with the agent on the right. Keep the goals it pulled out, or rewrite them in your own words. Pick up to 2 skills you’d like to practice on this project, or none.</p>`,
+  notes:['The tabs at the top (Kickoff brief, Brand sheet) open the client’s documents any time.','The “Ask” box isn’t live in this test. If you type in it, we’ll note your question.']},
+ build:{n:2,title:'Fix the location filter',
+  body:`<p>A few weeks later. You’re building the Projects page. The client emails you:</p>
+  <div class="email"><small>From Arden Hale</small>“On the Projects page, when I pick Bay Area and then Seattle, Bay Area turns off. People need to see more than one location at once.”</div>
+  <p>Fix the location filter so visitors can pick more than one location.</p>`,
+  notes:['The page preview works. Click the chips (Bay Area, Seattle, Portland) to test it.','In this prototype only the Location filter’s settings can be changed.','Click “I’m done” in the top bar when it works, or when you’d give up.']},
+ check:{n:3,title:'Fix the type filter',
+  body:`<p>Another email from the client:</p>
+  <div class="email"><small>From Arden Hale</small>“Same thing with the type filter. I pick Residential, then Commercial, and Residential turns off.”</div>
+  <p>Fix the type filter.</p>`,
+  notes:['Work the way you normally would.','Click “I’m done” when it works, or when you’d give up.']},
+ decide:{n:4,title:'Pick a filter layout',
+  body:`<p>The client wants to see one filter layout on Friday. You sketched three. They’re in the Layers panel under <b>Options</b> (Filter A, B and C).</p>
+  <p>Pick the one you’d send to the client.</p>`,
+  notes:['Only layout B has a full live preview. A and C show simpler sketches.','Click “I’m done” once you’ve locked in a pick.']},
+ sources:{n:5,title:'Find the old site file',
+  body:`<p>Your teammate messages you:</p>
+  <div class="email"><small>From your teammate</small>“Hey, do we have the old Arden Hale site file somewhere? I need the old copy.”</div>
+  <p>Find out, then tell us what you’d reply.</p>`,
+  notes:['Click “I’m done” when you know what you’d tell them.']},
+ review:{n:6,title:'Review before the client sees it',
+  body:`<p>It’s Friday, 1 PM. The client sees the Projects page at 2 PM.</p>
+  <p>Review the page against your goals before it goes out. Fix or flag anything you’d want to catch. When you’re happy, save a review summary.</p>`,
+  notes:['You can click anything on the page to flag it.','Phone view isn’t built for this step.']}
+};
+const TOTAL=6;
+
+/* ---------------- state ---------------- */
+let S;
+function fresh(){return{id:'T'+Math.random().toString(36).slice(2,6).toUpperCase(),exp:'',started:Date.now(),step:'kickoff',stepT:{kickoff:{in:0,start:0}},ev:[],
+ goals:[...DEFAULT_GOALS],goalEdits:0,practice:['Front-end logic'],
+ b:{val:0,sel:[],drops:0,wrong:0,ring:false,ringT:null,hint:0,hintOpen:false,popMode:null,fixed:false,by:null,usedHints:false,mode:'learn',hintTimes:[],explain:'',explainSkipped:false,a6:false,valOpen:false,menu:false,asked:false},
+ c:{val:0,sel:[],drops:0,wrong:0,hintOpen:false,popMode:null,fixed:false,by:null,helped:false,t0:null,tFix:null,mode:'learn',menu:false},
+ d:{views:{},ring:false,ringT:null,panel:false,cmp:false,pv:'B',dev:'Desktop',pick:null,why:'',locked:false,askedSugg:false,afterSugg:null,keepWhy:'',goal:null,edit:'',lockCount:0,undo:0,opened:[]},
+ s:{open:false,access:false,dupes:null,labels:[],adding:false,lt:'',reply:''},
+ r:{rate:[null,null,null],act:[null,null,null],why:['','',''],fix:false,lead:null,applied:false,flags:[],flagFor:null,flagTxt:'',flagTag:null,rule:null,photo:null,saveTo:null,saved:false,face:false},
+ micro:{},deb:{},obs:{stepins:[],conf:[],ticks:[],rings:[],notes:[],explainOverride:null},
+ doc:null,menuOpen:false,toast:null,taskOpen:false,showHS:false}}
+S=fresh();
+function save(){try{localStorage.setItem('pf-final-'+S.id,JSON.stringify(S));localStorage.setItem('pf-final-last',S.id)}catch(e){}}
+function now(){return Date.now()-S.started}
+function L(type,x={}){S.ev.push({t:now(),step:S.step,type,...x});save();}
+function fmt(ms){const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+
+/* ---------------- layout helpers ---------------- */
+const hs=(x,y,w,h,act,extra='',title='')=>`<div class="hs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" data-act="${act}" ${extra} ${title?`title="${esc(title)}"`:''}></div>`;
+const crop=(img,sx,sy,w,h,dx=sx,dy=sy,extra='')=>`<div class="crop" style="left:${dx}px;top:${dy}px;width:${w}px;height:${h}px;background-image:url(${IMG(img)});background-position:-${sx}px -${sy}px;${extra}"></div>`;
+const fill=(x,y,w,h,c,inner='',extra='')=>`<div class="p" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};${extra}">${inner}</div>`;
+const FACE=`<span class="face"><i></i><i></i></span>`;
+const CHEV=`<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#ccc" stroke-width="1.4"/></svg>`;
+
+/* shared chrome hotspots: tabs + dock */
+function chrome(){
+ return hs(125,5,116,28,'doc','data-v="brief"','Kickoff brief')+hs(250,5,112,28,'doc','data-v="brand"','Brand sheet')+
+ hs(667,862,30,30,'doc','data-v="brief"','Kickoff brief')+hs(743,862,30,30,'doc','data-v="brand"','Brand sheet')+
+ hs(705,862,30,30,'dock','data-v="StoryCube"','StoryCube')+hs(781,862,30,30,'sources','','Project sources')+hs(629,862,30,30,'dock','data-v="Website v3"','Website v3');
+}
+
+/* ---------------- filter canvas (build / check / decide) ---------------- */
+function filterLayer(kind,F,interactive){
+ const isLoc=kind==='loc';
+ const chips=isLoc?[['All',379,41],['Bay Area',425,74],['Seattle',505,64],['Portland',575,72]]:[['All',379,41],['Residential',425,86],['Commercial',516,91]];
+ let h='';
+ chips.forEach(([n,x,w])=>{const on=n==='All'?F.sel.length===0:F.sel.includes(n);
+  h+=`<div class="chip ${on?'on':''}" style="left:${x}px;top:228px;width:${w}px" ${interactive?`data-act="chip" data-k="${kind}" data-v="${n}"`:''}>${n}</div>`});
+ if(F.sel.length){PROJ.forEach(([n,t,l,c,r])=>{const key=isLoc?l:t;if(!F.sel.includes(key))h+=`<div class="dim" style="left:${379+c*215}px;top:${272+r*185}px;width:202px;height:176px"></div>`})}
+ const shown=F.sel.length?PROJ.filter(p=>F.sel.includes(isLoc?p[2]:p[1])).length:6;
+ const lbl=F.sel.length?F.sel.join(' + '):'All';
+ const lost=F.lastDrop&&now()-F.lastDrop.t<4000?`<span>${esc(F.lastDrop.from)} turned off</span>`:'';
+ h+=`<div class="status"><b class="${lost?'bad':''}">Showing ${esc(lbl)} · ${shown} of 6</b>${lost}</div>`;
+ return h;
+}
+const VALS={loc:['= [ this location ]','add or remove this location','= [ all locations ]'],type:['= [ this type ]','add or remove this type','= [ all types ]']};
+function valField(kind,F,hl){
+ const v=VALS[kind];
+ let h=`<div class="valfield mono ${hl?'hl':''}" data-act="valopen" data-k="${kind}"><span>${esc(v[F.val])}</span>${CHEV}</div>`;
+ if(F.menu)h+=`<div class="menu mono">${v.map((o,i)=>`<div class="${i===F.val?'cur':''}" data-act="valpick" data-k="${kind}" data-v="${i}">${esc(o)}</div>`).join('')}</div>`;
+ return h;
+}
+/* composed "fixed" Figma screen: corner hi-fi with the agent panel removed */
+const FIXED_PATCH=()=>crop('a1-broken',1000,420,440,432);
+
+/* ---------------- renderers per step ---------------- */
+function rIntro(){
+ $('#base').src=IMG('kickoff');
+ return `<div class="sheet"><div class="box">
+ <div class="eyebrow">Productive · user test</div><h2>Thanks for helping us test this</h2>
+ <p>You’ll use an early version of a design tool with a built-in AI agent. It takes about 30 minutes. There are 6 short tasks, then a few questions.</p>
+ <p>We’re testing the design, not you. There are no wrong answers, and it’s fine to get stuck. Please think out loud as you go.</p>
+ <div class="note2"><b>What we record:</b> your clicks and what you type in this page, timings, and the answers at the end, under a code (<b>${S.id}</b>), not your name. Nothing is uploaded. You can stop any time.</div>
+ <div class="q">How much do you design or build websites?</div>
+ <div class="opts">${['Never','A little (class or hobby)','Regularly (school or work)','It’s my job'].map(o=>`<button class="${S.exp===o?'on':''}" data-act="exp" data-v="${esc(o)}">${o}</button>`).join('')}</div>
+ <div class="acts"><button class="btn gold" data-act="start" ${S.exp?'':'disabled'}>I agree, start</button></div></div></div>`;
+}
+
+function rKickoff(){
+ $('#base').src=IMG('kickoff');
+ // fix the overlapping first line in the exported brief
+ let h=fill(420,307,560,76,'#f7f6f3',`<p style="margin:0;font-size:15px;line-height:24px;color:#252525;width:548px;padding-left:4px">The site should <span style="background:#ebe2d3">feel crafted and calm</span>, like walking through one of our buildings. Commercial developers are our growth market, so it has to be <span style="background:#ebe2d3">credible to commercial developers</span>, not only to homeowners.</p>`);
+ // goals become editable
+ [283,353,422].forEach((y,i)=>{h+=`<input class="p" data-key="goal" data-i="${i}" value="${esc(S.goals[i])}" style="left:1091px;top:${y}px;width:316px;height:39px;background:#101010;border:1px solid #3a3a3a;border-radius:8px;padding:0 12px;font-size:14px;outline:none;color:var(--ink)">`;
+  if(S.goals[i]!==DEFAULT_GOALS[i])h+=fill(1091,y+40,200,19,'#161616',`<span style="font-size:11.5px;line-height:19px;color:var(--gold)">your words</span>`)});
+ // practice chips
+ const P=[['Front-end logic',1091,546,207,'<small style="color:var(--mute2);font-size:10.5px;margin-left:5px">· slipped last project</small>'],['Layout grids',1302,546,93,''],['Photo selection',1091,580,111,''],['Writing copy',1206,580,92,'']];
+ P.forEach(([n,x,y,w,extra])=>{const on=S.practice.includes(n);h+=`<div class="p" data-act="practice" data-v="${n}" style="left:${x}px;top:${y}px;width:${w}px;height:29px;border-radius:999px;border:1px solid ${on?'#c9a77d':'#3a3a3a'};background:${on?'#2a241c':'#161616'};display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;white-space:nowrap;color:${on?'#e8d3b5':'#ddd'}">${n}${extra}</div>`});
+ h+=hs(1091,626,108,32,'kickdone')+hs(1290,167,76,27,'inert','data-v="pause"')+hs(1380,170,22,22,'inert','data-v="close"');
+ h+=`<input class="p" data-key="ask" placeholder="Ask, or point at something" style="left:1091px;top:715px;width:278px;height:35px;background:#161616;border:0;outline:none;font-size:13.5px;padding:0 12px;color:var(--ink)">`+hs(1372,720,26,26,'ask');
+ h+=hs(10,5,112,28,'inert','data-v="website tab"')+hs(250,5,112,28,'doc','data-v="brand"')+hs(743,862,30,30,'doc','data-v="brand"')+hs(781,862,30,30,'sources');
+ return h;
+}
+
+function rBuild(){
+ const B=S.b; let base='a1-broken', h='';
+ if(B.a6){base='a6-fixed';$('#base').src=IMG(base);
+  if(B.by==='agent')h+=fill(833,430,300,24,'#161616',`<span style="font-size:14.5px">It’s fixed. Both picks stay now.</span>`);
+  h+=`<textarea class="p" data-key="explain" placeholder="It was…" style="left:833px;top:515px;width:316px;height:64px;background:#101010;border:1px solid #3a3a3a;border-radius:8px;padding:10px 12px;font-size:14px;outline:none;resize:none">${esc(B.explain)}</textarea>`;
+  h+=hs(833,595,137,32,'explain','data-v="save"')+hs(982,598,42,26,'explain','data-v="skip"')+hs(1120,388,26,24,'explain','data-v="skip"')+hs(1032,386,76,26,'inert','data-v="pause"');
+  h+=`<input class="p" data-key="ask" placeholder="Ask, or point at something" style="left:833px;top:707px;width:278px;height:36px;background:#161616;border:0;outline:none;font-size:13.5px;padding:0 12px;color:var(--ink)">`+hs(1114,712,26,26,'ask');
+  return h+chrome();
+ }
+ if(B.fixed&&!B.hintOpen){$('#base').src=IMG('corner');h+=FIXED_PATCH()+filterLayer('loc',B,true)+valField('loc',B,false)+hs(1110,772,56,56,'face')+chrome();return h+toast();}
+ if(B.hintOpen){
+  if(B.popMode){base='a4-where'}else base=['a3-nudge','a4-where','a5-copy'][B.hint-1];
+  $('#base').src=IMG(base);
+  h+=valField('loc',B,B.hint===2||B.popMode==='ans');
+  const yb=B.hint===1&&!B.popMode?394:365;
+  if(B.popMode){h+=popAnswer('loc',B)}
+  else{
+   h+=hs(890,274,147,27,'mode','data-v="done"')+hs(745,274,143,27,'mode','data-v="learn"');
+   h+=hs(740,yb,63,28,'try')+hs(810,yb,77,28,'stuck')+hs(963,yb+3,78,20,'answer')+hs(1025,240,20,20,'try');
+  }
+  h+=hs(1110,772,56,56,'face')+chrome();
+  return h;
+ }
+ // working state (broken), ring may be lit
+ $('#base').src=IMG(B.ring?'a2-dot':'a1-broken');
+ h+=filterLayer('loc',B,true)+valField('loc',B,B.hl);
+ if(B.ring)h+=`<div class="bubble" data-act="face">Hint ready · tap me</div>`+hs(1097,758,84,84,'face');
+ else h+=hs(1110,772,56,56,'face');
+ return h+chrome()+toast();
+}
+function popAnswer(kind,F){
+ const v=VALS[kind];
+ if(F.popMode==='ans')return `<div class="pop" style="left:725px;top:228px;width:330px">
+  <div class="hd"><span class="num">✓</span>Answer<button class="x" data-act="try">×</button></div>
+  <p>Set the chip’s On click Value to <b class="mono" style="font-weight:500;font-size:12.5px">${esc(v[1])}</b>. Right now it’s <span class="mono" style="font-size:12.5px">${esc(v[0])}</span>, so every click replaces the list instead of adding to it.</p>
+  <div class="row"><button class="btn gold sm" data-act="selffix">I’ll change it</button><button class="btn sm" data-act="agentfix">Do it for me</button></div></div>`;
+ if(F.popMode==='done')return `<div class="pop" style="left:725px;top:228px;width:330px">
+  <div class="hd">${FACE}<span>Just get it done</span><button class="x" data-act="try">×</button></div>
+  <p>Done. I changed On click to <span class="mono" style="font-size:12.5px">${esc(v[1])}</span>. Both picks stay now.</p>
+  <div class="row"><button class="btn gold sm" data-act="closedone">OK</button><button class="btn sm" data-act="undoagent">Undo</button></div></div>`;
+ return '';
+}
+function toast(){if(!S.toast||now()-S.toast.t>(S.toast.ms||3500))return '';return `<div class="toast">${S.toast.html}</div>`}
+function T(html,ms){S.toast={html,t:now(),ms};render();setTimeout(render,(ms||3500)+50)}
+
+function rCheck(){
+ const C=S.c;let h='';
+ if(C.hintOpen){
+  $('#base').src=IMG('a7-next');
+  h+=fill(608,224,116,36,'#eceae5')+valField('type',C,true);
+  if(C.popMode)h+=popAnswer('type',C);
+  else h+=hs(890,274,147,27,'mode','data-v="done"')+hs(745,274,143,27,'mode','data-v="learn"')+hs(740,365,63,28,'try')+hs(810,365,77,28,'stuck')+hs(963,368,78,20,'answer')+hs(1025,240,20,20,'try');
+  return h+hs(1110,772,56,56,'face')+chrome();
+ }
+ $('#base').src=IMG('a7-next');
+ // hide the hint (agent stays quiet) + the Civic chip, which isn't a project type
+ h+=crop('a1-broken',650,200,460,310)+crop('a1-broken',930,770,175,62)+fill(608,224,62,36,'#eceae5');
+ h+=filterLayer('type',C,true)+valField('type',C,false)+hs(1110,772,56,56,'face');
+ return h+chrome()+toast();
+}
+
+function rDecide(){
+ const D=S.d;let h='';
+ if(D.cmp){return rCompare()}
+ $('#base').src=IMG('corner');
+ if(!D.panel){
+  h+=FIXED_PATCH();
+  const rows=[['A','Filter A · chips',244],['B','Filter B · side panel',272],['C','Filter C · menu',300]];
+  rows.forEach(([k,n,y])=>{if(D.peek===k)h+=`<div class="layerhl" style="top:${y}px">${n}</div>`;h+=hs(10,y,179,27,'layer',`data-v="${k}"`)});
+  if(D.peek)h+=peekCard(D.peek);
+  if(D.ring)h+=crop('a2-dot',1010,712,175,136)+`<div class="bubble" data-act="face" style="left:996px;width:170px">Layouts ready · tap me</div>`+hs(1097,758,84,84,'face');
+  else h+=hs(1110,772,56,56,'face');
+ } else {
+  h+=hs(1091,571,80,31,'compare')+hs(1380,492,24,24,'closepanel')+hs(1290,490,76,27,'inert','data-v="pause"');
+  h+=`<input class="p" data-key="ask" placeholder="Ask, or point at something" style="left:1091px;top:715px;width:278px;height:35px;background:#161616;border:0;outline:none;font-size:13.5px;padding:0 12px;color:var(--ink)">`+hs(1372,720,26,26,'ask');
+ }
+ return h+chrome()+toast();
+}
+const THUMB={A:242,B:558,C:874};
+function peekCard(k){
+ const name={A:'Filter A · chips',B:'Filter B · side panel',C:'Filter C · menu'}[k];
+ return `<div class="pop" style="left:400px;top:150px;width:600px;padding:12px;z-index:6;min-height:0"><div class="hd"><b style="color:var(--ink);font-weight:500">${name}</b><span>· sketch on the Options page</span><button class="x" data-act="peekclose">×</button></div>
+ <div style="width:574px;height:438px;border-radius:6px;background:url(${IMG('b1-compare')}) -${THUMB[k]*2.095}px -${288*2.095}px/${1440*2.095}px ${900*2.095}px"></div></div>`;
+}
+function rCompare(){
+ const D=S.d;let h='';
+ if(D.locked){$('#base').src=IMG('b4-lock');return h+goalsBox()+decidedPanel()+chrome()+hs(1120,62,36,22,'later')+toast()}
+ if(!D.preview){
+  $('#base').src=IMG('b1-compare');
+  h+=hs(442,506,78,20,'preview','data-v="A"')+hs(758,506,78,20,'preview','data-v="B"')+hs(1074,506,78,20,'preview','data-v="C"');
+  [['A',474],['B',790],['C',1106]].forEach(([k,x])=>{h+=hs(x-68,252,54,24,'preview',`data-v="${k}" data-d="Desktop"`)+hs(x-12,252,50,24,'preview',`data-v="${k}" data-d="Phone"`)});
+  [[242,'A'],[558,'B'],[874,'C']].forEach(([x,k])=>{h+=hs(x,288,274,210,'preview',`data-v="${k}"`)});
+  h+=pickRow(584);
+ } else {
+  $('#base').src=IMG(D.dev==='Phone'?'b3-phone':'b2-preview');
+  // pills (selected preview)
+  h+=fill(228,238,330,34,'#0b0b0b',`<div class="pills">${['A · Chips','B · Side panel','C · Menu'].map((n,i)=>{const k='ABC'[i];return `<span class="${D.pv===k?'on':''}" data-act="preview" data-v="${k}" style="cursor:pointer">${n}</span>`}).join('')}</div>`);
+  h+=hs(1050,242,58,26,'preview',`data-v="${D.pv}" data-d="Desktop"`)+hs(1110,242,50,26,'preview',`data-v="${D.pv}" data-d="Phone"`);
+  if(D.pv!=='B')h+=previewAC(D.pv,D.dev);
+  h+=pickRow(643);
+ }
+ h+=goalsBox()+hs(893,139,108,28,'doc','data-v="brief"')+hs(1120,62,36,22,'later');
+ return h+chrome()+toast();
+}
+function goalsBox(){return fill(245,138,440,72,'#0b0b0b',`<ul style="margin:0;padding-left:14px;font-size:13.5px;line-height:25px;color:#d9d6d0">${S.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`)}
+function pickRow(y){
+ const D=S.d;
+ return `<div class="p pickrow" style="left:228px;top:${y}px;width:934px;height:34px;background:#0b0b0b;overflow:visible">
+ ${['A','B','C','Neither'].map(k=>`<button class="pk ${k==='Neither'?'wide':''} ${D.pick===k?'on':''}" data-act="pick" data-v="${k}">${k}</button>`).join('')}
+ <input data-key="why" placeholder="Why? (optional)" value="${esc(D.why)}">
+ <button class="lock ${D.pick?'ready':''}" data-act="lock">🔒 Lock in</button></div>`;
+}
+const PVI={
+ A:{Desktop:[['Location filter','Chips above the grid. Pick several; results update as you click. “All” clears them.'],['Scroll','Chips scroll away with the grid.'],['Site nav','Projects, Studio and Contact sit in the header.']],
+    Phone:[['Location filter','Same chips, wrapped into two short rows above the list.'],['Scroll','One column of projects under the chips.'],['Site nav','The menu icon opens Projects, Studio and Contact.']]},
+ C:{Desktop:[['Location filter','One dropdown above the grid. Pick one location at a time.'],['Scroll','Grid scrolls under a fixed header.'],['Site nav','Projects, Studio and Contact sit in the header.']],
+    Phone:[['Location filter','Same dropdown, full width above the list. One location at a time.'],['Scroll','One column of projects under the dropdown.'],['Site nav','The menu icon opens Projects, Studio and Contact.']]}};
+function previewAC(k,dev){
+ const name=k==='A'?'A · Chips':'C · Menu';
+ let pv='';
+ if(dev==='Desktop'){
+  pv=k==='A'?`<div style="position:absolute;left:153px;top:1px;width:330px;height:260px;border-radius:4px;background:url(${IMG('a1-broken')}) -${345*0.4714}px -${105*0.4714}px/${1440*0.4714}px ${900*0.4714}px"></div>`
+   :`<div style="position:absolute;left:153px;top:6px;width:330px;height:252px;border-radius:4px;background:url(${IMG('b1-compare')}) -${874*1.2044}px -${288*1.2044}px/${1440*1.2044}px ${900*1.2044}px"></div>`;
+ } else {
+  pv=`<div class="phone"><div class="wm">ARDEN HALE</div><h3>Projects</h3>${k==='A'?`<div class="chs"><span class="on">All</span><span>Bay Area</span><span>Seattle</span><span>Portland</span></div>`:`<div class="dd"><span>Location: All</span><span>▾</span></div>`}<div class="img"></div><div class="nm">Oak House</div></div>`;
+ }
+ const rows=PVI[k][dev].map(([a,b])=>`<div class="r"><small>${a}</small>${b}</div>`).join('');
+ return `<div class="pvw">${pv}</div>
+ <div class="pvinfo"><div class="t">What this does here</div><div class="s">${name} · ${dev}</div>${rows}<div class="r"><small>Showing right now</small><span class="gold">6 of 6 projects · all locations</span></div></div>`;
+}
+const READ={
+ A:{sum:'A: chips stay visible on desktop and phone.',good:['Several locations at once','Filter still there on phone'],trade:['Chips take a row above the grid','Wraps to two rows on phone']},
+ B:{sum:'B: cleanest desktop grid, no filter on phone.',good:['Checklist: several locations at once','Clean grid on desktop'],trade:['No location filter on phone','Checklist takes a side column']},
+ C:{sum:'C: smallest footprint, same on every screen.',good:['Takes almost no space','Works the same on phone'],trade:['One location at a time','Locations hidden until opened']},
+ Neither:{sum:'Neither: tell me what you’d want instead.',good:['You keep full control of the layout'],trade:['Nothing is ready for Friday yet']}};
+function decidedPanel(){
+ const D=S.d,R=READ[D.pick];
+ const goals=[...S.goals,'62% of visits are on phones','I just liked it'];
+ let sug='';
+ if(D.askedSugg){
+  const same=D.pick==='A';
+  sug=`<div class="read" style="margin-top:10px;border-style:dashed;border-color:#6b5a44"><div class="h">${FACE}<b>Agent suggestion</b><small>you asked</small></div>
+  <p style="margin:0 0 10px">${same?'I’d pick A too. 62% of visits are on phones, and A is the only layout that keeps a filter with several picks there.':'If it were me, A. 62% of visits are on phones, and A is the only layout that keeps a filter with several picks there. Your call.'}</p>
+  ${same?'':D.afterSugg?`<div class="ok">${D.afterSugg==='switch'?'Switched to A':'Kept '+esc(D.pick)}</div>`:`<div class="row" style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-act="sugg" data-v="switch">Switch to A</button><button class="btn sm" data-act="sugg" data-v="keep">Keep ${esc(D.pick)}</button><input class="inp" data-key="keepWhy" placeholder="Why keep yours? (optional)" value="${esc(D.keepWhy)}" style="flex:1"></div>`}</div>`;
+ }
+ return `<div class="dec">
+  <div class="pills" style="margin-top:2px">${['A · Chips','B · Side panel','C · Menu'].map((n,i)=>`<span class="${D.pick==='ABC'[i]?'on':''}">${n}</span>`).join('')}</div>
+  <div style="margin:18px 0 8px;font-weight:500">Your pick</div>
+  <div class="pickrow">${['A','B','C','Neither'].map(k=>`<button class="pk ${k==='Neither'?'wide':''} ${D.pick===k?'on':''}" disabled style="opacity:1">${k}</button>`).join('')}<input value="${esc(D.why)}" disabled placeholder="(no reason given)"><button class="lock" disabled>🔒 Locked</button></div>
+  <div class="read"><div class="h">${FACE}<b>Agent’s read</b><small>${D.why?`your reason: “${esc(D.why)}”`:'you didn’t add a reason'}</small><span class="ok" style="margin-left:auto">${D.pick==='Neither'?'':esc(D.pick)+' is on your page'}</span></div>
+   <div class="big">${R.sum}</div>
+   <div class="cols"><div><h6>WORKS WELL</h6><ul>${R.good.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h6>TRADE-OFFS</h6><ul>${R.trade.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div style="margin-top:12px"><b style="font-weight:500">Which goal decided it?</b><span style="color:var(--mute2);font-size:12.5px"> · one tap</span>
+   <div class="chipq">${goals.map((g,i)=>`<button class="${D.goal===g?'on':''}" data-act="goal" data-v="${i}">${esc(g)}</button>`).join('')}</div></div>
+   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" data-act="unlock">Undo</button>${D.askedSugg||D.pick==='Neither'?'':`<button class="btn sm" data-act="askSugg">Agent suggestion</button>`}</div>
+   ${sug}
+   <div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);align-items:center"><b style="font-weight:500">Edits</b><span style="color:var(--mute2);font-size:12.5px">optional</span><input class="inp" data-key="edit" value="${esc(D.edit)}" placeholder="e.g. add a phone version of the filter" style="flex:1"><button class="btn sm" data-act="sendedit">Send</button></div>
+  </div></div>`;
+}
+
+function rSources(){
+ $('#base').src=IMG('corner');
+ let h=FIXED_PATCH()+filterLayer('loc',S.b,true)+valField('loc',S.b,false)+hs(1110,772,56,56,'face');
+ if(S.s.face)h+=`<div class="pop" style="left:830px;top:600px;width:330px;min-height:0"><div class="hd">${FACE}<span>Agent</span><button class="x" data-act="facex">×</button></div><p>I file everything for this project as it comes in. It’s all under <b>Fo · Project sources</b> in the dock at the bottom.</p></div>`;
+ if(S.s.open)h+=sourcesPanel();
+ return h+chrome()+toast();
+}
+function sourcesPanel(){
+ const s=S.s,ox=310,oy=150; // org.png card (120,235) → panel origin
+ const P=(x,y)=>`left:${x-120}px;top:${y-235}px`;
+ let h=`<div class="srcp"><div class="crop" style="left:0;top:0;width:820px;height:545px;background-image:url(${IMG('org')});background-size:1600px 900px;background-position:-120px -235px"></div>`;
+ h+=`<div class="p" style="${P(190,456)};width:200px;height:24px;background:#161616;font-size:14.5px;line-height:24px;color:#e9e6e0">9 reference sites you saved</div>`;
+ h+=`<div class="p" style="${P(142,653)};width:200px;height:18px;background:#121212;font-size:11.5px;letter-spacing:.12em;color:#8a857e;line-height:18px">YOUR GROUPS + LABELS</div>`;
+ h+=`<div class="p" style="${P(142,316)};width:200px;height:16px;background:#121212;font-size:11.5px;letter-spacing:.12em;color:#8a857e;line-height:16px">FILED FOR YOU · 24 ITEMS</div>`;
+ h+=`<div class="p" style="${P(158,603)};width:330px;height:17px;background:#2a241c;font-size:13px;color:#8f877b;line-height:17px">saved for a stopping point, no pings while you work</div>`;
+ if(s.access)h+=`<div class="p" style="${P(740,510)};width:170px;height:22px;background:#241818;text-align:right;font-size:13px;line-height:22px;color:#e2b6a8">asked for access ✓</div>`;
+ else h+=`<div class="hs" style="${P(818,512)};width:90px;height:20px" data-act="access"></div>`;
+ if(s.dupes)h+=`<div class="p" style="${P(700,578)};width:210px;height:44px;background:#2a241c;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:13px;color:#e8d3b5">${s.dupes==='merge'?'Merged ✓':'Kept separate ✓'}</div>`;
+ else h+=`<div class="hs" style="${P(712,583)};width:111px;height:34px" data-act="dupes" data-v="not"></div><div class="hs" style="${P(837,584)};width:64px;height:32px" data-act="dupes" data-v="merge"></div>`;
+ // labels added by tester
+ let x=100;
+ s.labels.forEach(l=>{h+=`<div class="p" style="left:${x}px;top:${721-235}px;height:36px;border:1px solid #c9a77d;border-radius:999px;padding:0 12px;display:flex;align-items:center;font-size:13.5px;background:#121212;white-space:nowrap;color:var(--ink)">${esc(l)}</div>`;x+=Math.min(200,30+l.length*8)});
+ if(s.adding)h+=`<div class="p" style="left:23px;top:${721-235}px;width:560px;height:38px;display:flex;gap:8px;background:#121212"><input class="inp" data-key="lt" placeholder="label, e.g. old site" value="${esc(s.lt)}" style="width:300px"><button class="btn gold sm" data-act="addlabel">Add</button><button class="btn sm" data-act="cancellabel">Cancel</button></div>`;
+ else h+=`<div class="hs" style="${P(143,721)};width:68px;height:36px" data-act="newlabel"></div>`;
+ return h+`</div><button class="p" data-act="srcclose" style="left:1140px;top:150px;width:32px;height:32px;border:1px solid #333;border-radius:8px;background:#161616;color:#ccc;z-index:22" aria-label="Close">×</button>`;
+}
+
+/* review: e1 base, right panel rebuilt so it follows what the tester actually rates */
+const RATES=['Meets','Sort of','Not yet','Unsure'];
+function agentRead(i){
+ const fixedAll=S.b.fixed&&S.c.fixed;
+ if(i===0)return{take:'Meets',why:'Muted palette and plain type, close to the brand sheet.'};
+ if(i===1)return S.r.applied?{take:'Meets',why:'Commercial work leads the page now.'}:{take:'Sort of',why:'All 3 commercial projects sit below the houses. A developer scrolls past 3 homes first.'};
+ return fixedAll?{take:'Meets',why:'Both filters keep several picks now.'}:{take:'Not yet',why:`The ${!S.b.fixed?'location':'type'} filter still drops the first pick.`};
+}
+function cardsOrder(){
+ if(!S.r.applied)return['Oak House','Hill Residence','Canyon Cabin','Harbor Tower','Civic Library','Atrium Offices'];
+ const com=['Harbor Tower','Civic Library','Atrium Offices'];const lead=S.r.lead||'Harbor Tower';
+ return[lead,...com.filter(x=>x!==lead),'Oak House','Hill Residence','Canyon Cabin'];
+}
+const E1POS={'Oak House':[339,272],'Hill Residence':[554,272],'Canyon Cabin':[769,272],'Harbor Tower':[339,457],'Civic Library':[554,457],'Atrium Offices':[769,457]};
+const SLOT=i=>[339+(i%3)*215,272+Math.floor(i/3)*185];
+function rReview(){
+ const R=S.r;let h='';
+ const copy=R.fix&&!R.applied;
+ $('#base').src=IMG(copy?'e2c-copy':'e1-rate');
+ // canvas cards in current (or proposed) order
+ let order=cardsOrder();
+ if(copy){const com=['Harbor Tower','Civic Library','Atrium Offices'];const lead=R.lead||'Harbor Tower';order=[lead,...com.filter(x=>x!==lead),'Oak House','Hill Residence','Canyon Cabin']}
+ if(R.applied||copy)order.forEach((n,i)=>{const[sx,sy]=E1POS[n];const[dx,dy]=SLOT(i);h+=crop('e1-rate',sx,sy,202,176,dx,dy)});
+ if(copy)h+=`<div class="flagtag" style="left:347px;top:281px">${R.lead?'Your pick leads':'Who leads? Pick on the right'}</div>`;
+ // clickable things to flag
+ if(!copy){
+  h+=hs(305,105,700,58,'flag','data-v="Site nav"')+hs(339,168,190,52,'flag','data-v="Heading"')+hs(339,226,273,32,'flag','data-v="Location filter"');
+  order.forEach((n,i)=>{const[dx,dy]=SLOT(i);h+=hs(dx,dy,202,176,'flag',`data-v="${n}"`)});
+  R.flags.forEach(f=>{const i=order.indexOf(f.what);if(i<0)return;const[dx,dy]=SLOT(i);h+=`<div class="flagmark" style="left:${dx-2}px;top:${dy-2}px;width:206px;height:129px"></div><div class="flagtag" style="left:${dx+8}px;top:${dy+8}px">⚑ Your flag</div>`});
+  if(R.flags.length)h+=fill(415,82,200,18,'#0b0b0b',`<span style="font-size:12px;color:var(--gold);font-weight:500">· ${R.flags.length} flag${R.flags.length>1?'s':''} from you</span>`);
+ }
+ if(R.flagFor)h+=flagPop();
+ h+=reviewPanel();
+ h+=hs(933,51,85,30,'inert','data-v="desktop"')+hs(1020,51,76,30,'phonetoast')+hs(1311,5,120,28,'sendclient')+hs(1040,782,56,56,'rface');
+ if(R.face)h+=`<div class="pop" style="left:770px;top:600px;width:320px;min-height:0"><div class="hd">${FACE}<span>Agent</span><button class="x" data-act="rfacex">×</button></div><p>Give each goal your own take on the right first. I’ll only show my read where it’s different from yours.</p></div>`;
+ return h+chrome()+toast();
+}
+function flagPop(){
+ const R=S.r,order=cardsOrder();let i=order.indexOf(R.flagFor),x=420,y=300;
+ if(i>=0){const[dx,dy]=SLOT(i);x=Math.min(dx+40,700);y=dy+130}else if(R.flagFor==='Site nav'){y=170}else if(R.flagFor==='Heading'){y=222}else y=262;
+ if(y>560)y=y-330;
+ return `<div class="pop flagpop" style="left:${x}px;top:${y}px"><div class="hd"><b style="color:var(--ink);font-weight:500">Flag · ${esc(R.flagFor)}</b><button class="x" data-act="flagx">×</button></div>
+ <div class="chipq" style="margin:0 0 8px">${['Off-brand','Wrong info','Layout','Other'].map(t=>`<button class="${R.flagTag===t?'on':''}" data-act="flagtag" data-v="${t}">${t}</button>`).join('')}</div>
+ <textarea class="inp" data-key="flagTxt" placeholder="What’s off?" style="height:58px;resize:none">${esc(R.flagTxt)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn gold sm" data-act="flagsave">Flag it</button></div></div>`;
+}
+function reviewPanel(){
+ const R=S.r;let h=`<div class="rv"><h4>Review before the client</h4><div class="sub">Your goals from kickoff · client sees it at 2 PM</div>`;
+ const allRated=R.rate.every(Boolean);
+ // photo flag conversation
+ const photo=R.flags.find(f=>f.what==='Harbor Tower');
+ if(photo){
+  h+=`<div class="card"><div class="t">Harbor Tower photo</div><div style="font-size:12px;color:var(--mute2);margin-bottom:8px">You <b style="color:var(--ink);font-weight:500">${esc(photo.tag||'Flagged')}</b> &nbsp; Agent <b style="color:var(--ink);font-weight:500">Didn’t flag</b></div>
+  <div class="diff"><div class="h" style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${FACE}<b style="font-weight:500">Agent</b></div><p>You’re right, I missed this. I checked layout and copy against your goals, but I didn’t compare photos to the brand sheet.</p>
+  ${R.photo?`<div class="ok">${esc(R.photo)}</div>`:`<div class="g2">${['Swap it myself','StoryCube picks','It’s intentional','Leave for now'].map(o=>`<button data-act="photo" data-v="${o}">${o}</button>`).join('')}</div>`}</div></div>`;
+  h+=`<div class="card"><div class="t">+ Make this a rule?</div><p style="margin:0 0 9px;color:#dcd8d1;line-height:1.45">Add “photos follow the brand sheet: warm timber, natural light” to your taste file. I’ll check photos at every review, not just this one.</p>
+  ${R.rule?`<div class="ok">${R.rule==='add'?'Rule added to your taste file':'Not now'}</div>`:`<div class="g2"><button class="on" data-act="rule" data-v="add">Add rule</button><button data-act="rule" data-v="no">Not now</button></div>`}</div>`;
+ }
+ if(R.fix&&!R.applied){
+  h+=`<div class="card"><div class="t">${esc(S.goals[1])}</div><div class="diff"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${FACE}<b style="font-weight:500">Agent</b></div>
+  <p>I made a copy with the 3 commercial projects in the first row. Your page hasn’t changed.</p><p style="color:var(--ink);font-weight:500">Before you apply it: which one should lead?</p>
+  <div class="g3">${['Harbor Tower','Civic Library','Atrium Offices'].map(n=>`<button class="${R.lead===n?'on':''}" data-act="lead" data-v="${n}">${n.split(' ')[0]}</button>`).join('')}</div>
+  <p style="font-size:12px;color:var(--mute2);margin-top:8px">I’d have led with Harbor Tower since it’s newest${photo?', but you flagged its photo':''}. Your call.</p></div>
+  <div class="g2" style="margin-top:10px"><button class="on" data-act="applycopy" ${R.lead?'':'disabled'}>Use the copy</button><button data-act="keepmine">Keep mine</button></div></div>
+  <div class="card"><div style="color:var(--gold);font-size:12px;margin-bottom:4px">Learn it · why order matters</div><p style="margin:0;line-height:1.45;color:#dcd8d1">Developers skim the first row to decide if you do their kind of work. Houses first reads as a residential studio, even with strong commercial work below.</p></div></div>`;
+  return h;
+ }
+ S.goals.forEach((g,i)=>{
+  const a=R.reads?R.reads[i]:agentRead(i),mine=R.rate[i];
+  h+=`<div class="card"><div class="t">${esc(g)}</div><div class="seg">${RATES.map(o=>`<button class="${mine===o?'on':''}" data-act="rate" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div>`;
+  if(allRated){
+   if(mine===a.take)h+=`<div style="font-size:12px;color:var(--mute2);margin-top:8px">We agree.</div>`;
+   else{
+    const act=R.act[i];
+    h+=`<div class="diff"><div class="yo">You <b>${mine}</b> Agent <b>${a.take}</b></div><p>${a.why}</p>`;
+    if(act&&act!=='pending')h+=`<div class="ok">${{fix:'Fixing on a copy',accept:'Took the agent’s read',keep:'Kept your call',intent:'Marked intentional'}[act]}${R.why[i]?` · “${esc(R.why[i])}”`:''}</div>`;
+    else{
+     const fixable=i===1&&!R.applied;
+     h+=`<div class="g2">${fixable?`<button data-act="ract" data-i="${i}" data-v="fix">Fix it</button>`:''}<button data-act="ract" data-i="${i}" data-v="accept">Accept its read</button><button data-act="ract" data-i="${i}" data-v="keep">Keep my call</button><button data-act="ract" data-i="${i}" data-v="intent">It’s intentional</button></div>`;
+     if(act==='pending'||R['need'+i])h+=`<input class="inp" style="margin-top:6px" data-key="rwhy" data-i="${i}" placeholder="Why? Needed for keep or intentional" value="${esc(R.why[i])}">`;
+     else h+=`<input class="inp" style="margin-top:6px" data-key="rwhy" data-i="${i}" placeholder="Why? Needed for keep or intentional" value="${esc(R.why[i])}">`;
+    }
+    h+=`</div>`;
+   }
+  }
+  h+=`</div>`;
+ });
+ if(!allRated)h+=`<div class="hidden-read">${FACE}<span>My read stays hidden until you’ve given each goal a take.</span></div>`;
+ h+=`<div class="lbl">Save summary to</div><div class="g3">${['Client review','Team review','Just me'].map(o=>`<button class="${R.saveTo===o?'on':''}" data-act="saveto" data-v="${o}">${o}</button>`).join('')}</div>
+ <button class="btn gold" style="width:100%;margin-top:10px" data-act="savesum">Save summary</button></div>`;
+ return h;
+}
+function rSummary(){
+ const R=S.r;
+ const rows=S.goals.map((g,i)=>{const a=R.reads?R.reads[i]:agentRead(i);const act=R.act[i];const res=act?{fix:'Fixed',accept:a.take,keep:R.rate[i],intent:'Intentional'}[act]:R.rate[i]===a.take?R.rate[i]:'Open';
+  return [g,`you said ${R.rate[i]||'–'} · agent said ${a.take}${act==='keep'?' · kept your call':act==='accept'?' · took the agent’s read':act==='intent'?' · marked intentional':''}${i===1&&R.applied?` · applied the agent’s copy, ${esc(R.lead)} leads`:''}${R.why[i]?` · “${esc(R.why[i])}”`:''}`,res]});
+ const by={self:'You fixed both picks yourself.',answer:'You applied the answer after the hints.',agent:'The agent applied the fix.'}[S.b.by]||'The location filter still drops the first pick.';
+ rows.push(['From build',by+(S.c.fixed?' Type filter fixed'+(S.c.by==='agent'?' by the agent.':S.c.helped?' with a hint.':' on your own.'):' Type filter still open.'),'Filter']);
+ if(S.d.pick)rows.push(['Filter layout',`You picked ${S.d.pick}${S.d.goal?` · decided by “${esc(S.d.goal)}”`:''}`,'Layout']);
+ R.flags.forEach(f=>rows.push(['Your flag',`${esc(f.what)}${f.tag?' · '+esc(f.tag):''}${f.txt?` · “${esc(f.txt)}”`:''}${f.what==='Harbor Tower'?' · the agent missed it'+(R.rule==='add'?', rule added to your taste file':''):''}`,'Flag']));
+ return `<div class="full"><div style="width:640px;margin:150px auto 0"><h2 style="font-family:Figtree;font-weight:600;font-size:28px;margin:0 0 4px">Review summary</h2><div style="color:var(--mute2);font-weight:500;margin-bottom:26px">Saved to ${esc(R.saveTo||'Just me')} · for Friday 2 PM</div>
+ ${rows.map(([t,s,r])=>`<div style="display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #222;padding:12px 0"><div><div style="font-weight:600;font-size:14px">${esc(t)}</div><div style="font-size:12.5px;color:var(--mute2);margin-top:3px">${s}</div></div><div style="color:var(--gold);font-weight:600;font-size:13.5px;white-space:nowrap">${esc(r)}</div></div>`).join('')}
+ <div style="display:flex;gap:14px;margin-top:20px;align-items:center"><button class="btn gold" data-act="finishreview">Finish</button><button class="btn ghost" data-act="backreview">Back to review</button></div></div></div>`;
+}
+
+/* ---------------- debrief ---------------- */
+function rDebrief(){
+ const D=S.deb;
+ const scale=(k,n,lo,hi,w)=>`<div class="scale">${Array.from({length:n},(_,i)=>`<button class="${D[k]===i+1?'on':''}" data-act="deb" data-k="${k}" data-v="${i+1}">${i+1}</button>`).join('')}</div><div class="ends" style="--w:${w}px"><span>${lo}</span><span>${hi}</span></div>`;
+ const ta=(k,ph)=>`<textarea class="ta" data-key="deb" data-k="${k}" placeholder="${ph}">${esc(D[k]||'')}</textarea>`;
+ const ready=D.effort&&D.worth&&D.u1&&D.u2&&D.click&&(D.spot||'').trim().length>3;
+ return `<div class="full"><div style="width:720px;margin:40px auto 80px;font-size:15.5px;line-height:1.5">
+ <div class="eyebrow" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Last part · about 5 minutes</div>
+ <h2 style="font-family:Figtree;font-weight:600;font-size:28px;margin:6px 0 4px">A few questions</h2><p style="color:var(--mute2);margin:0">Be honest, negative answers help us most.</p>
+ <div class="q">1. How much mental effort did these tasks take?</div>${scale('effort',9,'Very, very low','Very, very high',490)}
+ <div class="q">2. The agent sometimes made you do the thinking (hints, picking before seeing its read, rating first). Was that worth your time, or an extra burden?</div>${scale('worth',5,'Extra burden','Worth it',260)}
+ ${ta('worthWhy','Why?')}
+ <div class="q">3. This tool’s features meet my needs.</div>${scale('u1',7,'Strongly disagree','Strongly agree',360)}
+ <div class="q">4. This tool is easy to use.</div>${scale('u2',7,'Strongly disagree','Strongly agree',360)}
+ <div class="q">5. If you needed help right now, where would you click? Click once on the screen.</div>
+ <div class="clicktest" data-act="clicktest"><div class="patch"></div>${D.click?`<i style="left:${D.click[0]/2.25}px;top:${D.click[1]/2.25}px"></i>`:''}</div>
+ <div class="q">6. In your own words: if a filter on another page dropped the first pick, how would you spot and fix it?</div>${ta('spot','Required')}
+ <div class="q">7. Which moment made you think the most? Was it useful thinking or just extra steps?</div>${ta('most','')}
+ <div class="q">8. Was there anything the agent did that you didn’t trust, or would turn off?</div>${ta('trust','')}
+ <div class="q">9. What would you use something like this for in your own work?</div>${ta('own','')}
+ <div style="margin-top:26px;display:flex;gap:12px;align-items:center"><button class="btn gold" data-act="debdone" ${ready?'':'disabled'}>Submit</button>${ready?'':'<span style="color:var(--mute);font-size:13px">Questions 1–6 are needed</span>'}</div>
+ </div></div>`;
+}
+function rEnd(){
+ $('#base').src=IMG('corner');
+ return `<div class="full endv"><div class="endin"><div class="face" style="width:72px;height:72px;border-radius:20px"><i style="width:11px;height:26px;margin:0 3px"></i><i style="width:11px;height:26px;margin:0 3px"></i></div>
+ <h2>Productive</h2><p>Keeps the thinking. Takes the busywork.</p>
+ <div class="endrow">${Object.values(CHAP).map((n,i)=>`<span><b>${i+1}</b>${n}</span>`).join('')}</div>
+ <button class="nx" data-act="restart" style="margin-top:34px">Run it again</button></div></div>`;
+}
+/* ---------------- task card + micro check ---------------- */
+function taskCard(){
+ const t=TASKS[S.step];if(!t)return '';
+ return `<div class="sheet"><div class="box"><div class="eyebrow">Task ${t.n} of ${TOTAL}</div><h2>${t.title}</h2>${t.body}
+ ${t.notes?`<div class="note2">${t.notes.map(n=>`<div>· ${n}</div>`).join('')}</div>`:''}
+ <div class="acts"><button class="btn gold" data-act="closetask">${S.stepT[S.step]?'Back to the task':'Start'}</button></div></div></div>`;
+}
+const MICRO_Q={kickoff:'Setting your goals with the agent',build:'Fixing the location filter with the agent',check:'Fixing the type filter',decide:'Picking a layout with the agent',sources:'Finding the file',review:'Reviewing with the agent'};
+function microSheet(){
+ const k=S.step,M=S.micro[k]||{};
+ const extra=k==='sources'?`<div class="q">What would you reply to your teammate?</div><textarea class="ta" data-key="micro" data-k="reply" placeholder="Required">${esc(M.reply||'')}</textarea>`:'';
+ const ready=M.felt&&(k!=='sources'||(M.reply||'').trim().length>2);
+ return `<div class="sheet"><div class="box"><div class="eyebrow">Quick check · 20 seconds</div><h2 style="font-size:23px">${MICRO_Q[k]}…</h2>
+ ${extra}
+ <div class="q">That part mostly had you…</div>
+ <div class="opts">${['Thinking about the design','Clicking through extra steps','A bit of both','Neither'].map(o=>`<button class="${M.felt===o?'on':''}" data-act="micro" data-v="${esc(o)}">${o}</button>`).join('')}</div>
+ <div class="q">What did you get out of it? <span style="color:var(--mute);font-weight:400">(optional)</span></div>
+ <input class="ti" data-key="micro" data-k="got" value="${esc(M.got||'')}" placeholder="e.g. I understand why it broke / nothing, it was in the way">
+ <div class="acts"><button class="btn gold" data-act="micronext" ${ready?'':'disabled'}>Next</button></div></div></div>`;
+}
+function docView(){
+ if(!S.doc)return '';
+ if(S.doc==='brief')return `<div class="scrim" data-act="docclose"><div class="doc" data-stop="1"><button class="close" data-act="docclose">Close</button><h1>Arden Hale · website refresh</h1><div class="meta">Client brief · sent Nov 3 · client review Fri Nov 28, 2 PM</div>
+ <p>Arden Hale is a 14-person architecture and interiors studio working across the Bay Area, Seattle and Portland.</p><h2>What we want</h2>
+ <p>The site should <span class="hl">feel crafted and calm</span>, like walking through one of our buildings. Commercial developers are our growth market, so it has to be <span class="hl">credible to commercial developers</span>, not only to homeowners.</p>
+ <p>Visitors should be able to <span class="hl">browse projects by type and by location</span>.</p><h2>Things to know</h2>
+ <ul><li>About 62% of our visits come from phones, mostly people we forward a link to.</li><li>All text should meet AA contrast.</li><li>Photography follows the brand sheet.</li></ul>
+ <h2>Projects to feature</h2><p>Oak House, Hill Residence, Canyon Cabin (residential). Harbor Tower, Civic Library, Atrium Offices (commercial).</p></div></div>`;
+ const sw=(c,n)=>`<div><i style="background:${c}"></i>${n}<br>${c}</div>`;
+ return `<div class="scrim" data-act="docclose"><div class="doc" data-stop="1"><button class="close" data-act="docclose">Close</button><h1>Arden Hale · brand sheet</h1><div class="meta">One page. Keep it next to you.</div>
+ <h2>Palette</h2><div class="sw">${sw('#ECEAE5','Stone')}${sw('#1E1F21','Ink')}${sw('#5D6670','Slate')}${sw('#A27C55','Timber, accents only')}</div>
+ <h2>Type</h2><p>Serif for headings. Plain sans for everything else. No all-caps except the wordmark.</p>
+ <h2>Photography</h2><div class="rule"><b>Warm timber and natural light.</b> Show the material and the people who use the building. No cold glass towers against a grey sky, no heavy filters.</div>
+ <div class="ph"><figure><div style="background:url(${IMG('e1-rate')}) -339px -272px/1440px 900px"></div>Yes · natural light, warm material</figure><figure><div style="background:#e3e1dc;display:grid;place-items:center;color:#777;font-size:12.5px;text-align:center;padding:0 16px">Avoid: cold glass and grey skies</div>No · cold glass, grey sky</figure></div>
+ <h2>Voice</h2><p>Plain, specific, calm. Say what the building does.</p></div></div>`;
+}
+
+/* ---------------- main render ---------------- */
+function render(){
+ const st=S.step;let h='';
+ const t=TASKS[st];
+ $('#chap').innerHTML=Object.entries(CHAP).map(([k,n],i)=>`<button class="${k===st?'on':''} ${STEPS.indexOf(k)<STEPS.indexOf(st)?'past':''}" data-act="jump" data-v="${k}"><span>${i+1}</span>${n}</button>`).join('');
+ $('#nextbtn').style.visibility=st==='end'?'hidden':'visible';
+ $('#nextbtn').classList.toggle('glow',stepDone());
+ if(st==='intro')h=rIntro();
+ else if(st==='kickoff')h=rKickoff();
+ else if(st==='build')h=rBuild();
+ else if(st==='check')h=rCheck();
+ else if(st==='decide')h=rDecide();
+ else if(st==='sources')h=rSources();
+ else if(st==='review')h=S.r.saved?rSummary():rReview();
+ else if(st==='debrief')h=rDebrief();
+ else h=rEnd();
+ h+=docView();
+
+ const ov=$('#ov');const keepScroll=ov.querySelector('.full')?.scrollTop||ov.querySelector('.rv')?.scrollTop;
+ ov.innerHTML=h;
+ if(keepScroll){const f=ov.querySelector('.full')||ov.querySelector('.rv');if(f)f.scrollTop=keepScroll}
+ $('#stage').classList.toggle('showhs',S.showHS);
+ renderObs();
+}
+
+/* ---------------- step flow ---------------- */
+function goStep(st){
+ S.step=st;S.taskOpen=false;S.microOpen=false;S.doc=null;S.toast=null;
+ if(!S.stepT[st])S.stepT[st]={in:now()};
+ if(st==='check')S.c.t0=now();
+ L('step',{to:st});render();
+}
+function nextStep(){goStep(STEPS[STEPS.indexOf(S.step)+1])}
+function finishStep(){(S.stepT[S.step]||(S.stepT[S.step]={})).out=now();L('done',{});fadeNext();}
+function fadeNext(){nextStep()}
+function stepDone(){const st=S.step;return st==='kickoff'?false:st==='build'?S.b.fixed&&!S.b.a6:st==='check'?S.c.fixed:st==='decide'?S.d.locked:st==='sources'?!!(S.s.dupes||S.s.labels.length):st==='review'?S.r.saved:false}
+
+/* ---------------- surfacing (behavior, not time) ---------------- */
+function maybeRingBuild(){
+ const B=S.b;if(B.ring||B.fixed||B.hintOpen||B.asked)return;
+ const signal=B.drops>=2?'second pick dropped twice':B.wrong>=1?'changed Value, still broken':B.drops>=1&&B.valOpened>=2?'opened Value twice after a drop':null;
+ if(!signal)return;
+ setTimeout(()=>{ // wait for the next breakpoint: not while a menu is open or typing
+  if(B.ring||B.fixed||B.hintOpen||B.asked||S.step!=='build')return;
+  if(B.menu||document.activeElement?.tagName==='INPUT'){B.pendingRing=signal;return}
+  B.ring=true;B.ringT=now();S.obs.rings.push({t:now(),step:'build',signal,code:null});L('ring',{signal});render();
+ },900);
+}
+function maybeRingDecide(){
+ const D=S.d;if(D.ring||D.panel||D.cmp)return;
+ const n=Object.keys(D.views).length,total=Object.values(D.views).reduce((a,b)=>a+b,0);
+ if(n>=2||total>=3){setTimeout(()=>{if(D.ring||D.panel||S.step!=='decide')return;D.ring=true;D.ringT=now();const signal=n>=2?'looked at 2 layouts':'went back and forth';S.obs.rings.push({t:now(),step:'decide',signal,code:null});L('ring',{signal});render()},900)}
+}
+
+/* ---------------- actions ---------------- */
+function act(a,el,e){
+ const v=el.dataset.v,k=el.dataset.k;
+ const B=S.b,C=S.c,D=S.d,R=S.r;
+ switch(a){
+ case 'next':act('done',el,e);return;
+ case 'jump':goStep(v);return;
+ case 'restart':S=fresh();render();return;
+ case 'exp':S.exp=v;break;
+ case 'start':L('consent',{exp:S.exp});goStep('kickoff');return;
+ case 'showtask':S.taskOpen=true;L('reopen-task');break;
+ case 'closetask':S.taskOpen=false;if(!S.stepT[S.step].start){S.stepT[S.step].start=now()}break;
+ case 'done':{
+  if(S.step==='kickoff'){act('kickdone',el);return}
+  if(S.step==='build'&&B.a6){B.a6=false;}
+  finishStep();return;}
+ case 'micro':S.micro[S.step]={...(S.micro[S.step]||{}),felt:v};break;
+ case 'micronext':L('micro',S.micro[S.step]);nextStep();return;
+ case 'inert':L('inert',{what:v});break;
+ case 'dock':L('dock',{what:v});T(`${esc(v)} opens in its own app`);return;
+ case 'doc':S.doc=v;L('doc',{doc:v});break;
+ case 'docclose':if(e.target.closest('[data-stop]')&&!e.target.closest('.close'))return;S.doc=null;break;
+ case 'ask':{const q=S._ask||'';if(q.trim()){L('ask',{q});S._ask='';T('Got it. I’ll answer at your next stopping point.')}return}
+ // kickoff
+ case 'practice':{const p=S.practice;if(p.includes(v))p.splice(p.indexOf(v),1);else if(p.length<2)p.push(v);else{T('Up to 2');return}L('practice',{list:[...p]});break}
+ case 'kickdone':S.goals=S.goals.map((g,i)=>g.trim()||DEFAULT_GOALS[i]);L('kickoff',{goals:S.goals,edited:S.goals.map((g,i)=>g!==DEFAULT_GOALS[i]),practice:S.practice});finishStep();return;
+ // filters
+ case 'chip':{const F=k==='loc'?(S.step==='check'?C:B):C;const isLoc=k==='loc';const FF=isLoc?(S.step==='build'||S.step==='decide'||S.step==='sources'?B:B):C;
+  const fixed=FF.fixed;
+  if(v==='All'){FF.sel=[]}
+  else if(fixed){FF.sel=FF.sel.includes(v)?FF.sel.filter(x=>x!==v):[...FF.sel,v]}
+  else{ if(FF.sel.length&&!FF.sel.includes(v)){FF.drops++;FF.lastDrop={from:FF.sel[0],t:now()};L('drop',{filter:k,from:FF.sel[0],to:v});setTimeout(render,4100)} FF.sel=FF.sel.includes(v)?[]:[v]}
+  L('chip',{filter:k,v,sel:[...FF.sel]});
+  if(S.step==='build')maybeRingBuild();
+  break}
+ case 'valopen':{const F=k==='loc'?B:C;F.menu=!F.menu;if(F.menu){F.valOpened=(F.valOpened||0)+1;L('value-open',{filter:k})}else maybeRingBuild();break}
+ case 'valpick':{const F=k==='loc'?B:C;const i=+v;F.menu=false;const was=F.val;F.val=i;L('value',{filter:k,from:VALS[k][was],to:VALS[k][i]});
+  if(i===1&&!F.fixed){F.fixed=true;F.by=F.popMode==='ans'||F.sawAnswer?'answer':'self';F.sel=[];F.ring=false;F.hl=false;
+   if(S.step==='build'){B.hintOpen=false;B.popMode=null;if(B.usedHints){B.a6=true}else{T('Both picks stay now. Try it in the preview.',4000)}}
+   if(S.step==='check'){C.hintOpen=false;C.popMode=null;C.tFix=now();T('Both picks stay now.',3500)}
+   L('fixed',{filter:k,by:F.by});}
+  else if(i!==1){if(F.fixed){F.fixed=false;F.by=null;L('unfixed',{filter:k})}F.wrong++;if(S.step==='build')maybeRingBuild()}
+  break}
+ // agent face + hint ladder
+ case 'face':{
+  if(S.step==='build'){if(B.fixed){T('All quiet. Nothing needs you right now.');L('face',{state:'quiet'});return}
+   if(!B.ring){B.asked=true;L('face',{state:'asked before ring'})}else{L('face',{state:'ring tapped',after:now()-B.ringT});const r=S.obs.rings.at(-1);if(r)r.tapped=now()-B.ringT}
+   B.ring=false;B.hintOpen=true;B.usedHints=true;if(!B.hint)B.hint=1;B.sel=[];B.hintTimes.push({rung:B.hint,t:now()});L('hint',{rung:B.hint});}
+  else if(S.step==='check'){if(C.fixed){T('All quiet.');return}C.helped=true;C.hintOpen=true;C.sel=[];L('face',{state:'check: asked for help'});L('hint',{rung:2,check:true})}
+  else if(S.step==='decide'){D.panel=true;if(D.ring){L('face',{state:'ring tapped',after:now()-D.ringT});const r=S.obs.rings.at(-1);if(r)r.tapped=now()-D.ringT}else L('face',{state:'asked before ring'});D.ring=false}
+  else if(S.step==='sources'){S.s.face=true;L('face',{state:'sources'})}
+  break}
+ case 'try':{const F=S.step==='check'?C:B;F.hintOpen=false;if(F.popMode==='ans')F.hl=true;F.popMode=null;L('try',{rung:F.hint||2});break}
+ case 'stuck':{const F=S.step==='check'?C:B;
+  if(S.step==='build'&&B.hint<3){const last=B.hintTimes.at(-1);const fast=last&&now()-last.t<5000;B.hint++;B.hintTimes.push({rung:B.hint,t:now(),fast});L('hint',{rung:B.hint,fast})}
+  else{F.popMode='ans';F.sawAnswer=true;L('answer',{via:'still stuck'})}break}
+ case 'answer':{const F=S.step==='check'?C:B;F.popMode='ans';F.sawAnswer=true;const last=(F.hintTimes||[]).at(-1);L('answer',{via:'show answer',fast:last?now()-last.t<5000:null});break}
+ case 'mode':{const F=S.step==='check'?C:B;F.mode=v;L('mode',{mode:v});if(v==='done'){F.popMode='done';F.fixed=true;F.by='agent';F.val=1;F.sel=[];L('fixed',{filter:S.step==='check'?'type':'loc',by:'agent'})}break}
+ case 'selffix':{const F=S.step==='check'?C:B;F.hintOpen=false;F.popMode=null;F.hl=true;L('answer-selffix');break}
+ case 'agentfix':{const F=S.step==='check'?C:B;F.fixed=true;F.by='agent';F.val=1;F.sel=[];F.popMode=null;F.hintOpen=false;L('fixed',{filter:S.step==='check'?'type':'loc',by:'agent'});
+  if(S.step==='build')B.a6=true;else{C.tFix=now();T('Fixed. Both picks stay now.')}break}
+ case 'closedone':{const F=S.step==='check'?C:B;F.popMode=null;F.hintOpen=false;if(S.step==='check')C.tFix=now();break}
+ case 'undoagent':{const F=S.step==='check'?C:B;F.fixed=false;F.by=null;F.val=0;F.popMode=null;F.mode='learn';L('undo-agent');break}
+ case 'explain':B.a6=false;if(v==='save'&&B.explain.trim()){L('explain',{text:B.explain,score:explainScore(B.explain)})}else{B.explainSkipped=true;L('explain',{skipped:true})}T('Saved to your build notes.',3000);break;
+ // decide
+ case 'layer':D.views[v]=(D.views[v]||0)+1;D.peek=v;L('layer',{v});maybeRingDecide();break;
+ case 'peekclose':D.peek=null;break;
+ case 'closepanel':D.panel=false;L('panel-close');break;
+ case 'compare':D.cmp=true;D.panel=false;L('compare-open');break;
+ case 'later':D.cmp=false;D.preview=false;L('compare-later');break;
+ case 'preview':D.preview=true;D.pv=v;if(el.dataset.d)D.dev=el.dataset.d;D.opened.push(v+'·'+D.dev);L('preview',{v,dev:D.dev});break;
+ case 'pick':D.pick=v;L('pick',{v});break;
+ case 'lock':if(!D.pick){T('Pick A, B, C or Neither first');return}D.locked=true;D.lockCount++;L('lock',{pick:D.pick,why:D.why,previews:[...new Set(D.opened)]});break;
+ case 'unlock':D.locked=false;D.undo++;D.askedSugg=false;D.afterSugg=null;D.goal=null;L('unlock');break;
+ case 'askSugg':D.askedSugg=true;L('ask-suggestion',{pick:D.pick});break;
+ case 'sugg':D.afterSugg=v;if(v==='switch'){L('suggestion',{did:'switched',from:D.pick});D.pick='A'}else L('suggestion',{did:'kept',pick:D.pick,why:D.keepWhy});break;
+ case 'goal':{const goals=[...S.goals,'62% of visits are on phones','I just liked it'];D.goal=goals[+v];L('goal-decided',{goal:D.goal});break}
+ case 'sendedit':if(D.edit.trim()){L('edit',{text:D.edit});T('Sent. I’ll make that edit on a copy.')}return;
+ // sources
+ case 'sources':S.s.open=true;S.s.face=false;L('sources-open',{step:S.step});if(S.step!=='sources')T('');break;
+ case 'srcclose':S.s.open=false;break;
+ case 'access':S.s.access=true;L('ask-access');break;
+ case 'dupes':S.s.dupes=v;L('dupes',{v});break;
+ case 'newlabel':S.s.adding=true;break;
+ case 'cancellabel':S.s.adding=false;break;
+ case 'addlabel':if(S.s.lt.trim()){S.s.labels.push(S.s.lt.trim());L('label',{t:S.s.lt});S.s.lt=''}S.s.adding=false;break;
+ case 'facex':S.s.face=false;break;
+ // review
+ case 'rate':R.rate[+el.dataset.i]=v;L('rate',{i:+el.dataset.i,v});if(R.rate.every(Boolean)&&!R.revealT){R.revealT=now();R.reads=[0,1,2].map(agentRead);L('reveal',{agent:R.reads.map(r=>r.take),agree:R.rate.map((r,i)=>r===R.reads[i].take)})}break;
+ case 'ract':{const i=+el.dataset.i;
+  if((v==='keep'||v==='intent')&&!R.why[i].trim()){R['need'+i]=true;T('Add a quick why first (the box under the buttons)');return}
+  if(v==='fix'){R.fix=true;R.act[i]='fix';L('review-act',{i,v});break}
+  R.act[i]=v;L('review-act',{i,v,why:R.why[i]});break}
+ case 'lead':R.lead=v;L('lead',{v});break;
+ case 'applycopy':R.applied=true;R.fix=false;R.act[1]='fix';L('apply-copy',{lead:R.lead});break;
+ case 'keepmine':R.fix=false;R.act[1]=null;L('keep-mine');break;
+ case 'flag':R.flagFor=v;R.flagTxt='';R.flagTag=null;L('flag-open',{what:v});break;
+ case 'flagx':R.flagFor=null;break;
+ case 'flagtag':R.flagTag=v;break;
+ case 'flagsave':R.flags=R.flags.filter(f=>f.what!==R.flagFor);R.flags.push({what:R.flagFor,tag:R.flagTag,txt:R.flagTxt,t:now(),sawBrand:S.ev.some(x=>x.type==='doc'&&x.doc==='brand')});L('flag',{what:R.flagFor,tag:R.flagTag,txt:R.flagTxt});R.flagFor=null;break;
+ case 'photo':R.photo=v;L('photo',{v});if(v==='Swap it myself')R.photo='Added to your to-do: swap the Harbor Tower photo';if(v==='StoryCube picks')R.photo='StoryCube picks saved for after the review';break;
+ case 'rule':R.rule=v;L('rule',{v});break;
+ case 'saveto':R.saveTo=v;break;
+ case 'savesum':if(!R.rate.every(Boolean)){T('Give each goal a take first');return}R.saved=true;L('save-summary',{to:R.saveTo});break;
+ case 'backreview':R.saved=false;break;
+ case 'finishreview':finishStep();return;
+ case 'sendclient':T(R.rate.every(Boolean)?'Save your review summary first (bottom right).':'Review your goals first, then save a summary.');L('send-client-click');return;
+ case 'phonetoast':T('Phone view opens in the next pass.');return;
+ case 'rface':R.face=true;L('face',{state:'review'});break;
+ case 'rfacex':R.face=false;break;
+ // debrief
+ case 'deb':S.deb[k]=+v;break;
+ case 'clicktest':{const r=el.getBoundingClientRect();const sc=r.width/640;const x=(e.clientX-r.left)/sc*2.25,y=(e.clientY-r.top)/sc*2.25;S.deb.click=[Math.round(x),Math.round(y)];S.deb.clickHit=x>1095&&x<1185&&y>755&&y<845;L('clicktest',{x:S.deb.click[0],y:S.deb.click[1],hit:S.deb.clickHit});break}
+ case 'debdone':L('debrief',S.deb);goStep('end');S.stepT.end={in:now()};return;
+ // observer
+ case 'toggleobs':$('#obs').classList.toggle('open');break;
+ case 'o-stepin':S.obs.stepins.push({t:now(),step:S.step,why:S._obsNote||''});L('obs-stepin');break;
+ case 'o-conf':S.obs.conf.push({t:now(),step:S.step,kind:v,note:S._obsNote||''});L('obs-conf',{kind:v});break;
+ case 'o-tick':S.obs.ticks.push({t:now(),step:S.step,kind:v});break;
+ case 'o-note':if(S._obsNote){S.obs.notes.push({t:now(),step:S.step,note:S._obsNote});S._obsNote=''}break;
+ case 'o-ring':{const r=S.obs.rings[+el.dataset.i];r.code=v;break}
+ case 'o-expl':S.obs.explainOverride=+v;break;
+ case 'o-jump':goStep(v);return;
+ case 'o-hs':S.showHS=!S.showHS;break;
+ case 'o-json':download(`productive-${S.id}.json`,JSON.stringify(S,null,1),'application/json');return;
+ case 'o-csv':download(`productive-${S.id}-events.csv`,'t_ms,step,type,data\n'+S.ev.map(x=>{const{t,step,type,...r}=x;return `${t},${step},${type},"${JSON.stringify(r).replace(/"/g,'""')}"`}).join('\n'),'text/csv');return;
+ case 'o-sum':download(`productive-${S.id}-summary.csv`,'criterion,value,pass line,result\n'+criteria().map(c=>c.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');return;
+ case 'o-reset':if(confirm('Start a new session? Export this one first.')){S=fresh();render()}return;
+ }
+ save();render();
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+
+/* ---------------- scoring ---------------- */
+function explainScore(t){
+ t=(t||'').toLowerCase();
+ const cause=/(replac|overwr|reset|only (one|1|kept|keeps|holds)|instead of add|set(s)? it to|equals|= ?\[|just the (new|last)|wip|clear)/.test(t);
+ const mech=/(value|on ?click|list|variable|selected|add or remove|toggle|append)/.test(t);
+ return cause&&mech?2:cause||mech?1:0;
+}
+function spotScore(t){return explainScore(t)}
+function criteria(){
+ const B=S.b,C=S.c,D=S.d,R=S.r,dB=S.deb;
+ const P=(ok)=>ok==null?'n/a':ok?'pass':'fail';
+ const stepins=S.obs.stepins.length;
+ const firstFace=S.ev.find(x=>x.type==='face'&&x.step==='build');const firstStep=S.obs.stepins.find(x=>x.step==='build');
+ const foundAgent=B.usedHints?(!firstStep||firstFace&&firstFace.t<firstStep.t):(B.fixed&&B.by==='self'?null:false);
+ const coded=S.obs.rings.filter(r=>r.code);const prec=coded.length?coded.filter(r=>r.code==='Y').length/coded.length:null;
+ const transfer=C.fixed?(C.helped||C.by==='agent'?'with help':'alone'):'not solved';
+ const ex=S.obs.explainOverride??(B.usedHints&&!B.explainSkipped&&B.explain?explainScore(B.explain):null);
+ const abuse=B.hintTimes.filter(h=>h.fast).length+(S.ev.some(x=>x.type==='answer'&&x.fast)?1:0);
+ const goalG=D.goal?(!/liked/.test(D.goal)):null;
+ const caught=R.flags.some(f=>f.what==='Harbor Tower');
+ const disagree=(D.afterSugg==='keep'&&(D.keepWhy||D.why))||R.act.some((a,i)=>(a==='keep'||a==='intent')&&R.why[i]);
+ const ticks=S.obs.ticks;const th=ticks.filter(t=>t.kind==='think').length,cl=ticks.filter(t=>t.kind==='click').length;
+ const micro=Object.values(S.micro).map(m=>m.felt).filter(Boolean);const mThink=micro.filter(m=>/Thinking|both/.test(m)).length;
+ const umux=dB.u1&&dB.u2?Math.round(((dB.u1-1)+(dB.u2-1))/12*100):null;
+ const fo=S.ev.find(x=>x.type==='sources-open');const foStep=S.obs.stepins.find(x=>x.step==='sources');
+ return [
+  ['1 Unaided completion (step-ins)',stepins,'0–1',P(stepins<=1)],
+  ['2 Found the agent before a step-in',foundAgent==null?'fixed it alone':foundAgent?'yes':'no','yes',P(foundAgent)],
+  ['3 Surfacing precision (observer Y)',prec==null?'not coded':`${Math.round(prec*100)}% of ${coded.length}`,'≥70%',P(prec==null?null:prec>=.7)],
+  ['4 Transfer · type filter',transfer+(C.tFix&&C.t0?` · ${fmt(C.tFix-C.t0)}`:''),'alone',P(transfer==='alone')],
+  ['5 Self-explanation (0–2)',ex??'n/a (no hints)','≥1.5 avg',P(ex==null?null:ex>=1.5)],
+  ['6 Understands the bug (debrief, 0–2)',dB.spot?spotScore(dB.spot):'–','≥1',P(dB.spot?spotScore(dB.spot)>=1:null)],
+  ['7 Help abuse (rungs skipped <5s)',abuse,'0',P(abuse===0)],
+  ['8 Learn it vs Get it done',[B.mode==='done'?'build: get it done':'build: learn',C.mode==='done'?'check: get it done':''].filter(Boolean).join(' · '),'learn','—'],
+  ['9 Goal-grounded layout pick',D.goal||'–','a goal',P(goalG)],
+  ['10 Saw previews before locking',[...new Set(D.opened)].length,'≥2','—'],
+  ['11 Caught what the agent missed',caught?'flagged Harbor Tower':'no','yes',P(caught)],
+  ['12 Reasoned disagreement',disagree?'yes':'no','yes',P(!!disagree)],
+  ['13 Thinking vs clicking (observer)',`${th} think · ${cl} click`,'think > click',P(ticks.length?th>cl:null)],
+  ['14 Thinking vs clicking (self)',`${mThink} of ${micro.length} steps`,'≥4 of 6',P(micro.length?mThink>=4:null)],
+  ['15 Mental effort (Paas 1–9)',dB.effort||'–','4–6',P(dB.effort?dB.effort>=4&&dB.effort<=6:null)],
+  ['16 Worth it (1–5)',dB.worth||'–','≥4',P(dB.worth?dB.worth>=4:null)],
+  ['17 UMUX-Lite (0–100)',umux??'–','≥68',P(umux==null?null:umux>=68)],
+  ['18 Predictable agent (help click)',dB.click?(dB.clickHit?'on the face':'elsewhere'):'–','on the face',P(dB.click?dB.clickHit:null)],
+  ['19 Found sources unaided',fo?(foStep&&foStep.t<fo.t?'after step-in':'yes'):'no','yes',P(fo?!(foStep&&foStep.t<fo.t):false)],
+ ];
+}
+
+/* ---------------- observer panel ---------------- */
+function renderObs(){
+ const o=$('#obs');if(!o.classList.contains('open'))return;
+ const st=S.stepT[S.step];
+ const rings=S.obs.rings.map((r,i)=>`<div class="ring">Ring · ${r.step} · ${fmt(r.t)} · <i>${esc(r.signal)}</i>${r.tapped!=null?` · tapped after ${fmt(r.tapped)}`:' · not tapped yet'}<div class="r" style="margin-top:6px">Did they need help then? ${['Y','N','?'].map(c=>`<button class="btn sm ${r.code===c?'on':''}" data-act="o-ring" data-i="${i}" data-v="${c}">${c}</button>`).join('')}</div></div>`).join('')||'<div style="color:#777">No rings yet.</div>';
+ o.innerHTML=`<div class="oh"><b>Facilitator</b><span style="color:#888">${S.id} · ${esc(S.exp||'')}</span><button class="btn sm ghost" style="margin-left:auto" data-act="toggleobs">Hide</button></div><div class="ob">
+ <div>Step <b>${S.step}</b> · ${st?.start?fmt(now()-st.start):'–'} in step · ${fmt(now())} total</div>
+ <h5>Log a moment</h5>
+ <input class="inp" id="obsnote" placeholder="note / quote (optional, goes with the button)" value="${esc(S._obsNote||'')}">
+ <div class="r" style="margin-top:6px"><button class="btn sm" data-act="o-stepin">Stepped in (${S.obs.stepins.length})</button><button class="btn sm" data-act="o-note">Save note</button></div>
+ <div class="r">Confusion: <button class="btn sm" data-act="o-conf" data-v="N">N · notice</button><button class="btn sm" data-act="o-conf" data-v="U">U · understand</button><button class="btn sm" data-act="o-conf" data-v="V">V · value</button></div>
+ <div class="r">Agent moment was: <button class="btn sm" data-act="o-tick" data-v="think">Thinking (${S.obs.ticks.filter(t=>t.kind==='think').length})</button><button class="btn sm" data-act="o-tick" data-v="click">Clicking (${S.obs.ticks.filter(t=>t.kind==='click').length})</button></div>
+ <h5>Rings (code each one)</h5>${rings}
+ ${S.b.explain?`<h5>Self-explanation</h5><div style="color:#ccc">“${esc(S.b.explain)}” · auto ${explainScore(S.b.explain)}</div><div class="r" style="margin-top:6px">Override: ${[0,1,2].map(n=>`<button class="btn sm ${S.obs.explainOverride===n?'on':''}" data-act="o-expl" data-v="${n}">${n}</button>`).join('')}</div>`:''}
+ <h5>Success criteria (live)</h5><table>${criteria().map(([a,b,c,d])=>`<tr><td>${a}<div style="color:#777">${esc(c)}</div></td><td><span class="${d==='pass'?'pass':d==='fail'?'fail':'na'}">${esc(String(b))}</span></td></tr>`).join('')}</table>
+ <h5>Jump</h5><div class="r">${STEPS.map(s=>`<button class="btn sm" data-act="o-jump" data-v="${s}">${s}</button>`).join('')}</div>
+ <h5>Export</h5><div class="r"><button class="btn sm" data-act="o-json">Session JSON</button><button class="btn sm" data-act="o-csv">Events CSV</button><button class="btn sm" data-act="o-sum">Criteria CSV</button><button class="btn sm" data-act="o-hs">${S.showHS?'Hide':'Show'} hotspots</button><button class="btn sm" data-act="o-reset">New session</button></div>
+ <h5>Last events</h5><div class="log">${S.ev.slice(-30).reverse().map(x=>{const{t,step,type,...r}=x;return `${fmt(t)} ${step} <b>${type}</b> ${esc(JSON.stringify(r)).slice(0,90)}`}).join('<br>')}</div>
+ </div>`;
+}
+
+/* ---------------- wiring ---------------- */
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');
+ if(!el){ if(e.target.closest('#stage')&&!e.target.closest('input,textarea')){const r=$('#stage').getBoundingClientRect(),sc=r.width/1440;L('dead-click',{x:Math.round((e.clientX-r.left)/sc),y:Math.round((e.clientY-r.top)/sc)})} return}
+ if(el.disabled)return;
+ act(el.dataset.act,el,e);
+});
+document.addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.key;if(!k&&t.id!=='obsnote')return;
+ if(t.id==='obsnote'){S._obsNote=t.value;return}
+ const i=+t.dataset.i;
+ if(k==='goal'){if(S.goals[i]===DEFAULT_GOALS[i]&&t.value!==DEFAULT_GOALS[i])S.goalEdits++;S.goals[i]=t.value}
+ else if(k==='ask')S._ask=t.value;
+ else if(k==='explain')S.b.explain=t.value;
+ else if(k==='why')S.d.why=t.value;
+ else if(k==='keepWhy')S.d.keepWhy=t.value;
+ else if(k==='edit')S.d.edit=t.value;
+ else if(k==='lt')S.s.lt=t.value;
+ else if(k==='flagTxt')S.r.flagTxt=t.value;
+ else if(k==='rwhy')S.r.why[i]=t.value;
+ else if(k==='micro'){S.micro[S.step]={...(S.micro[S.step]||{}),[t.dataset.k]:t.value};const b=document.querySelector('[data-act=micronext]');const M=S.micro[S.step];if(b)b.disabled=!(M.felt&&(S.step!=='sources'||(M.reply||'').trim().length>2))}
+ else if(k==='deb'){S.deb[t.dataset.k]=t.value;const D=S.deb;const b=document.querySelector('[data-act=debdone]');if(b)b.disabled=!(D.effort&&D.worth&&D.u1&&D.u2&&D.click&&(D.spot||'').trim().length>3)}
+ save();
+});
+document.addEventListener('keydown',e=>{
+ if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){if(e.key==='ArrowRight'&&S.step!=='end'){act('done',document.body,e)}if(e.key==='ArrowLeft'){const i=STEPS.indexOf(S.step);if(i>0)goStep(STEPS[i-1])}}
+ if(e.key==='Enter'&&document.activeElement?.dataset.key==='ask'){act('ask',document.activeElement,e)}
+ if(e.key==='Enter'&&document.activeElement?.dataset.key==='lt'){act('addlabel',document.activeElement,e)}
+});
+document.addEventListener('focusout',()=>{const B=S.b;if(B.pendingRing&&S.step==='build'&&!B.ring&&!B.hintOpen&&!B.fixed){setTimeout(()=>{if(document.activeElement?.tagName==='INPUT')return;B.ring=true;B.ringT=now();S.obs.rings.push({t:now(),step:'build',signal:B.pendingRing,code:null});L('ring',{signal:B.pendingRing});B.pendingRing=null;render()},600)}});
+function fit(){const sm=innerWidth<=1100;const w=innerWidth-(sm?24:64),h=innerHeight-(sm?60:104);const s=Math.min(w/1440,h/900);$('#stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+setInterval(()=>{if($('#obs').classList.contains('open')&&!document.activeElement?.closest?.('#obs'))renderObs()},2000);
+
+// preload every screen so switching is instant
+['kickoff','corner','a1-broken','a2-dot','a3-nudge','a4-where','a5-copy','a6-fixed','a7-next','b1-compare','b2-preview','b3-phone','b4-lock','e1-rate','e2c-copy','org'].forEach(n=>{const i=new Image();i.src=IMG(n)});
+const baseEl=$('#base');let lastSrc=baseEl.getAttribute('src');
+new MutationObserver(()=>{const n=baseEl.getAttribute('src');if(n!==lastSrc){lastSrc=n;baseEl.classList.remove('swap');void baseEl.offsetWidth;baseEl.classList.add('swap')}}).observe(baseEl,{attributes:true,attributeFilter:['src']});
+{const h=location.hash.slice(1);if(STEPS.includes(h)){S.step=h;}}
+render();
+</script>
+</body>
+</html>

@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
-<title>ASUS ProArt · Preview | Sophia Clancy</title>
-<meta name="description" content="Preview of an in-progress case study. Full case study coming December 2026." />
+<title>ASUS ProArt · Productive | Sophia Clancy</title>
+<meta name="description" content="Productive, an AI agent for ASUS ProArt that keeps the friction early-career creators need to grow. Research, synthesis, prototype and testing." />
 <link rel="icon" href="favicon.ico?v=5" sizes="any" />
 <link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
 <link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
 <link rel="stylesheet" href="_build/case-b.css?v=d244b26934" />
+<link rel="stylesheet" href="_build/asus-deck.css?v=bceee00c71" />
+<link rel="stylesheet" href="_build/asus-motion.css?v=7be6cdbdab" />
 <link rel="stylesheet" href="_build/motion-v2.css?v=ecda08c811" />
 <style id="perf-vt">
 @view-transition{navigation:auto}
@@ -33,66 +34,102 @@
   <p class="p">ASUS ProArt</p>
   <ul class="toc" id="toc">
     <li><a href="#overview">Overview</a></li>
-    <li><a href="#challenge">The Challenge</a></li>
-    <li><a href="#question">The Question</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#direction">Direction</a></li>
     <li><a href="#role">My Role</a></li>
-    <li><a href="#progress">Progress</a></li>
+    <li><a href="#challenge">The Brief</a></li>
+    <li><a href="#found">Research</a></li>
+    <li><a href="#question">The Reframe</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#decisions">Key Decisions</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#reflection">Reflection</a></li>
   </ul>
 </aside>
 
 <main>
 <section id="overview">
-  <figure class="cb-hero cb-frame has-field cb-asus"><canvas class="da-field" data-field="asus" aria-hidden="true"></canvas><img decoding="async" width="2000" height="679" class="cb-asus-logo" src="assets/asus-proart-lockup.webp" alt="ASUS ProArt"></figure>
-  <p class="cb-label">ASUS ProArt × Berkeley Innovation · In progress</p>
-  <h1>Designing how ProArt creators work alongside AI agents.</h1>
-  <p class="cb-lede">ASUS is bringing agentic AI into ProArt’s creative tools. Our team is designing the interface between early-career creators and those agents: how a creator hands off work, stays in control, and keeps building their own judgment.</p>
-  <dl class="cb-meta"><div><dt>Role</dt><dd>Project Mentor</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Scope</dt><dd>Product Strategy, Human–AI Interaction</dd></div><div><dt>Team</dt><dd>Mikayla Acosta, Kylie Chu, Vit Do, Daniel Park</dd></div></dl>
-  <div class="cb-glance"><div><b>The question</b><p>When an agent can carry out the steps for you, which ones should a creator still do themselves?</p></div><div><b>What we&rsquo;re doing</b><p>Research with 134 survey responses and 20 interviews. Early signal: planning friction rises with AI use, not falls.</p></div><div><b>Status</b><p>In progress. Research report and prototypes go to ASUS in December.</p></div></div>
-  <p class="cb-thread"><b>The thread:</b> Agents remove friction, but early-career creators need some of it to grow. The work is deciding which friction to keep.</p>
-</section>
-
-<section id="challenge">
-  <p class="cb-label">The challenge</p>
-  <h2>Agents remove friction. Early-career creators need some of it to grow.</h2>
-  <p>An agent doesn’t just answer questions. It takes a goal and carries out the steps: opening tools, moving files, making judgment calls. That’s powerful for production work, and risky for creators still learning what good looks like.</p><p>The creator is no longer prompting a tool. They’re delegating to one, and no interface pattern exists yet for handing creative work off and taking it back. Early-career creators build taste through exactly the decisions an agent would skip.</p><dl class="cb-stats"><div><dt>Hardware categories</dt><dd>11</dd></div><div><dt>Creative professions</dt><dd>6</dd></div><div><dt>Agentic AI tools</dt><dd>5</dd></div></dl>
-</section>
-
-<section id="question">
-  <p class="cb-label">The question</p>
-  <h2>Remove all friction, and you remove judgment.</h2>
-  <blockquote class="cb-quote"><p>How might we keep the productive friction that builds a creator’s judgment, when the whole point of an AI agent is to take friction away?</p></blockquote>
-</section>
-
-<section id="research">
-  <p class="cb-label">Research so far</p>
-  <h2>We asked creators where friction helps, and where it just slows them down.</h2>
-  <dl class="cb-stats"><div><dt>Survey responses</dt><dd>134</dd></div><div><dt>Active AI users</dt><dd>95</dd></div><div><dt>Interviews</dt><dd>20</dd></div><div><dt>Age range</dt><dd>17–60+</dd></div></dl><div class="cb-group"><h3>Early signals</h3><div class="cb-cols"><div><b>Planning friction rises with AI use</b><ul class="cb-bars"><li><span>Light AI use</span><b>33%</b><i style="--v:33%"></i></li><li><span>Moderate</span><b>50%</b><i style="--v:50%"></i></li><li><span>Heavy AI use</span><b>80%</b><i style="--v:80%"></i></li></ul><p>More AI didn’t mean less overhead.</p></div><div><b>Authorship falls with AI use</b><ul class="cb-bars"><li><span>Light AI use</span><b>67%</b><i style="--v:67%"></i></li><li><span>Moderate</span><b>0–20%</b><i style="--v:20%"></i></li><li><span>Heavy AI use</span><b>0–20%</b><i style="--v:20%"></i></li></ul><p>Heavy AI users talk far less about the work being their own.</p></div></div><p class="cb-note">Exploratory coding of 20 interviews. Not population prevalence.</p></div>
-</section>
-
-<section id="direction">
-  <p class="cb-label">Where we’re headed</p>
-  <h2>An interface where the creator sets the agent’s role.</h2>
-  <p>Research pointed us away from a smarter agent and toward a clearer relationship with one.</p><div class="cb-cols three"><div><b>The creator decides</b><p>How involved the agent is, task by task: do it, guide me, or hands off.</p></div><div><b>Advise by default</b><p>The agent consults and flags trade-offs. It builds only when asked.</p></div><div><b>Intent stays visible</b><p>The creator’s goal and style travel with the project.</p></div></div>
+  <figure class="cb-hero cb-frame has-field"><canvas class="da-field" data-field="asus" aria-hidden="true"></canvas><div class="device"><iframe src="prototypes/asus/index.html" title="Productive, the clickable hi-fi prototype" loading="eager"></iframe></div></figure>
+  <p class="cb-label">ASUS ProArt × Berkeley Innovation</p>
+  <h1>Designing an AI agent that knows which friction to keep.</h1>
+  <p class="cb-lede">Productive takes the busywork off early-career creators and leaves them the decisions that build their judgment.</p>
+  <dl class="cb-meta"><div><dt>Role</dt><dd>Project Mentor</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Team</dt><dd>Mikayla Acosta, Kylie Chu, Vit Do, Daniel Park</dd></div><div><dt>Status</dt><dd>Delivered to ASUS, Dec 2026</dd></div></dl>
+  <p class="cb-thread"><b>The thread:</b> agents remove friction, but creators need some of it to grow.</p>
 </section>
 
 <section id="role">
   <p class="cb-label">My role</p>
-  <h2>I lead the project, from scope to direction.</h2>
-  <p>I guide the research, synthesis, ideation, and prototyping leads, pick the opportunity we focus on, run meetings to keep ASUS aligned, and ask the questions that narrow the brief.</p>
+  <h2>I led the project, from scope to the final test.</h2>
+  <p>Guided four leads, picked the direction, ran client meetings, and built the prototype we tested.</p>
 </section>
 
-<section id="learning">
-  <p class="cb-label">So far</p>
-  <h2>What I’m learning by leading it.</h2>
-  <ol class="cb-take"><li><b>The brief narrows through questions.</b> My job is less about having answers and more about asking the ones that cut scope.</li><li><b>Not all friction is bad.</b> The same steps an agent would skip are where early-career creators build taste.</li><li><b>Early signals aren’t findings.</b> Twenty coded interviews point a direction; they don’t prove a pattern, so we say that out loud.</li></ol>
+<section id="challenge">
+  <p class="cb-label">The brief</p>
+  <h2>An agent can do the work for you. That’s the problem.</h2>
+  <p>Early-career creators build taste through exactly the decisions an agent would skip.</p>
 </section>
 
-<section id="progress">
-  <p class="cb-label">Progress</p>
-  <h2>Three sprints in.</h2>
-  <ul class="cb-list"><li><b>Research</b><span>134 survey responses and 20 interviews</span></li><li><b>Synthesis</b><span>Affinity mapping, coded themes, and personas</span></li><li><b>Ideation</b><span>Crazy 8’s and four agent concepts</span></li><li><b>Prototyping · Now</b><span>Storyboards and key interactions</span></li><li><b>Delivery · December</b><span>Research report and prototypes</span></li></ul><p>The full case study, with concepts, decisions, and prototypes, lands when we deliver to ASUS.</p><a class="cb-link" href="mailto:sophiaclancy@berkeley.edu">Want to talk about it sooner? Email me ↗</a>
+<section id="found">
+  <p class="cb-label">Research</p>
+  <h2>More AI meant more planning, and less ownership.</h2>
+  <dl class="cb-stats"><div><dt>Surveys</dt><dd data-count="134">134</dd></div><div><dt>Interviews</dt><dd data-count="20">20</dd></div><div><dt>Observations</dt><dd data-count="113">113</dd></div><div><dt>Themes</dt><dd data-count="12">12</dd></div></dl>
+  <div class="cb-cols" data-grow><div><b>Planning friction rises with AI use</b><ul class="cb-bars"><li><span>Light</span><b>33%</b><i style="--v:33%"></i></li><li><span>Moderate</span><b>50%</b><i style="--v:50%"></i></li><li><span>Heavy</span><b>80%</b><i style="--v:80%"></i></li></ul></div><div><b>Authorship falls with AI use</b><ul class="cb-bars"><li><span>Light</span><b>67%</b><i style="--v:67%"></i></li><li><span>Moderate</span><b>0–20%</b><i style="--v:20%"></i></li><li><span>Heavy</span><b>0–20%</b><i style="--v:20%"></i></li></ul></div></div>
+  <figure class="cb-media cb-frame ar-pan"><img decoding="async" width="1511" height="1376" src="assets/asus/aff-v2.webp" alt="FigJam affinity map of creator interviews" loading="lazy"></figure>
+</section>
+
+<section id="question">
+  <p class="cb-label">The reframe</p>
+  <h2>Not a smarter agent. One that knows when to step back.</h2>
+  <blockquote class="cb-quote cb-question ar-strike"><p class="cb-old">How can an agent take friction away?</p><p>How can an agent take the busywork, and leave the judgment?</p></blockquote>
+</section>
+
+<section id="strategy">
+  <p class="cb-label">Strategy</p>
+  <h2>Three rules for the agent.</h2>
+  <div class="cb-cols three"><div><b>She decides first</b><p>Her pick before its read.</p></div><div><b>Quiet by default</b><p>Only when she’s stuck.</p></div><div><b>Undoable</b><p>Changes on a copy.</p></div></div>
+</section>
+
+<section id="decisions">
+  <p class="cb-label">Key decisions</p>
+  <h2>Four moments that shaped Productive.</h2>
+  <div class="cb-group">
+    <h3>She sets the goals. It files the rest.</h3>
+    <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/kickoff.png" alt="She sets 3 goals" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/corner.png" alt="The agent waits in the corner" loading="lazy"><img decoding="async" width="3200" height="1800" src="prototypes/asus/img/org.png" alt="Sources filed for her" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-midfi.png" alt="Grouped by her labels" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">She sets 3 goals</span><a href="prototypes/asus/index.html#kickoff">Try it ↗</a></figcaption></figure>
+  </div>
+  <div class="cb-group">
+    <h3>Hint, don’t fix.</h3>
+    <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a2-dot.png" alt="It lights up when she’s stuck" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a3-nudge.png" alt="Smallest hint first" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a5-copy.png" alt="The pattern, on a copy" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a7-next.png" alt="Next time, she does it alone" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">It lights up when she’s stuck</span><a href="prototypes/asus/index.html#build">Try it ↗</a></figcaption></figure>
+  </div>
+  <div class="cb-group">
+    <h3>It builds the options. She makes the call.</h3>
+    <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b1-compare.png" alt="3 layouts, her goals" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b2-preview.png" alt="Live preview" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b3-phone.png" alt="She finds the phone issue" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b4-lock.png" alt="She locks in, then sees its read" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">3 layouts, her goals</span><a href="prototypes/asus/index.html#decide">Try it ↗</a></figcaption></figure>
+  </div>
+  <div class="cb-group">
+    <h3>Her take first, then its read.</h3>
+    <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/e1-rate.png" alt="She rates her goals" loading="lazy" class=on><img decoding="async" width="1440" height="900" src="assets/asus/hf-e2-reveal.webp" alt="Its read, only where they differ" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-e2b-flag.webp" alt="She catches what it missed" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-e3-summary.png" alt="Summary in her words" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">She rates her goals</span><a href="prototypes/asus/index.html#review">Try it ↗</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="solution">
+  <p class="cb-label">The solution</p>
+  <h2>Lo-fi to hi-fi, the agent ended up in one quiet corner.</h2>
+  <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="1200" height="780" src="assets/asus/lofi.jpg" alt="Lo-fi" class="on"><img decoding="async" width="1440" height="900" src="assets/asus/midfi.webp" alt="Mid-fi" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/corner.png" alt="Hi-fi" loading="lazy"></div><figcaption class="ar-cap"><span class="ar-dots"><i class="on"></i><i></i><i></i></span><span class="ar-txt">Lo-fi</span><a href="prototypes/asus/index.html">Try the full prototype ↗</a></figcaption></figure>
+</section>
+
+<section id="impact">
+  <p class="cb-label">Impact</p>
+  <h2>Creators valued the thinking, as long as they stayed in control.</h2>
+  <blockquote class="cb-quote"><p>“Right now I want to be in the driver’s seat.”</p><cite>Test participant</cite></blockquote>
+  <p>Delivered to ASUS in December 2026 with the research, test results, and next steps.</p>
+</section>
+
+<section id="reflection">
+  <p class="cb-label">Reflection</p>
+  <h2>The friction is the feature.</h2>
+  <div class="cb-group"><h3>What I learned</h3><ol class="cb-take"><li><b>The brief narrows through questions.</b></li><li><b>Define friction by what it does to the person.</b></li><li><b>Early signals aren’t findings.</b> Say it out loud.</li></ol></div><div class="cb-group cb-aside"><h3>What I got wrong first</h3><p>Our kickoff filled in goals before the agent explained itself. The next version asks first.</p></div>
 </section>
 
   <footer id="foot">
@@ -105,5 +142,6 @@
 <script src="_build/case-notability.js?v=56885b59ae"></script>
 <script src="_build/fields.js?v=3146b04b7e"></script>
 <script src="_build/motion-v2.js?v=21ee725043"></script>
+<script src="_build/asus-motion.js?v=66ba0be139"></script>
 </body>
 </html>
