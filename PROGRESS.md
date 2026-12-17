@@ -615,12 +615,47 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 ### Milestone 24.0 — Writing centered + performance pass (Nov 20)
 - What changed:
   - Writing list and essays are centered in the page area like the case studies (`.wr` gets auto margins).
-  - `hero-field.js` skips the old forest hero when it isn't rendered (hidden by `direction-a.css` on every page). Saves a 294KB download and the pixel processing on Work, About, Play and Writing. Blocking JS on those pages went from 220–340ms to 0–14ms.
+  - `hero-field.js` skips the old forest hero when it isn't rendered (hidden by `direction-a.css` on every page). Saves a 294KB download and the pixel processing on Work, About, Play and Writing. Page weight on those pages dropped ~300KB each. (Correction after deploy: blocking JS on the live site is still ~200–230ms on a cold load; the 0–14ms figure came from local file:// testing and was wrong.)
   - The build stamps real width/height (and `decoding="async"`) onto case-study images so lazy images reserve their space. Fixes Baro's scroll jump (CLS 0.21 while scrolling on live). `case-b.css` adds `:where(.cb main) img{height:auto}` so nothing stretches.
   - Contexto's clutter-desktop image: 1.3MB → 436KB (1600px, q82; original in `portfolio-private/originals/`). Contexto prototype wallpaper: 343KB JPG → 42KB WebP.
   - `vercel.json` caching: hashed `_build/` and font files cached for a year, React for a week, images for a day (with background refresh). HTML still always fresh, so updates show instantly.
 - Primary inspiration used: Sophia ("very quick speeds and loading")
 - Anti-slop decision: No visual changes beyond the Writing centering.
 - Risk: Low. Revert = git revert; no content changed.
-- Status: ✅ Done · verify Baro CLS + cache headers on live after deploy
+- Status: ✅ Done · verified live Nov 20: Baro no scroll shifts, cache headers active, no JS errors
 - Review: [ ]
+
+### Milestone 25.0 — Hover aura on the homepage (Dec 15, branch home-aura)
+- What changed:
+  - Hovering a work card washes the page behind it in that card's own photo field (the baked field image, blurred 90px, about 40% strength, strongest near the card). Two layers crossfade so moving from card to card never flashes back to plain paper. Leaving fades it out.
+  - Code lives in `fields.js` (the aura block) and `direction-a.css` (16.0). To let it show, the page background now sits on `html` instead of `body` on pages with `.sb-main` (same color, nothing else moves).
+  - Off on touch screens. Reduced-motion users get a plain short fade.
+- Primary inspiration used: Teri Shim (terishim.com), the sides changing color on case-study hover. Layout stays Bao.
+- Anti-slop decision: It uses her real photo fields, not a made-up gradient, and it stays behind the work, never on top.
+- Risk: Low. Revert = remove 16.0 + the aura block.
+- Status: ❌ Removed Dec 15. Sophia said it looked muddy. Code taken out of fields.js and direction-a.css.
+- Review: [x]
+
+### Milestone 26.0 — Dig easter egg: the ant farm you can dig through (Dec 15, branch home-aura)
+- What changed:
+  - A small shovel stands in the footer grass (right side). Hover says "dig?". Click it and a full-screen ant farm slides up from her soil photo.
+  - Click and drag to dig (works with a finger too). Tunnels have the same stippled edge as the footer. Nine ants walk the ground line and wander into whatever tunnels you dig.
+  - 8 things are buried: 5 personal finds (film camera, a painting, a cat, Costa Rica, DJ setup) in the middle depths and 3 secrets near the bottom (Casper's bone, a note from her, the golden ant in the deepest corner). A faint lighter patch of soil hints where each one is.
+  - Uncover about 40% of an item and it pops, the counter goes up ("found 1 of 8"), and clicking it opens a small card with the photo and her line. Finding all 8 shows a closing card.
+  - "↑ back up" or Esc closes it. Reduced motion gets a fade and still ants.
+  - Code is `dig.js` (loaded after footer.js on Work, About, Play, Writing) plus `direction-a.css` 17.0. The FINDS list at the top of dig.js is the only part to edit.
+- Primary inspiration used: Sophia's idea, plus Melike Turgut's toy-physics feel. Reuses her existing ant farm footer look.
+- Anti-slop decision: No made-up content. Personal finds show "photo coming" and lines show "(sophia writes this line)" until she gives real ones. No drawn critters beyond the existing ant shape.
+- Risk: Medium-low. It's opt-in (only opens from the shovel). Not deployed.
+- Status: ❌ Removed Dec 15. Sophia hated it (blurry dirt, buggy ants). Replaced by the storybook "world" direction, first draft `_world-sand.html`.
+- Review: [ ] Sophia to play it, send 5 photos (assets/dig/) + 8 lines + the "found everything" line
+
+### Milestone 27.0 — Ant farm tile on Play (Dec 15, branch home-aura)
+- What changed:
+  - Her painted glass terrarium (`assets/terrarium/tunnels.webp`) is a Play tile, "Ant farm".
+  - 10 soft side-view ants, painted to match (muted brown, slightly see-through, no outlines), walk the tunnel floors and tilt with the slope.
+  - Clicking the tile glides it up big over a cream blur. Back, Esc or a click outside glides it home. `Play.html#ant-farm` opens it directly.
+  - Taken out of the homepage sidebar ("placement really bad"). The first top-down code ants were rejected as "not same style".
+  - Play now holds a set of bug terrariums (config in terrarium.js `TERRA`). Ants first, then Casper's terrarium is her painting split into layers by hand (`casper-bg.webp` = empty terrarium with him painted out, `casper-cut.webp` = Casper). He rocks like a leaf, leans toward the cursor when open, and says his lines on click. The ant farm, when open, has digging with 7 finds cut from her asset sheet.
+- Status: 🟡 Draft, verified by screenshots (tile, open, ant close-up, Casper tile)
+- Review: [ ] Sophia

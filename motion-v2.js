@@ -71,6 +71,20 @@
     });
   }
 
+  // Work cards and Play tiles: each fades in from its own moment, but they all land together.
+  function converge(els, total) {
+    total = total || 720;
+    var order = els.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
+    els.forEach(function (el, i) {
+      var d = Math.round(order[i] / Math.max(1, els.length - 1) * total * .5);
+      el.animate([{ opacity: 0, transform: "translateY(18px) scale(.97)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+        { duration: total - d, delay: d, easing: "cubic-bezier(.5,0,0,1)", fill: "backwards" });
+    });
+  }
+  window.SfConverge = converge;
+  when("a.wcard", function () { converge([].slice.call(document.querySelectorAll("a.wcard"))); });
+  when(".pl-item", function () { converge([].slice.call(document.querySelectorAll(".pl-item:not(.is-hidden)"))); });
+
   // Nav pill: sits on the current page, slides to whatever you hover.
   when(".sb-nav a", function () {
     var nav = document.querySelector(".sb-nav"), pill = document.createElement("span");
@@ -85,6 +99,24 @@
     nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("pointerenter", function () { go(a); }); a.addEventListener("focus", function () { go(a); }); });
     nav.addEventListener("pointerleave", function () { go(); });
     addEventListener("resize", function () { pill.classList.add("m-first"); go(); requestAnimationFrame(function () { pill.classList.remove("m-first"); }); });
+  });
+
+  // About: sections and snapshots rise in as they scroll into view, same as the case studies.
+  when(".abn .abn-sec", function () {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("m-on"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .05 });
+    var els = [].slice.call(document.querySelectorAll(".abn-sec > *, .abn-rows > li, .abn-snap"));
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight * .9) return;
+      var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.classList.add("m-rev"); el.style.setProperty("--m-d", Math.min(sib, 5) * 60 + "ms"); io.observe(el);
+    });
+  });
+  when(".abn-top", function (top) {
+    var els = [].slice.call(top.querySelectorAll(".abn-body > p, .abn-lemon"));
+    els.forEach(function (el) { el.classList.add("m-enter"); });
+    on(els, 120, 400);
   });
 
   // Case studies: each section's blocks rise in as they scroll into view (max 4 staggered, 60ms apart).

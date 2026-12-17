@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baro Behavior · 0-to-1 Product | Sophia Clancy</title>
+<meta name="description" content="Case study: leading 5 engineers to turn behavioral science and Figma designs into Baro, a 0-to-1 behavior intervention product for teachers and students." />
+<link rel="icon" href="favicon.ico?v=2" sizes="any" />
+<link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
+<link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
+<style id="pk-case">
+.m-sec .m-h2{max-width:32ch;text-wrap:balance}.m-sec .lead{margin:-12px 0 28px;max-width:680px;font-size:16.5px;line-height:1.6;color:rgba(42,37,32,.68)}.m-sec .lead.after{margin:28px 0 20px}
+.g3{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.g4{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.c{min-width:0;padding:18px;border-radius:12px;background:#f7f6f3}.c-k{margin:0 0 8px;font-size:12px;font-weight:500;color:#17708a}.c h3{margin:0 0 5px;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#2a2520}.c p:last-child{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.7)}
+.sub{margin:32px 0 12px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(42,37,32,.5)}
+.pk-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:44px;padding:clamp(18px,4vw,48px) clamp(18px,7vw,96px);border-radius:14px;background:#17708a}.pk-hero figure{margin:0;min-width:0;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#fffbf3;box-shadow:0 18px 40px -22px rgba(0,16,50,.7)}.pk-hero img{display:block;width:100%;height:100%;object-fit:cover}.pk-hero .fit img{object-fit:contain}
+.pk-fig{margin:0 0 16px}.pk-fig img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(42,37,32,.08)}.pk-fig figcaption{margin:9px 0 0;font-size:13px;line-height:1.45;color:rgba(42,37,32,.6)}
+.pk-person{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:12px;background:#f7f6f3}.pk-person img{display:block;width:88px;height:88px;border-radius:12px;object-fit:cover;background:#fff}.pk-person h3{margin:0 0 3px;font-size:16px;line-height:1.3;font-weight:500;color:#2a2520}.pk-person p{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.7)}
+.pk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0}.pk-stats div{min-width:0;padding:10px 8px;border-radius:9px;background:#f7f6f3}.pk-stats dt{order:2;font-size:12px;line-height:1.25;color:rgba(42,37,32,.62)}.pk-stats div{display:flex;flex-direction:column;gap:2px}.pk-stats dd{order:1;margin:0;font-size:19px;line-height:1.15;font-weight:500;letter-spacing:-.015em;color:#17708a}
+.why{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:rgba(42,37,32,.68)}.why b{font-weight:500;color:#2a2520}
+.pk-shot{display:grid;place-items:center;margin:0;padding:clamp(18px,3vw,32px);border-radius:14px;background:#17708a}.pk-shot img{display:block;width:min(100%,270px);aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#fffbf3;box-shadow:0 18px 40px -22px rgba(0,16,50,.7)}.pk-shot.fit img{width:min(100%,340px);aspect-ratio:auto}
+.kd .kd-t>p:not(.why){margin-bottom:0}.kd .kd-t .why{margin-top:16px}
+.refl{margin:0;max-width:680px;font-size:17px;line-height:1.55;color:rgba(42,37,32,.74)}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.pk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pk-hcd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:h}.pk-hcd li{position:relative;min-width:0;padding:16px;border-radius:12px;background:#f7f6f3;counter-increment:h}.pk-hcd li::before{content:counter(h);display:grid;place-items:center;width:24px;height:24px;margin-bottom:12px;border-radius:50%;background:#e4edf9;color:#17708a;font-size:12.5px;font-weight:600}.pk-hcd li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:2px;background:#17708a}.pk-hcd b{display:block;margin-bottom:4px;font-size:15.5px;font-weight:500;color:#2a2520}.pk-hcd span{display:block;font-size:13.5px;line-height:1.4;color:rgba(42,37,32,.68)}.pk-hcd .end{background:#17708a}.pk-hcd .end::before{background:rgba(255,255,255,.2);color:#fff}.pk-hcd .end b{color:#fff}.pk-hcd .end span{color:rgba(255,255,255,.84)}
+.pk-values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}.pk-values li{min-width:0;padding:14px;border-radius:12px;background:#f7f6f3;font-size:13.5px;line-height:1.4;color:rgba(42,37,32,.68)}.pk-values b{display:block;margin-bottom:4px;font-size:14.5px;line-height:1.3;font-weight:500;color:#2a2520}
+.pk-seg{min-width:0;padding:20px;border-radius:12px;background:#f7f6f3}.pk-seg header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.pk-seg img{flex:none;display:block;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff}.pk-seg h3{margin:0 0 2px;font-size:17px;line-height:1.3;font-weight:500;color:#2a2520}.pk-seg header p{margin:0;font-size:13.5px;color:rgba(42,37,32,.62)}.pk-seg dl{display:grid;gap:12px;margin:0}.pk-seg dt{margin-bottom:2px;font-size:12px;font-weight:500;color:#17708a}.pk-seg dd{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.72)}
+.pk-tag{display:inline-block;margin:10px 0 0!important;padding:3px 9px;border-radius:99px;background:#e4edf9;color:#17708a!important;font-size:12px!important;line-height:1.4!important;font-weight:500}.kd .kd-t .pk-tag+h3{margin-top:8px}
+.pk-del{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.pk-del li{padding:8px 13px;border-radius:99px;background:#e4edf9;color:#0a3f85;font-size:14px;font-weight:500}
+@media (max-width:860px){.pk-hcd,.pk-values{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-hcd li::after{display:none}}
+@media (max-width:620px){.pk-hcd,.pk-values{grid-template-columns:minmax(0,1fr)}}
+.b-hero{margin-top:44px;padding:clamp(16px,4vw,44px);border-radius:14px;background:#b7dcec}.b-shot{margin:0;min-width:0}.b-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 16px 40px -24px rgba(10,50,70,.55),0 0 0 1px rgba(20,60,80,.1)}
+#student .question{margin-top:8px}
+.ms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}.ms li{min-width:0;padding:12px;border-radius:10px;background:#f7f6f3;font-size:13px;line-height:1.35;color:rgba(42,37,32,.68)}.ms span{display:grid;place-items:center;width:22px;height:22px;margin-bottom:9px;border-radius:50%;background:#17708a;color:#fff;font-size:12px;font-weight:500}.ms b{display:block;margin-bottom:3px;font-size:14px;line-height:1.25;font-weight:500;color:#2a2520}.ms li:last-child{background:none;box-shadow:inset 0 0 0 1px rgba(42,37,32,.16)}.ms li:last-child span{background:rgba(42,37,32,.5)}
+.lg{padding:clamp(18px,3vw,28px);border-radius:14px;background:#e3f1f6}.lg-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.lg-top p{margin:0;font-size:18px;line-height:1.3;font-weight:500;color:#2a2520}.lg-seg{display:flex;gap:3px;padding:3px;border-radius:99px;background:rgba(23,112,138,.14)}.lg-seg button{min-height:38px;padding:0 15px;border:0;border-radius:99px;background:none;font:500 14px var(--sans);color:#22586a;cursor:pointer}.lg-seg button[aria-pressed="true"]{background:#17708a;color:#fff}.lg-seg button:focus-visible{outline:2px solid #17708a;outline-offset:2px}.lg-ex{margin:14px 0 16px;font-size:15px;line-height:1.5;color:rgba(42,37,32,.74)}.lg-ex b{font-weight:500;color:#2a2520}
+.lg-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}.lg-ph li{position:relative;min-width:0;padding:16px;border-radius:12px;background:#fff}.lg-ph li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:#17708a}.lg-ph span{display:block;margin-bottom:7px;font-size:12.5px;font-weight:500;color:#17708a}.lg-ph b{display:block;margin-bottom:6px;font-size:16px;line-height:1.3;font-weight:500;color:#2a2520}.lg-ph em{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:rgba(42,37,32,.64)}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ch{min-width:0;padding:20px;border-radius:12px;background:#f7f6f3}.ch h3{margin:0 0 8px;font-size:17px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#2a2520}.ch p{margin:0;font-size:14.5px;line-height:1.55;color:rgba(42,37,32,.7)}.ch .ch-d{margin-top:12px;padding-top:12px;border-top:1px solid rgba(42,37,32,.1)}.ch-d b{font-weight:500;color:#2a2520}
+@media (max-width:860px){.ms{grid-template-columns:repeat(2,minmax(0,1fr))}.chs,.lg-ph{grid-template-columns:minmax(0,1fr)}.lg-ph li::after{display:none}}
+</style>
+<style id="perf-vt">
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.sb{view-transition-name:sb}
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
+</head>
+<body class="cs-min cs-boxes">
+
+<aside class="rail">
+  <a class="back" href="./" data-home><svg viewBox="0 0 13 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3 3 9l6 6"/></svg>BACK TO HOME</a>
+  <a class="owner" href="./" data-home>Sophia Clancy</a>
+  <p class="k">Case Study</p>
+  <p class="p">Baro</p>
+  <ul class="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#challenge">The Challenge</a></li>
+    <li><a href="#role">My Role</a></li>
+    <li><a href="#system">The Product</a></li>
+    <li><a href="#logic">Behavior Logic</a></li>
+    <li><a href="#teacher">Teacher Flow</a></li>
+    <li><a href="#student">Student Flow</a></li>
+    <li><a href="#hard">Hard Problems</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</aside>
+
+<main>
+<section id="overview" class="m-sec first">
+  <div class="m-hero">
+    <p class="m-eyebrow">Baro Behavior</p>
+    <h1 class="m-h1">Turning behavioral science into a product teachers can use.</h1>
+    <p class="m-lede">Baro helps teachers support individual students through behavior interventions. As project manager, I led 5 engineers in taking it from a founder’s expertise and Figma designs to a 0-to-1 web product.</p>
+    <span class="m-soon"><i></i>0-to-1 product · Teacher + student web app</span>
+  </div>
+  <div class="b-hero"><figure class="b-shot"><img width="1440" height="1024" src="assets/baro/t-home.webp" alt="Baro teacher home showing student cards" loading="lazy" decoding="async"></figure></div>
+  <dl class="m-meta">
+    <div><dt>Role</dt><dd>Project Manager</dd></div>
+    <div><dt>Timeline</dt><dd>Sept – Dec 2025</dd></div>
+    <div><dt>Team</dt><dd>5 engineers, working with the founder</dd></div>
+    <div><dt>Skills</dt><dd>Product scoping, technical translation,<br>behavioral science</dd></div>
+  </dl>
+</section>
+
+<section id="challenge" class="m-sec">
+  <p class="m-label">The challenge</p>
+  <h2 class="m-h2">The expertise existed. It just wasn’t buildable yet.</h2>
+  <p class="lead">The founder knew exactly how a good intervention should work, and the Figma file showed how it should look. But engineers can’t build from terms like “variable ratio reinforcement.” Every clinical idea needed to become a rule, a state, or a screen.</p>
+  <div class="question"><p>How might we turn expert behavioral knowledge into product logic that 5 engineers could build, and a busy teacher could trust?</p></div>
+</section>
+
+<section id="role" class="m-sec">
+  <p class="m-label">My role</p>
+  <h2 class="m-h2">I translated between the founder, the designs, and the engineers.</h2>
+  <p class="lead">My cognitive science background helped me understand the behavioral concepts well enough to explain them in engineering terms. We organized the build into seven milestones, each pairing planned work and a clear deliverable with specific questions for the founder.</p>
+  <ol class="ms"><li><span>1</span><b>Accounts</b>Teacher and student login</li><li><span>2</span><b>Dashboards</b>Core screens and tabs</li><li><span>3</span><b>Teacher Prep</b>Add students, match interventions</li><li><span>4</span><b>Teacher Launch</b>Run timed interventions</li><li><span>5</span><b>Teacher Review</b>Progress and insights</li><li><span>6</span><b>Student pages</b>Prep, launch, and review</li><li><span>7</span><b>AI</b>Optional assistant</li></ol>
+</section>
+
+<section id="system" class="m-sec">
+  <p class="m-label">The product</p>
+  <h2 class="m-h2">Two experiences, built around the same three steps.</h2>
+  <p class="lead">Baro supports one student at a time, because individual support was the point. Teachers and students both move through the same structure, even though each sees something different.</p>
+  <div class="g3">
+    <article class="c"><p class="c-k">Prep</p><h3>Set the plan</h3><p>Teachers describe a behavior and choose an intervention. Students see their goal and rewards.</p></article>
+    <article class="c"><p class="c-k">Launch</p><h3>Run the session</h3><p>Teachers start a session for selected students. Students track their points live.</p></article>
+    <article class="c"><p class="c-k">Review</p><h3>See what changed</h3><p>Both sides look back at progress, points, and achievements.</p></article>
+  </div>
+</section>
+
+<section id="logic" class="m-sec">
+  <p class="m-label">Behavior logic</p>
+  <h2 class="m-h2">One question decides how a student gets rewarded.</h2>
+  <p class="lead">The behavior tree covers 41 behaviors across 6 categories. Each one is tagged by type, and that tag sets the reward schedule. Rewards then fade in three phases, so a student can build a habit without depending on constant points.</p>
+  <div class="lg" id="lg">
+    <div class="lg-top"><p>Does the behavior have a clear start and finish?</p><div class="lg-seg" role="group" aria-label="Behavior type"><button type="button" data-m="d" aria-pressed="true">Yes · Discrete</button><button type="button" data-m="c" aria-pressed="false">No · Continuous</button></div></div>
+    <p class="lg-ex" id="lgEx"><b>Example:</b> inappropriate language. <b>Schedule:</b> ratio, based on how many times the goal behavior happens.</p>
+    <ol class="lg-ph">
+      <li><span>1 · Adoption</span><b id="lg1">Every instance earns a point</b><em>At least 1 week or 3 sessions</em></li>
+      <li><span>2 · Growth</span><b id="lg2">The ratio grows as goals are met</b><em>Until 80% of the goal on 3 of 5 days</em></li>
+      <li><span>3 · Maintenance</span><b id="lg3">Rewards become variable</b><em>Difficulty keeps increasing over time</em></li>
+    </ol>
+  </div>
+</section>
+
+<section id="teacher" class="m-sec">
+  <p class="m-label">Teacher flow</p>
+  <h2 class="m-h2">Turning a hard judgment call into guided steps.</h2>
+  <div class="kd"><div class="kd-t"><span class="kd-n">1</span><h3>Narrow from broad to specific.</h3><p>Teachers move from a category to one target behavior. Those answers give the behavior tree what it needs to recommend an intervention.</p></div><figure class="b-shot"><img width="1440" height="1024" src="assets/baro/t-add1.webp" alt="Choosing specific behaviors during student intake" loading="lazy" decoding="async"></figure></div>
+  <div class="kd"><div class="kd-t"><span class="kd-n">2</span><h3>Launch in three steps.</h3><p>Select students, choose settings, and start. The barometer counts down, so the session has a clear beginning.</p></div><figure class="b-shot"><img width="1440" height="1024" src="assets/baro/t-launch2.webp" alt="Barometer countdown before an intervention starts" loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section id="student" class="m-sec">
+  <p class="m-label">Student flow</p>
+  <h2 class="m-h2">Keeping goals clear and motivation kind.</h2>
+  <div class="kd"><div class="kd-t"><span class="kd-n">3</span><h3>Show progress in the moment.</h3><p>Students see points and achievements at a glance, while the reward logic stays behind the scenes.</p></div><figure class="b-shot"><img width="1440" height="1024" src="assets/baro/s-active.webp" alt="Student view of points earned during a session" loading="lazy" decoding="async"></figure></div>
+  <div class="kd"><div class="kd-t"><span class="kd-n">4</span><h3>Write goals in a student’s words.</h3><p>“I will raise my hand and wait until the teacher calls on me.” A goal should be easy to picture and repeat.</p></div><figure class="b-shot"><img width="1440" height="464" src="assets/baro/s-goal.webp" alt="Student goal written in first person" loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section id="hard" class="m-sec">
+  <p class="m-label">Hard problems</p>
+  <h2 class="m-h2">The hardest part was everything between the design and the code.</h2>
+  <div class="chs">
+    <article class="ch"><h3>Figma didn’t translate directly.</h3><p>A single student screen could change with the reward schedule, session state, or whether rewards were unlocked. Static frames couldn’t capture all of that logic.</p><p class="ch-d"><b>How we handled it:</b> we built in milestones, tied requirements back to Figma, and marked features like chat as optional for the prototype.</p></article>
+    <article class="ch"><h3>Behavioral science had to become rules.</h3><p>Concepts like reinforcement schedules are precise for clinicians but abstract for engineers. A vague requirement would have changed the intervention itself.</p><p class="ch-d"><b>How we handled it:</b> we turned them into explicit tags, thresholds, and if-then logic.</p></article>
+    <article class="ch"><h3>AI could have come too early.</h3><p>An LLM could eventually recommend interventions, but the first version needed behavior teachers could predict and understand.</p><p class="ch-d"><b>How we handled it:</b> we started with decision-tree logic and kept AI as a later, optional milestone.</p></article>
+  </div>
+</section>
+
+<section id="reflection" class="m-sec">
+  <p class="m-label">Reflection</p>
+  <h2 class="m-h2">A good spec is an act of translation.</h2>
+  <p class="refl">Baro taught me that managing a 0-to-1 product means understanding the domain deeply enough to protect what matters. Knowing why a reward schedule works helped me make better scope decisions, ask the founder better questions, and give engineers requirements they could actually build.</p>
+</section>
+  <footer>
+    <p class="eyebrow">Connect with me</p>
+    <p>Built with a team of 5 engineers. Say hi at <a href="mailto:sophiaclancy@berkeley.edu">sophiaclancy@berkeley.edu</a></p>
+    <div class="nextcs"><a href="Play.html">← All play</a><a href="Sand.html">Next: Sand →</a></div>
+  </footer>
+</main>
+<script src="_build/case-notability.js?v=75a2d66882"></script>
+<script>
+(function(){var r=document.getElementById("lg");if(!r)return;var D={d:['<b>Example:</b> inappropriate language. <b>Schedule:</b> ratio, based on how many times the goal behavior happens.','Every instance earns a point','The ratio grows as goals are met','Rewards become variable'],c:['<b>Example:</b> off-task disruption. <b>Schedule:</b> interval, based on checking in over time.','Frequent, fixed check-ins earn points','The interval grows as goals are met','Check-ins become variable']};
+[].forEach.call(r.querySelectorAll("button"),function(b){b.onclick=function(){[].forEach.call(r.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});var v=D[b.dataset.m];document.getElementById("lgEx").innerHTML=v[0];document.getElementById("lg1").textContent=v[1];document.getElementById("lg2").textContent=v[2];document.getElementById("lg3").textContent=v[3]}})})();
+</script>
+</body>
+</html>

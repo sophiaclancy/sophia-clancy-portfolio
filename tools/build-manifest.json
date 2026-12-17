@@ -671,6 +671,34 @@
       "out": "assets/asus/sketch-vit.webp",
       "from": 223176,
       "to": 127808
+    },
+    "assets/terrarium/dreamy.png": {
+      "src": "2396045:1797375837261.1787",
+      "used": true,
+      "out": "assets/terrarium/dreamy.webp",
+      "from": 2396045,
+      "to": 103838
+    },
+    "assets/terrarium/sheet.png": {
+      "src": "2716810:1797377040938.3096",
+      "used": true,
+      "out": "assets/terrarium/sheet.webp",
+      "from": 2716810,
+      "to": 173936
+    },
+    "assets/terrarium/casper-guide.png": {
+      "src": "2849609:1797379422809.5022",
+      "used": true,
+      "out": "assets/terrarium/casper-guide.webp",
+      "from": 2849609,
+      "to": 169302
+    },
+    "assets/terrarium/casper-scene.png": {
+      "src": "2593392:1797379422786.1316",
+      "used": true,
+      "out": "assets/terrarium/casper-scene.webp",
+      "from": 2593392,
+      "to": 105892
     }
   },
   "outputs": {
@@ -730,7 +758,10 @@
     "_build/writing.js": "writing.jsx",
     "_build/asus-deck.css": "asus-deck.css",
     "_build/asus-motion.js": "asus-motion.js",
-    "_build/asus-motion.css": "asus-motion.css"
+    "_build/asus-motion.css": "asus-motion.css",
+    "_build/terrarium.js": "terrarium.js",
+    "_build/food.js": "food.js",
+    "_build/cs-kit.css": "cs-kit.css"
   },
   "fonts": {
     "vendor/fonts/e8c39833b2.css": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=Space+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap",

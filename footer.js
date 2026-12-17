@@ -152,6 +152,7 @@
     for (var x = 0; x < W; x += 5 + R2() * 9) { var hh = 6 + R2() * (R2() < .1 ? 26 : 12), lean = (R2() - .5) * 8; html += '<path d="M' + x.toFixed(1) + " " + (G + 3) + " q" + (lean / 2).toFixed(1) + " " + (-hh / 2).toFixed(1) + " " + lean.toFixed(1) + " " + (-hh).toFixed(1) + '"/>'; }
     for (var k = 0, nf = Math.round(W / 160); k < nf; k++) { var fx = 40 + R2() * (W - 80), fh = 22 + R2() * 18; html += '<path d="M' + fx.toFixed(1) + " " + (G + 3) + " l0 " + (-fh).toFixed(1) + '"/><circle class="fl' + (k % 3 ? "" : " b") + '" cx="' + fx.toFixed(1) + '" cy="' + (G - fh).toFixed(1) + '" r="3.2"/>'; }
     svg.innerHTML = html + "</g>";
+    st.G = G; st.W = W; st.svg = svg; (st.foragers || []).forEach(function (fo) { if (fo.food) fo.food.remove(); fo.el.remove(); }); st.foragers = [];
     var R3 = rng(11); st.ants = [];
     lay.tunnels.forEach(function (t) {
       var p = document.createElementNS(NS, "path"); p.setAttribute("d", smooth(t, W, H)); p.setAttribute("fill", "none"); svg.appendChild(p);
@@ -163,7 +164,34 @@
     });
     step(st, 0);
   }
+  // Foragers: when food lands on the grass (Writing page easter egg), ants come in from the nearest edge,
+  // grab it, and haul it back out.
+  function forage(st, x, ch) {
+    if (!st.svg) return;
+    var food = document.createElementNS(NS, "text"); food.setAttribute("class", "sf-food"); food.setAttribute("x", x.toFixed(1)); food.setAttribute("y", (st.G + 1).toFixed(1));
+    food.setAttribute("text-anchor", "middle"); food.textContent = ch; st.svg.appendChild(food);
+    var fromLeft = x < st.W / 2, n = 1 + (Math.random() < .5 ? 1 : 0);
+    for (var i = 0; i < n; i++) {
+      var a = document.createElementNS(NS, "g"); a.setAttribute("class", "sf-ant"); a.innerHTML = ANT; st.svg.appendChild(a);
+      st.foragers.push({ el: a, x: fromLeft ? -14 - i * 16 : st.W + 14 + i * 16, tx: x + (fromLeft ? -6 : 6) - (fromLeft ? i * 9 : -i * 9), d: fromLeft ? 1 : -1, v: 150 + Math.random() * 40, phase: "go", wait: 0, food: i === 0 ? food : null, lead: i === 0 });
+    }
+  }
+  function stepForagers(st, dt) {
+    if (!st.foragers || !st.foragers.length) return;
+    st.foragers = st.foragers.filter(function (fo) {
+      if (fo.phase === "go") { fo.x += fo.d * fo.v * dt; if ((fo.d > 0 && fo.x >= fo.tx) || (fo.d < 0 && fo.x <= fo.tx)) { fo.x = fo.tx; fo.phase = "wait"; } }
+      else if (fo.phase === "wait") { fo.wait += dt; if (fo.wait > .55) { fo.phase = "back"; fo.d = -fo.d; } }
+      else { fo.x += fo.d * fo.v * .75 * dt; }
+      var bob = fo.phase === "wait" ? Math.sin(fo.wait * 30) * .6 : 0, y = st.G + bob;
+      fo.el.setAttribute("transform", "translate(" + fo.x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + (fo.d > 0 ? 1.25 : -1.25) + " 1.25)");
+      if (fo.food && fo.phase === "back") { fo.food.setAttribute("x", (fo.x + fo.d * 9).toFixed(1)); fo.food.setAttribute("y", (y - 3).toFixed(1)); fo.food.classList.add("is-carried"); }
+      var gone = fo.phase === "back" && (fo.x < -30 || fo.x > st.W + 30);
+      if (gone) { if (fo.food) fo.food.remove(); fo.el.remove(); }
+      return !gone;
+    });
+  }
   function step(st, dt) {
+    stepForagers(st, dt);
     st.ants.forEach(function (a) {
       a.s += a.d * a.v * dt; if (a.s > a.len) { a.s = a.len; a.d = -1; } if (a.s < 0) { a.s = 0; a.d = 1; }
       var q1 = a.p.getPointAtLength(a.s), q2 = a.p.getPointAtLength(Math.min(a.len, Math.max(0, a.s + a.d * 2)));
@@ -206,8 +234,14 @@
     if (document.readyState === "complete") (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 });
     else addEventListener("load", function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 }); });
     new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; if (st.vis) load(); }, { rootMargin: "400px 0px" }).observe(f);
+    // hook for the food easter egg: page-space ground line + a way to drop food on it
+    window.SfFarm = {
+      ready: function () { return !!st.svg; },
+      groundY: function () { var r = f.getBoundingClientRect(); return r.top + scrollY + (st.G || 0); },
+      land: function (pageX, ch) { var r = f.getBoundingClientRect(); forage(st, pageX - r.left - scrollX, ch); }
+    };
     var last = performance.now();
-    (function tick(now) { var dt = Math.min(64, now - last) / 1000; last = now; if (st.vis && !reduce && st.ants.length && !document.hidden) step(st, dt); requestAnimationFrame(tick); })(last);
+    (function tick(now) { var dt = Math.min(64, now - last) / 1000; last = now; if (st.vis && st.ants.length && !document.hidden && (!reduce || (st.foragers && st.foragers.length))) step(st, dt); requestAnimationFrame(tick); })(last);
     var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(f.clientWidth - st.w) > 2) layout(); }, 200); });
   }
   var tries = 0;

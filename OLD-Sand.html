@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sand · Helping People Feel Time | Sophia Clancy</title>
+<meta name="description" content="Case study: Sand, a speculative AR glasses, ring, and app system that helps people sense focus and fatigue in real time. FigBuild 2026." />
+<link rel="icon" href="favicon.ico?v=2" sizes="any" />
+<link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
+<link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
+<style id="pk-case">
+.m-sec .m-h2{max-width:32ch;text-wrap:balance}.m-sec .lead{margin:-12px 0 28px;max-width:680px;font-size:16.5px;line-height:1.6;color:rgba(42,37,32,.68)}.m-sec .lead.after{margin:28px 0 20px}
+.g3{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.g2{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.g4{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.c{min-width:0;padding:18px;border-radius:12px;background:#f7f6f3}.c-k{margin:0 0 8px;font-size:12px;font-weight:500;color:#2f6399}.c h3{margin:0 0 5px;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#2a2520}.c p:last-child{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.7)}
+.sub{margin:32px 0 12px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(42,37,32,.5)}
+.pk-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:44px;padding:clamp(18px,4vw,48px) clamp(18px,7vw,96px);border-radius:14px;background:#2f6399}.pk-hero figure{margin:0;min-width:0;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#fffbf3;box-shadow:0 18px 40px -22px rgba(0,16,50,.7)}.pk-hero img{display:block;width:100%;height:100%;object-fit:cover}.pk-hero .fit img{object-fit:contain}
+.pk-fig{margin:0 0 16px}.pk-fig img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(42,37,32,.08)}.pk-fig figcaption{margin:9px 0 0;font-size:13px;line-height:1.45;color:rgba(42,37,32,.6)}
+.pk-person{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:12px;background:#f7f6f3}.pk-person img{display:block;width:88px;height:88px;border-radius:12px;object-fit:cover;background:#fff}.pk-person h3{margin:0 0 3px;font-size:16px;line-height:1.3;font-weight:500;color:#2a2520}.pk-person p{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.7)}
+.pk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0}.pk-stats div{min-width:0;padding:10px 8px;border-radius:9px;background:#f7f6f3}.pk-stats dt{order:2;font-size:12px;line-height:1.25;color:rgba(42,37,32,.62)}.pk-stats div{display:flex;flex-direction:column;gap:2px}.pk-stats dd{order:1;margin:0;font-size:19px;line-height:1.15;font-weight:500;letter-spacing:-.015em;color:#2f6399}
+.why{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:rgba(42,37,32,.68)}.why b{font-weight:500;color:#2a2520}
+.pk-shot{display:grid;place-items:center;margin:0;padding:clamp(18px,3vw,32px);border-radius:14px;background:#2f6399}.pk-shot img{display:block;width:min(100%,270px);aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#fffbf3;box-shadow:0 18px 40px -22px rgba(0,16,50,.7)}.pk-shot.fit img{width:min(100%,340px);aspect-ratio:auto}
+.kd .kd-t>p:not(.why){margin-bottom:0}.kd .kd-t .why{margin-top:16px}
+.refl{margin:0;max-width:680px;font-size:17px;line-height:1.55;color:rgba(42,37,32,.74)}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.pk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pk-hcd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:h}.pk-hcd li{position:relative;min-width:0;padding:16px;border-radius:12px;background:#f7f6f3;counter-increment:h}.pk-hcd li::before{content:counter(h);display:grid;place-items:center;width:24px;height:24px;margin-bottom:12px;border-radius:50%;background:#e4edf9;color:#2f6399;font-size:12.5px;font-weight:600}.pk-hcd li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:2px;background:#2f6399}.pk-hcd b{display:block;margin-bottom:4px;font-size:15.5px;font-weight:500;color:#2a2520}.pk-hcd span{display:block;font-size:13.5px;line-height:1.4;color:rgba(42,37,32,.68)}.pk-hcd .end{background:#2f6399}.pk-hcd .end::before{background:rgba(255,255,255,.2);color:#fff}.pk-hcd .end b{color:#fff}.pk-hcd .end span{color:rgba(255,255,255,.84)}
+.pk-values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}.pk-values li{min-width:0;padding:14px;border-radius:12px;background:#f7f6f3;font-size:13.5px;line-height:1.4;color:rgba(42,37,32,.68)}.pk-values b{display:block;margin-bottom:4px;font-size:14.5px;line-height:1.3;font-weight:500;color:#2a2520}
+.pk-seg{min-width:0;padding:20px;border-radius:12px;background:#f7f6f3}.pk-seg header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.pk-seg img{flex:none;display:block;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff}.pk-seg h3{margin:0 0 2px;font-size:17px;line-height:1.3;font-weight:500;color:#2a2520}.pk-seg header p{margin:0;font-size:13.5px;color:rgba(42,37,32,.62)}.pk-seg dl{display:grid;gap:12px;margin:0}.pk-seg dt{margin-bottom:2px;font-size:12px;font-weight:500;color:#2f6399}.pk-seg dd{margin:0;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.72)}
+.pk-tag{display:inline-block;margin:10px 0 0!important;padding:3px 9px;border-radius:99px;background:#e4edf9;color:#2f6399!important;font-size:12px!important;line-height:1.4!important;font-weight:500}.kd .kd-t .pk-tag+h3{margin-top:8px}
+.pk-del{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.pk-del li{padding:8px 13px;border-radius:99px;background:#e4edf9;color:#0a3f85;font-size:14px;font-weight:500}
+@media (max-width:860px){.pk-hcd,.pk-values{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-hcd li::after{display:none}}
+@media (max-width:620px){.pk-hcd,.pk-values{grid-template-columns:minmax(0,1fr)}}
+.stat b{display:block;margin-bottom:6px;font-size:38px;line-height:1;font-weight:500;letter-spacing:-.025em;color:#2f6399}
+.sys img{display:block;width:100%;height:150px;object-fit:contain;margin-bottom:14px;border-radius:10px;background:#fff}.sys img.tall{object-fit:cover;object-position:top}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:clamp(16px,3vw,32px);border-radius:14px;background:linear-gradient(135deg,#d6e6f5,#eef2f5 60%,#f3e8d4)}.phones figure{margin:0;min-width:0}.phones img{display:block;width:100%;height:auto}.phones figcaption{margin-top:8px;text-align:center;font-size:13px;line-height:1.3;color:rgba(42,37,32,.72)}
+.question b{font-weight:500}
+.af{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/9;background:#e6eef5}.af iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.af .live-tag{z-index:3}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tc{min-width:0;padding:18px 18px 0;border-radius:14px;background:#f7f6f3;overflow:hidden}.tc h3{margin:0 0 4px;font-size:17px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#2a2520}.tc>p:not(.c-k){margin:0 0 14px;min-height:44px;font-size:14.5px;line-height:1.5;color:rgba(42,37,32,.7)}.tc iframe{display:block;width:calc(100% + 36px);margin:0 -18px;aspect-ratio:1/1.32;border:0}
+.tw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,32px);border-radius:14px;background:#f7f6f3}.tw h3{margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.015em;color:#2a2520}.tw p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:rgba(42,37,32,.7)}.tw ul{margin:0 0 18px;padding-left:18px;font-size:14.5px;line-height:1.75;color:rgba(42,37,32,.72)}.tw iframe{display:block;width:100%;aspect-ratio:1/1.5;border:0;border-radius:14px}
+@media (max-width:760px){.tg,.tw{grid-template-columns:minmax(0,1fr)}.af{aspect-ratio:4/3}.tc>p:not(.c-k){min-height:0}}
+@media (max-width:760px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="perf-vt">
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.sb{view-transition-name:sb}
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
+</head>
+<body class="cs-min cs-boxes">
+
+<aside class="rail">
+  <a class="back" href="./" data-home><svg viewBox="0 0 13 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3 3 9l6 6"/></svg>BACK TO HOME</a>
+  <a class="owner" href="./" data-home>Sophia Clancy</a>
+  <p class="k">Case Study</p>
+  <p class="p">Sand</p>
+  <ul class="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#moments">Three Moments</a></li>
+    <li><a href="#app">The App</a></li>
+    <li><a href="#edge">Edge Cases</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</aside>
+
+<main>
+<section id="overview" class="m-sec first">
+  <div class="m-hero">
+    <p class="m-eyebrow">Sand · FigBuild 2026</p>
+    <h1 class="m-h1">Helping people feel time.</h1>
+    <p class="m-lede">Sand is a speculative system of AR glasses, a ring, and an app that helps busy people sense their focus and fatigue as they happen, instead of reading about them the next morning.</p>
+    <span class="m-soon"><i></i>Designathon concept · Interactive AR prototype</span>
+  </div>
+  <div class="m-cover ctx-cover" style="position:relative;aspect-ratio:auto;display:block"><span class="live-tag"><i></i>AR prototype · plays itself</span><div class="device" style="aspect-ratio:16/10"><iframe src="prototypes/sand-ar/index.html" title="Sand AR prototype: calibrate, focus, and be present" loading="eager"></iframe></div></div>
+  <dl class="m-meta">
+    <div><dt>Role</dt><dd>App + AR design and prototyping</dd></div>
+    <div><dt>Timeline</dt><dd>One weekend · FigBuild 2026</dd></div>
+    <div><dt>Skills</dt><dd>AR prototyping, interaction design,<br>speculative design</dd></div>
+    <div><dt>Team</dt><dd>Avery Roslansky, Neha Haresh,<br>Dylan Hoan</dd></div>
+  </dl>
+</section>
+
+<section id="problem" class="m-sec">
+  <p class="m-label">The problem</p>
+  <h2 class="m-h2">Time rules our lives, and we’re bad at sensing it.</h2>
+  <p class="lead">It started when a 10-minute scroll break turned into two hours. Meet Andy, an architecture student with a building to model by Friday. Friday is also the season finale she always watches with her roommates. Seven hours into a studio session, she feels like she has barely started.</p>
+  <div class="question"><p>The sense Andy is losing has a name: <b>chronoception</b>, our subjective perception of time. It’s why hours can vanish during flow and minutes can drag when we’re bored.</p></div>
+</section>
+
+<section id="research" class="m-sec">
+  <p class="m-label">Research</p>
+  <h2 class="m-h2">People didn’t want more data. They wanted it in time to act.</h2>
+  <p class="lead">We surveyed 36 ambitious students and professionals. Their stories kept landing on the same moment: realizing too late.</p>
+  <div class="g3">
+    <article class="c stat"><b>70%</b><p>preferred real-time support built into their environment.</p></article>
+    <article class="c stat"><b>41%</b><p>disliked getting data after they could do anything with it.</p></article>
+    <article class="c stat"><b>43%</b><p>were unhappy with how smart trackers feel or look.</p></article>
+  </div>
+  <div class="bubbles" style="margin-top:16px">
+    <div class="bub">I ended up spending 5 hours on an assignment I thought would take me 2 hours.<small>Survey respondent</small></div>
+    <div class="bub">My smartwatch tells me I have a low readiness score after I’ve already woken up tired.<small>Survey respondent</small></div>
+  </div>
+</section>
+
+<section id="solution" class="m-sec">
+  <p class="m-label">The solution</p>
+  <h2 class="m-h2">Make time something you can feel again.</h2>
+  <p class="lead">Another dashboard would repeat the problem, so we rejected a readiness score and moved the experience into the room around you. If Sand can act in the moment, it doesn’t need to grade you.</p>
+  <div class="g3 sys">
+    <article class="c"><img decoding="async" width="420" height="240" src="assets/sand/glasses.webp" alt="" loading="lazy"><h3>Sand Shades</h3><p>AR glasses read light and attention, then shift the ambiance around you.</p></article>
+    <article class="c"><img decoding="async" width="420" height="240" src="assets/sand/ring.webp" alt="" loading="lazy"><h3>Ring</h3><p>Tracks sleep pressure, HRV, and vagal tone overnight, when glasses come off.</p></article>
+    <article class="c"><img decoding="async" width="426" height="884" src="assets/sand/home.webp" class="tall" alt="" loading="lazy"><h3>Sand app</h3><p>Explains what Sand is doing and lets you change or turn off any of it.</p></article>
+  </div>
+</section>
+
+<section id="moments" class="m-sec">
+  <p class="m-label">Three moments</p>
+  <h2 class="m-h2">One week with Sand.</h2>
+  <div class="kd"><div class="kd-t"><span class="kd-n">1</span><h3>First, learn her clock.</h3><p>Andy estimates when 10 minutes have passed. Comparing that feeling with real time gives Sand a personal baseline.</p></div><div class="scene paper"><div class="device" style="aspect-ratio:16/10"><iframe data-src="prototypes/sand-ar/index.html?scene=calib" title="Calibrating an internal clock"></iframe></div></div></div>
+  <div class="kd"><div class="kd-t"><span class="kd-n">2</span><h3>Then, protect her focus.</h3><p>When Andy sits down to work, Sand offers deep focus. Distractions dim and notifications dissolve into mist, but she chooses when it starts.</p></div><div class="scene paper"><div class="device" style="aspect-ratio:16/10"><iframe data-src="prototypes/sand-ar/index.html?scene=focus" title="Entering deep focus"></iframe></div></div></div>
+  <div class="kd"><div class="kd-t"><span class="kd-n">3</span><h3>Finally, bring her back.</h3><p>On Friday, Sand recognizes she’s with friends. Light warms and messages wait, so she can actually be there for the finale.</p></div><div class="scene paper"><div class="device" style="aspect-ratio:16/10"><iframe data-src="prototypes/sand-ar/index.html?scene=social" title="Staying present with friends"></iframe></div></div></div>
+</section>
+
+<section id="app" class="m-sec">
+  <p class="m-label">The app</p>
+  <h2 class="m-h2">An ambient system still has to explain itself.</h2>
+  <p class="lead">When technology changes your surroundings, trust depends on knowing why. The app follows one day with Sand, from the first calibration to the moment you decide how much it should know.</p>
+  <div class="af"><span class="live-tag"><i></i>Full flow · plays itself</span><iframe data-src="prototypes/sand-app/index.html?view=flow" title="Sand app flow, moving phone to phone from onboarding through modes"></iframe></div>
+  <p class="sub">Try the key interactions</p>
+  <div class="tg">
+    <article class="tc"><p class="c-k">Modes</p><h3>Sand suggests. You decide.</h3><p>Swipe between modes. If you need rest, Sand won’t let you push into Peak.</p><iframe data-src="prototypes/sand-app/index.html?view=one&screen=mode" title="Sand suggests. You decide.: interactive Sand app screen"></iframe></article>
+    <article class="tc"><p class="c-k">Mist</p><h3>Step back from your data.</h3><p>Hide your numbers, or turn off any signal Sand reads.</p><iframe data-src="prototypes/sand-app/index.html?view=one&screen=mist" title="Step back from your data.: interactive Sand app screen"></iframe></article>
+    <article class="tc"><p class="c-k">Circadian</p><h3>Reset your rhythm.</h3><p>Drag bedtime and wake time around the dial.</p><iframe data-src="prototypes/sand-app/index.html?view=one&screen=circ" title="Reset your rhythm.: interactive Sand app screen"></iframe></article>
+    <article class="tc"><p class="c-k">Log</p><h3>See every decision.</h3><p>Drag across the day to find out what Sand changed and why.</p><iframe data-src="prototypes/sand-app/index.html?view=one&screen=log" title="See every decision.: interactive Sand app screen"></iframe></article>
+  </div>
+  <p class="sub">Use the whole app</p>
+  <div class="tw"><div><h3>Start at the beginning.</h3><p>Everything in this phone works, so you can move through it the way Andy would.</p><ul><li>Calibrate your sense of ten minutes</li><li>Tap the wave to change modes</li><li>Tap the sun to change the ambience</li><li>Begin a session, then read the recap</li><li>Open the menu to find Mist and Circadian Mode</li></ul><a class="m-link" href="prototypes/sand-app/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe data-src="prototypes/sand-app/index.html" title="Fully interactive Sand app"></iframe></div>
+</section>
+
+<section id="edge" class="m-sec">
+  <p class="m-label">Edge cases</p>
+  <h2 class="m-h2">Designing for the people a wearable can hurt.</h2>
+  <div class="g3">
+    <article class="c"><p class="c-k">Irregular rhythms</p><h3>No universal cycle</h3><p>People with ADHD or sleep disorders get a baseline learned from their own signals.</p></article>
+    <article class="c"><p class="c-k">Can’t stop</p><h3>Burnout gets a limit</h3><p>If rest is needed, Sand blocks Peak mode instead of rewarding overwork.</p></article>
+    <article class="c"><p class="c-k">Sensitive to data</p><h3>Mist Mode</h3><p>People who find biometrics harmful can hide the numbers and keep the benefits.</p></article>
+  </div>
+</section>
+
+<section id="reflection" class="m-sec">
+  <p class="m-label">Reflection</p>
+  <h2 class="m-h2">The best interface may be the room you’re already in.</h2>
+  <p class="refl">Most wearables turn how you feel into a score, and the score starts to define you. So every feature had to answer one question: does this give people agency, or does it quietly watch them? That question led us to Mist Mode, and to a wearable that disappears into your day instead of grading it.</p>
+</section>
+  <footer>
+    <p class="eyebrow">Connect with me</p>
+    <p>Built for FigBuild 2026 with Avery Roslansky, Neha Haresh, and Dylan Hoan. Say hi at <a href="mailto:sophiaclancy@berkeley.edu">sophiaclancy@berkeley.edu</a></p>
+    <div class="nextcs"><a href="Play.html">← All play</a><a href="Baro.html">Next: Baro →</a></div>
+  </footer>
+</main>
+<script src="_build/case-notability.js?v=75a2d66882"></script>
+</body>
+</html>

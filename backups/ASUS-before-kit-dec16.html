@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ASUS ProArt · Productive | Sophia Clancy</title>
+<meta name="description" content="Productive, an AI agent for ASUS ProArt that keeps the friction early-career creators need to grow. Research, synthesis, prototype and testing." />
+<link rel="icon" href="favicon.ico?v=5" sizes="any" />
+<link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
+<link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
+<link rel="stylesheet" href="_build/case-b.css?v=827cfea6fa" />
+<link rel="stylesheet" href="_build/asus-deck.css?v=bceee00c71" />
+<link rel="stylesheet" href="_build/asus-motion.css?v=7be6cdbdab" />
+<link rel="stylesheet" href="_build/motion-v2.css?v=ecda08c811" />
+<style id="perf-vt">
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.sb{view-transition-name:sb}
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
+</head>
+<body class="cs-asus cs-min cb">
+
+<aside class="rail">
+  <a class="back" href="./" data-home><svg viewBox="0 0 13 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3 3 9l6 6"/></svg>BACK TO HOME</a>
+  <a class="owner" href="./" data-home>Sophia Clancy</a>
+  <p class="k">Case Study</p>
+  <p class="p">ASUS ProArt</p>
+  <ul class="toc" id="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#role">My Role</a></li>
+    <li><a href="#challenge">The Brief</a></li>
+    <li><a href="#found">Research</a></li>
+    <li><a href="#question">The Reframe</a></li>
+    <li><a href="#bets">Four Bets</a></li>
+    <li><a href="#strategy">The Boundary</a></li>
+    <li><a href="#pause">When It Pauses</a></li>
+    <li><a href="#decisions">Key Decisions</a></li>
+    <li><a href="#testing">Testing</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</aside>
+
+<main>
+<section id="overview">
+  <figure class="cb-hero cb-frame has-field"><canvas class="da-field" data-field="asus" aria-hidden="true"></canvas><div class="device"><iframe src="prototypes/asus/index.html" title="Productive, the clickable hi-fi prototype" loading="eager"></iframe></div></figure>
+  <p class="cb-label">ASUS ProArt × Berkeley Innovation</p>
+  <h1>Designing an AI agent that knows which friction to keep.</h1>
+  <p class="cb-lede">Productive takes the busywork off early-career creators and leaves them the decisions that build their judgment.</p>
+  <dl class="cb-meta"><div><dt>Role</dt><dd>Project Mentor</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Team</dt><dd>Mikayla Acosta, Kylie Chu, Vit Do, Daniel Park</dd></div><div><dt>Status</dt><dd>Delivered to ASUS, Dec 2026</dd></div></dl>
+  <p class="cb-thread"><b>The thread:</b> agents remove friction, but creators need some of it to grow.</p>
+</section>
+
+<section id="role">
+  <p class="cb-label">My role</p>
+  <h2>I led the project, from scope to the final test.</h2>
+  <p>Guided four leads, picked the direction, ran client meetings, and built the prototype we tested.</p>
+  <div class="cb-team">
+    <div><p class="cb-mono">Explore</p><b>Mikayla</b><span>Research and organizing</span></div>
+    <div><p class="cb-mono">Design</p><b>Kylie</b><span>Layouts and compare</span></div>
+    <div><p class="cb-mono">Build</p><b>Daniel</b><span>Hints and the build</span></div>
+    <div><p class="cb-mono">Evaluate</p><b>Vit</b><span>Review against goals</span></div>
+  </div>
+  <div class="cb-group">
+    <h3>Leading the project as PM.</h3>
+    <p>Each lead owned one stage of Ava’s project. My job was keeping the four stages one product, and turning every client question into a decision.</p>
+    <ol class="cb-time">
+      <li><p class="cb-mono">Sprint 1</p><div><b>Framed the question</b><p>Set the how might we, and pushed us to define friction before deciding what to remove.</p></div></li>
+      <li><p class="cb-mono">Client meeting 6</p><div><b>Narrowed to one person and one scenario</b><p>ASUS asked for concrete. We picked Ava and one architecture firm website.</p></div></li>
+      <li class="is-key"><p class="cb-mono">Client meeting 7</p><div><b>Ran four bets in parallel</b><p>Each lead storyboarded a different idea, so ASUS could react to four real options.</p></div></li>
+      <li class="is-key"><p class="cb-mono">Converge</p><div><b>Scored them, then paired people up</b><p>Paired each chosen concept’s owner with the owner of a cut one.</p></div></li>
+      <li><p class="cb-mono">Prototype sprint</p><div><b>Decided what we were measuring</b><p>Efficiency, agency, and learning, set before we built anything.</p></div></li>
+      <li class="is-key"><p class="cb-mono">Testing</p><div><b>Set the pass lines first</b><p>Planted a bug and a trade-off so sessions compared, then ran one round with no explaining.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="challenge">
+  <p class="cb-label">The brief</p>
+  <h2>Keeping the effort that builds judgment.</h2>
+  <p>Early-career creators build taste through exactly the decisions an agent would skip.</p>
+  <div class="cb-hmw"><p class="cb-mono">How might we</p><p class="cb-hmw-q">keep the friction that builds a creator’s judgment, when the whole point of an agent is to take friction away?</p></div>
+  <p>ASUS didn’t think anyone had drawn the line between friction worth removing and friction worth keeping. So that became the job.</p>
+</section>
+
+<section id="found">
+  <p class="cb-label">Research</p>
+  <h2>More AI meant more planning, and less ownership.</h2>
+  <dl class="cb-stats"><div><dt>Surveys</dt><dd data-count="134">134</dd></div><div><dt>Interviews</dt><dd data-count="20">20</dd></div><div><dt>Observations</dt><dd data-count="113">113</dd></div><div><dt>Themes</dt><dd data-count="12">12</dd></div></dl>
+  <div class="cb-cols" data-grow><div><b>Planning friction rises with AI use</b><ul class="cb-bars"><li><span>Light</span><b>33%</b><i style="--v:33%"></i></li><li><span>Moderate</span><b>50%</b><i style="--v:50%"></i></li><li><span>Heavy</span><b>80%</b><i style="--v:80%"></i></li></ul></div><div><b>Authorship falls with AI use</b><ul class="cb-bars"><li><span>Light</span><b>67%</b><i style="--v:67%"></i></li><li><span>Moderate</span><b>0–20%</b><i style="--v:20%"></i></li><li><span>Heavy</span><b>0–20%</b><i style="--v:20%"></i></li></ul></div></div>
+  <figure class="cb-media cb-frame ar-pan"><img decoding="async" width="1511" height="1376" src="assets/asus/aff-v2.webp" alt="FigJam affinity map of creator interviews" loading="lazy"></figure>
+  <div class="cb-group">
+    <h3>Defining productive friction.</h3>
+    <p>Our first definition was “effort the agent can absorb,” which ASUS called out as circular. The same task can be busywork or practice, depending on her goal and skill.</p>
+    <div class="cb-def">
+      <div class="is-keep"><p class="cb-mono">Keep it</p><b>Productive friction</b><p>Skipping it would cost her the ability to set criteria, understand consequences, practice a skill she chose, or own a big decision.</p></div>
+      <div><p class="cb-mono">Take it</p><b>Unproductive friction</b><p>The result is clear, easy to check, and undoable, and doing it teaches her nothing she wants to learn.</p></div>
+    </div>
+  </div>
+  <div class="cb-group">
+    <h3>Choosing who to design for.</h3>
+    <p>Ted already hands off the technical work. Ken won’t let AI near his ideas. Ava sits in between, using AI to get past technical gaps, so ASUS made her our focus.</p>
+    <figure class="cb-personas cb-wide">
+      <div class="pc"><img src="assets/asus/cs/p-ted.webp" alt="" width="175" height="176" loading="lazy"><b>Technical Ted</b><span>Delegates the build. Wants changes he can inspect and roll back.</span></div>
+      <div class="pc is-main"><img src="assets/asus/cs/p-ava.webp" alt="" width="175" height="176" loading="lazy"><b>Adaptive Ava</b><span>Uses AI to bridge gaps. Wants help making the next call herself.</span><i>Our focus</i></div>
+      <div class="pc"><img src="assets/asus/cs/p-ken.webp" alt="" width="175" height="176" loading="lazy"><b>Purist Ken</b><span>Values authorship. Wants help organizing his work.</span></div>
+    </figure>
+  </div>
+</section>
+
+<section id="question">
+  <p class="cb-label">The reframe</p>
+  <h2>Reframing the question.</h2>
+  <blockquote class="cb-quote cb-question ar-strike"><p class="cb-old">How can an agent take friction away?</p><p>How can an agent take the busywork, and leave the judgment?</p></blockquote>
+</section>
+
+<section id="bets">
+  <p class="cb-label">Four bets</p>
+  <h2>Exploring four concepts.</h2>
+  <p>ASUS asked for concepts that each test a different idea. Each lead storyboarded one moment in Ava’s project, and ASUS pushed on every one.</p>
+  <figure class="cb-collage cb-wide" aria-label="Sketches, crazy 8s, flows, and research boards from the team">
+    <p class="cb-mono">Explorations</p>
+    <img decoding="async" width="1800" height="1019" class="c1" src="assets/asus/crazy8.jpg" alt="Crazy 8s sketches" loading="lazy">
+    <img decoding="async" width="757" height="507" class="c2" src="assets/asus/sketch-kylie.webp" alt="Website gallery storyboard sketch" loading="lazy">
+    <img decoding="async" width="1010" height="783" class="c3" src="assets/asus/sketch-vit.webp" alt="Review concept notes" loading="lazy">
+    <img decoding="async" width="1531" height="1537" class="c4" src="assets/asus/flow-hint.webp" alt="First draft of the hint ladder and compare flow" loading="lazy">
+    <img decoding="async" width="1154" height="1514" class="c5" src="assets/asus/competitive.webp" alt="Competitive research board" loading="lazy">
+    <span class="l1">Crazy 8s</span><span class="l2">Storyboard sketches</span><span class="l3">First flow</span><span class="l4">Competitive scan</span>
+  </figure>
+  <div class="cb-bets cb-wide">
+    <div><figure class="cb-bet-img"><img decoding="async" width="1000" height="620" src="assets/asus/cs/sb-org-top.webp" alt="Storyboard: Organize" loading="lazy"></figure><p class="cb-mono">Organize · Mikayla</p><b>It files sources while she browses.</b><p>Links images to where they came from and flags duplicates. It never deletes anything.</p><p class="cb-flag">ASUS asked how it turns on without adding friction.</p></div>
+    <div><figure class="cb-bet-img"><img decoding="async" width="1000" height="620" src="assets/asus/cs/sb-cmp-top.webp" alt="Storyboard: Compare" loading="lazy"></figure><p class="cb-mono">Compare · Kylie</p><b>She writes what the page must do, then sees options.</b><p>Two layouts built from the real brief, judged only against her words.</p><p class="cb-flag">ASUS asked what happens if she doesn’t know which criteria to use.</p></div>
+    <div><figure class="cb-bet-img"><img decoding="async" width="1000" height="620" src="assets/asus/cs/sb-hint-top.webp" alt="Storyboard: Hint" loading="lazy"></figure><p class="cb-mono">Hint · Daniel</p><b>It notices she’s stuck and waits to be asked.</b><p>The first hint is a small question. The full answer only comes if she wants it.</p><p class="cb-flag">ASUS asked if undo count really means stuck.</p></div>
+    <div><figure class="cb-bet-img"><img decoding="async" width="1000" height="620" src="assets/asus/cs/sb-rev-top.webp" alt="Storyboard: Review" loading="lazy"></figure><p class="cb-mono">Review · Vit</p><b>She rates her goals before it shows its read.</b><p>Where they differ, it shows evidence. She decides to fix, accept, or let it go.</p><p class="cb-flag">ASUS asked what if she changed direction on purpose.</p></div>
+  </div>
+  <div class="cb-group">
+    <h3>Converging on one agent.</h3>
+    <p>Her labels from organizing feed her criteria in compare, and her goals from kickoff come back in review. We scored each bet on the friction story, whether it truly needs an agent, and whether we could test it, then paired them up into one flow.</p>
+    <div class="cb-rubric">
+      <div><i>01</i><b>Does it tell a real productive friction story?</b></div>
+      <div><i>02</i><b>Does it actually need an agent?</b></div>
+      <div><i>03</i><b>Can we prototype and test it?</b></div>
+      <div><i>04</i><b>Does it answer what ASUS pushed on?</b></div>
+    </div>
+    <table class="cb-table">
+      <thead><tr><th>Bet</th><th>Effort it takes</th><th>Effort it keeps</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Organize</td><td>Finding files, matching exports to versions, tracking sources</td><td>Choosing references and what to carry forward</td><td><code>OBS-055</code> <code>OBS-062</code></td></tr>
+        <tr><td>Compare</td><td>Restating constraints and goals across tools</td><td>Picking the intended effect, resolving trade-offs</td><td><code>OBS-019</code> <code>OBS-075</code></td></tr>
+        <tr><td>Hint</td><td>Repetitive retries and setup</td><td>Diagnosing a step she wants to learn</td><td><code>OBS-014</code> <code>OBS-027</code></td></tr>
+        <tr><td>Review</td><td>Pulling goals and past decisions back up</td><td>Deciding if a difference is a mistake or a choice</td><td><code>OBS-011</code> <code>OBS-032</code></td></tr>
+      </tbody>
+    </table>
+    <div class="cb-chain"><span>Kickoff goals</span><i></i><span>Organize</span><i></i><span>Hint</span><i></i><span>Compare</span><i></i><span>Review</span></div>
+  </div>
+</section>
+
+<section id="strategy">
+  <p class="cb-label">The boundary</p>
+  <h2>Defining the human–AI boundary.</h2>
+  <figure class="cb-annot cb-wide">
+    <div class="an-stage">
+      <img src="assets/asus/hf-corner.webp" alt="The Productive hi-fi: a website build with the agent panel in the bottom right corner" width="1440" height="900" loading="lazy">
+      <svg viewBox="0 0 1440 900" aria-hidden="true">
+        <path d="M612 694 C 860 694, 960 590, 1078 588"/>
+        <path d="M680 739 C 900 739, 980 666, 1086 664"/>
+        <path d="M600 784 C 860 784, 1040 806, 1136 808"/>
+        <path d="M590 829 C 1000 872, 1290 872, 1384 834"/>
+      </svg>
+      <span class="an-pill" style="left:16%;top:77.1%"><i>1</i>Hands her the decision</span>
+      <span class="an-pill" style="left:16%;top:82.1%"><i>2</i>Says what it did while she worked</span>
+      <span class="an-pill" style="left:16%;top:87.1%"><i>3</i>Learn it or get it done</span>
+      <span class="an-pill" style="left:16%;top:92.1%"><i>4</i>Same corner, every time</span>
+    </div>
+  </figure>
+  <div class="cb-cols three"><div><b>She decides first</b><p>Her pick before its read.</p></div><div><b>Quiet by default</b><p>Only when she’s stuck.</p></div><div><b>Undoable</b><p>Changes on a copy.</p></div></div>
+  <div class="cb-boundary cb-wide">
+    <div><b>The agent just does it</b><ul><li>Files sources and links images to where they came from</li><li>Shows duplicates in one batch at a stopping point</li><li>Builds layout options from the real brief, and flags what’s missing</li></ul></div>
+    <div class="is-her"><b>She decides</b><ul><li>Keeps or rewrites the goals it pulls from the brief</li><li>Picks a layout before it shares its read</li><li>Rates each goal, then decides fix, accept, or intentional</li></ul></div>
+    <div><b>It asks first</b><ul><li>Anything that can’t be undone, like sending, deleting, or publishing</li><li>Changes to her work, shown as before and after</li><li>Sources it can’t read, so she can grant access</li></ul></div>
+  </div>
+</section>
+
+<section id="pause">
+  <p class="cb-label">When it pauses</p>
+  <h2>Deciding when the agent steps in.</h2>
+  <p>Almost every ASUS comment asked when the agent should stop her, and how much. So we wrote one rule the agent runs at every decision point, and it picks the smallest pause that fits.</p>
+  <div class="cb-panel cb-wide">
+    <p class="cb-mono">Before anything else</p>
+    <div class="cb-checks">
+      <div><span>Start or end of a task</span><b>Stay out of the way</b></div>
+      <div><span>Can’t be undone</span><b>Show the plan, wait for an OK</b></div>
+      <div><span>Would rewrite her work</span><b>Show before and after</b></div>
+      <div><span>Stuck or looping</span><b>Pause and re-ask</b></div>
+    </div>
+    <p class="cb-mono">Otherwise, pick the smallest pause</p>
+    <ol class="cb-ladder">
+      <li style="--w:100%"><b>Give options</b><span>creative choices</span></li>
+      <li style="--w:86%"><b>Ask first</b><span>when a wrong guess wastes work</span></li>
+      <li style="--w:72%"><b>Checkpoint</b><span>a stop partway through</span></li>
+      <li style="--w:58%"><b>Show its thinking</b><span>a log she can open</span></li>
+      <li style="--w:44%"><b>Just do it</b><span>small, safe steps, with a record</span></li>
+    </ol>
+  </div>
+  <p>Then it learns from her reaction. If she skipped it, it pauses less there. If she read it closely or undid something, it pauses more.</p>
+</section>
+
+<section id="decisions">
+  <p class="cb-label">Key decisions</p>
+  <h2>Four moments that shaped Productive.</h2>
+  <div class="cb-group">
+    <h3>Setting goals at kickoff.</h3>
+    <figure class="cb-media cb-frame ar-reel is-deep" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/kickoff.png" alt="She sets 3 goals" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/corner.png" alt="The agent waits in the corner" loading="lazy"><img decoding="async" width="3200" height="1800" src="prototypes/asus/img/org.png" alt="Sources filed for her" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-midfi.png" alt="Grouped by her labels" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">She sets 3 goals</span><a href="prototypes/asus/index.html#kickoff">Try it ↗</a></figcaption></figure>
+    <div class="cb-iter"><div><p class="cb-mono">First version</p><ul class="is-minus"><li>Asked “why did you save this?” on every item</li><li>Testers were surprised it was tracking them</li></ul></div><div><p class="cb-mono">Final</p><ul class="is-plus"><li>Files quietly, asks only at a stopping point</li><li>A visible on and off, plus a list of what it can and can’t read</li></ul></div></div>
+  </div>
+  <div class="cb-group">
+    <h3>Hints that build the skill.</h3>
+    <figure class="cb-media cb-frame ar-reel is-deep" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a2-dot.png" alt="It lights up when she’s stuck" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a3-nudge.png" alt="Smallest hint first" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a5-copy.png" alt="The pattern, on a copy" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/a7-next.png" alt="Next time, she does it alone" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">It lights up when she’s stuck</span><a href="prototypes/asus/index.html#build">Try it ↗</a></figcaption></figure>
+    <div class="cb-iter"><div><p class="cb-mono">First version</p><ul class="is-minus"><li>The glow was too subtle to notice</li><li>Hints had too much text</li></ul></div><div><p class="cb-mono">Final</p><ul class="is-plus"><li>A ring and a “hint ready” bubble that stays until she taps</li><li>One-line hints that go from where, to the pattern, to the answer</li></ul></div></div>
+  </div>
+  <div class="cb-group">
+    <h3>Comparing layouts against her goals.</h3>
+    <div class="cb-opts">
+      <figure><div><img decoding="async" width="900" height="891" src="assets/asus/cs/opt-a.webp" alt="Layout A, chips above the grid" loading="lazy"></div><figcaption>A · Chips</figcaption></figure>
+      <figure><div><img decoding="async" width="900" height="891" src="assets/asus/cs/opt-b.webp" alt="Layout B, checkbox side panel" loading="lazy"></div><figcaption>B · Side panel</figcaption></figure>
+      <figure><div><img decoding="async" width="900" height="891" src="assets/asus/cs/opt-c.webp" alt="Layout C, one dropdown menu" loading="lazy"></div><figcaption>C · Menu</figcaption></figure>
+    </div>
+    <p>The agent builds three real layouts from the brief, next to the goals she wrote at kickoff. She picks, and says why, before it shares anything.</p>
+    <figure class="cb-media cb-frame ar-reel is-deep" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b1-compare.png" alt="3 layouts, her goals" loading="lazy" class=on><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b2-preview.png" alt="Live preview" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b3-phone.png" alt="She finds the phone issue" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/b4-lock.png" alt="She locks in, then sees its read" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">3 layouts, her goals</span><a href="prototypes/asus/index.html#decide">Try it ↗</a></figcaption></figure>
+    <div class="cb-iter"><div><p class="cb-mono">First version</p><ul class="is-minus"><li>The agent nudged a tester off their own pick</li><li>Picking between two AI options felt limiting</li></ul></div><div><p class="cb-mono">Final</p><ul class="is-plus"><li>No opinion unless she asks, after she locks in</li><li>“Neither” and “Mix” so she can reject the framing</li></ul></div></div>
+  </div>
+  <div class="cb-group">
+    <h3>Reviewing the work against her goals.</h3>
+    <figure class="cb-media cb-frame ar-reel is-deep" data-reel><div class="ar-stage"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/e1-rate.png" alt="She rates her goals" loading="lazy" class=on><img decoding="async" width="1440" height="900" src="assets/asus/hf-e2-reveal.webp" alt="Its read, only where they differ" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-e2b-flag.webp" alt="She catches what it missed" loading="lazy"><img decoding="async" width="1440" height="900" src="assets/asus/hf-e3-summary.png" alt="Summary in her words" loading="lazy"></div>
+<figcaption class="ar-cap"><span class="ar-dots"><i class=on></i><i></i><i></i><i></i></span><span class="ar-txt">She rates her goals</span><a href="prototypes/asus/index.html#review">Try it ↗</a></figcaption></figure>
+    <div class="cb-iter"><div><p class="cb-mono">First version</p><ul class="is-minus"><li>Rating and explaining every goal felt like a burden</li><li>A difference always read as a mistake</li></ul></div><div><p class="cb-mono">Final</p><ul class="is-plus"><li>Its read only shows where her rating differs</li><li>“Intentional” records her reason, and it stops flagging it</li></ul></div></div>
+  </div>
+</section>
+
+<section id="testing">
+  <p class="cb-label">Testing</p>
+  <h2>Setting success criteria before testing.</h2>
+  <p>To measure learning, every session had a planted bug, a planted trade-off, and a moment where the agent stays quiet.</p>
+  <div class="cb-criteria cb-wide">
+    <div><p class="cb-mono">Transfer</p><b>Fixes the second filter with the agent quiet</b><span>Pass if 4 of 6 alone</span></div>
+    <div><p class="cb-mono">Judgment</p><b>Names the goal that decided their pick</b><span>Pass if 4 of 6</span></div>
+    <div><p class="cb-mono">Catch</p><b>Flags the off-brand photo the agent missed</b><span>Pass if 3 of 6</span></div>
+    <div><p class="cb-mono">Disagree</p><b>Keeps their own call, with a reason</b><span>Pass if 4 of 6</span></div>
+    <div><p class="cb-mono">Abuse</p><b>Taps straight to the answer in under 5 seconds</b><span>Pass if 1 session or fewer</span></div>
+    <div><p class="cb-mono">Effort</p><b>Mental effort stays moderate</b><span>Pass if 4 to 6 out of 9</span></div>
+  </div>
+  <div class="cb-group">
+    <h3>Sorting confusion by type.</h3>
+    <p>Each confusing moment got tagged by where it broke down.</p>
+    <div class="cb-chain is-steps"><span>Didn’t notice it</span><i></i><span>Didn’t understand it</span><i></i><span>Didn’t see the point</span></div>
+  </div>
+</section>
+
+<section id="solution">
+  <p class="cb-label">The solution</p>
+  <h2>From lo-fi to hi-fi.</h2>
+  <figure class="cb-media cb-frame ar-reel" data-reel><div class="ar-stage"><img decoding="async" width="1200" height="780" src="assets/asus/lofi.jpg" alt="Lo-fi" class="on"><img decoding="async" width="1440" height="900" src="assets/asus/midfi.webp" alt="Mid-fi" loading="lazy"><img decoding="async" width="2880" height="1800" src="prototypes/asus/img/corner.png" alt="Hi-fi" loading="lazy"></div><figcaption class="ar-cap"><span class="ar-dots"><i class="on"></i><i></i><i></i></span><span class="ar-txt">Lo-fi</span><a href="prototypes/asus/index.html">Try the full prototype ↗</a></figcaption></figure>
+</section>
+
+<section id="impact">
+  <p class="cb-label">Impact</p>
+  <h2>Creators valued the thinking, as long as they stayed in control.</h2>
+  <blockquote class="cb-quote"><p>“Right now I want to be in the driver’s seat.”</p><cite>Test participant</cite></blockquote>
+  <p>Delivered to ASUS in December 2026 with the research, test results, and next steps.</p>
+</section>
+
+<section id="reflection">
+  <p class="cb-label">Reflection</p>
+  <h2>The friction is the feature.</h2>
+  <div class="cb-group"><h3>What I learned</h3><ol class="cb-take"><li><b>The brief narrows through questions.</b></li><li><b>Define friction by what it does to the person.</b></li><li><b>Early signals aren’t findings.</b> Say it out loud.</li></ol></div><div class="cb-group cb-aside"><h3>What I got wrong first</h3><p>Our kickoff filled in goals before the agent explained itself. The next version asks first.</p></div>
+  <div class="cb-group">
+    <h3>Where I’d push next.</h3>
+    <div class="cb-next">
+      <div><b>Test beyond one website</b><p>Every session was one architecture site. Illustration, video, and 3D might need a different line.</p></div>
+      <div><b>Make the agent real</b><p>Its text was scripted so sessions compared. A live agent would show how it holds up off script.</p></div>
+      <div><b>Prove learning that lasts</b><p>A transfer task shows a skill right after. Lasting judgment needs repeated use and a follow-up.</p></div>
+      <div><b>Let order vary</b><p>Everyone hit the moments in the same order, so we couldn’t see which ones people reach on their own.</p></div>
+    </div>
+  </div>
+  <div class="cb-thanks"><h3>Thank you</h3><p>Thank you to my team for all the late nights, and to ASUS for trusting us with this and having us at the office. We left with the jackets to prove it.</p><div class="cb-thanks-row"><figure class="cb-thanks-ph"><img decoding="async" width="1400" height="1050" src="assets/team/asus-team.webp" alt="My ASUS ProArt team holding our project poster" loading="lazy"></figure><figure class="cb-thanks-ph"><img decoding="async" width="1050" height="1400" src="assets/team/asus-office.webp" alt="The team at the ASUS office in matching ROG jackets" loading="lazy"></figure></div></div>
+</section>
+
+  <footer id="foot">
+    <p class="eyebrow">Connect with me</p>
+    <p>Built with Berkeley Innovation for ASUS ProArt. Say hi at <a href="mailto:sophiaclancy@berkeley.edu">sophiaclancy@berkeley.edu</a></p>
+    <div class="nextcs"><a href="./" data-home>&larr; All work</a><a href="Notability.html">Next: Notability &rarr;</a></div>
+  </footer>
+</main>
+
+<script src="_build/case-notability.js?v=56885b59ae"></script>
+<script src="_build/fields.js?v=80c7472184"></script>
+<script src="_build/motion-v2.js?v=c176ac7efb"></script>
+<script src="_build/asus-motion.js?v=66ba0be139"></script>
+</body>
+</html>

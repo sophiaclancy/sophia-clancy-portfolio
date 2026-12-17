@@ -1,0 +1,400 @@
+/* cs-kit.css: ASUS case-study components for review (Dec 16, v2).
+   Theme = the Productive deck (Figma "components" frame): ink #141518, raised #1C1D21, bone #EFECE4,
+   stage colors research #3157D6 · design #2F9A92 · build #9CC77A · agent #D3B384 · judgment #EF7A5A.
+   One font, Figtree. All-caps labels match the case-study nav (11.5px, .06em, uppercase). */
+:root{
+  --ck-ink:#141518; --ck-raised:#1C1D21; --ck-raised2:#24262B; --ck-bone:#EFECE4; --ck-cream:#F4F2EC;
+  --ck-g1:#D6D8DC; --ck-g2:#B3B7BD; --ck-g3:#8A8F97;
+  --ck-text:#2a2520; --ck-soft:rgba(42,37,32,.72); --ck-mute:rgba(42,37,32,.62);
+  --ck-light:#F3F1EC; --ck-line:rgba(42,37,32,.1); --ck-dline:rgba(255,255,255,.08);
+  --ck-research:#3157D6; --ck-design:#2F9A92; --ck-build:#9CC77A; --ck-agent:#D3B384; --ck-judge:#EF7A5A;
+  --ck-plus:#2F9A92; --ck-minus:#D9603F;
+  --ck-ease:cubic-bezier(.5,0,0,1);
+  --ck-font:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.ck-label,.ck-kick{margin:0;font:500 11.5px/1.3 var(--ck-font);letter-spacing:.06em;text-transform:uppercase}
+
+/* 1 · kicker + decision headline. Kicker takes the stage color of its chapter. */
+.ck-kick{margin-bottom:12px;color:var(--ck-research)}
+.ck-kick.s-design{color:var(--ck-design)}.ck-kick.s-build{color:#5E8F3E}.ck-kick.s-agent{color:#9A7A47}.ck-kick.s-judge{color:#D0583A}
+.ck-kick i{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:2px;background:currentColor;vertical-align:0}
+.ck-h2{margin:0;font:500 28px/1.22 var(--ck-font);letter-spacing:-.01em;color:var(--ck-text);text-wrap:balance}
+.ck-p{margin:14px 0 0;font-size:16px;line-height:1.65;color:var(--ck-soft);text-wrap:pretty;max-width:680px}
+
+/* deck panel (ink + faint construction grid) and light panel */
+.ck-dark{position:relative;margin-top:32px;padding:30px clamp(18px,4%,40px) 34px;border-radius:14px;overflow:hidden;color:var(--ck-cream);
+  background-color:var(--ck-ink);background-image:linear-gradient(var(--ck-dline) 1px,transparent 1px),linear-gradient(90deg,var(--ck-dline) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+.ck-dark.no-grid{background-image:none}
+.ck-dark>.ck-label{margin-bottom:24px;color:var(--ck-g2)}
+.ck-panel{position:relative;margin-top:32px;padding:28px clamp(18px,4%,36px) 32px;border-radius:14px;background:var(--ck-light)}
+.ck-panel>.ck-label{margin-bottom:22px;color:var(--ck-mute)}
+
+/* 2 · problem banner, once, with the deck's dot signal band */
+.ck-hmw{position:relative;margin-top:32px;padding:56px clamp(24px,8%,80px) 130px;border-radius:14px;overflow:hidden;background:var(--ck-ink);text-align:center}
+.ck-hmw .ck-kick{position:relative;color:#7E9BF0;margin-bottom:18px}
+.ck-hmw p{position:relative;margin:0;font-size:22px;line-height:1.5;color:var(--ck-cream);text-wrap:balance}
+.ck-hmw img{position:absolute;left:0;bottom:-30px;width:100%;height:auto;opacity:.9;pointer-events:none}
+.ck-hmw.is-light{background:var(--ck-bone)}.ck-hmw.is-light p{color:var(--ck-ink)}.ck-hmw.is-light .ck-kick{color:var(--ck-research)}
+
+/* 3 · ecosystem stack */
+.ck-stack{display:grid;gap:8px;justify-items:center}
+.ck-stack .row{display:flex;gap:8px;justify-content:center;width:min(640px,100%)}
+.ck-stack .blk{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 18px;border-radius:6px;background:var(--ck-raised);box-shadow:inset 0 0 0 1px var(--ck-dline);font-size:15px;color:var(--ck-g1)}
+.ck-stack .row .blk{flex:1}
+.ck-stack .agent{width:min(560px,92%);background:var(--ck-cream);color:var(--ck-ink);font-weight:500;box-shadow:none}
+.ck-stack .agent img{width:30px;height:30px}
+.ck-stack .w1{width:min(680px,100%)}.ck-stack .w2{width:min(760px,100%)}
+.ck-stack .reach{display:flex;justify-content:space-around;width:min(640px,100%);height:12px;margin:-2px 0}
+.ck-stack .reach b{width:1.5px;background:var(--ck-g3);opacity:.7}
+
+/* 4 · annotated screenshot, pills outside, curved arrows in */
+.ck-annot{position:relative;margin-top:32px;border-radius:14px;background:var(--ck-bone);aspect-ratio:960/520;container-type:inline-size}
+.ck-annot img{position:absolute;left:27.6%;top:7.7%;width:69.8%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 24px 48px -28px rgba(0,0,0,.55)}
+.ck-annot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ck-annot svg path{fill:none;stroke:var(--ck-research);stroke-width:1.6;stroke-linecap:round}
+.ck-annot svg circle{fill:var(--ck-research)}
+.ck-pill{position:absolute;left:2.2%;display:inline-flex;align-items:center;gap:.8cqw;padding:.55cqw 1.3cqw .55cqw .6cqw;border-radius:999px;background:var(--ck-research);color:#fff;font-size:1.55cqw;font-weight:500;line-height:1.2;white-space:nowrap;transform:translateY(-50%)}
+.ck-pill i{display:grid;place-items:center;width:2.3cqw;height:2.3cqw;border-radius:50%;background:#fff;color:var(--ck-research);font-size:1.25cqw;font-weight:600;font-style:normal}
+
+/* 5 · options explored rows */
+.ck-opts{margin-top:28px;display:grid;gap:14px}
+.ck-opt{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center}
+.ck-opt .shot{padding:10px;border-radius:12px;background:var(--ck-bone)}
+.ck-opt .shot img{display:block;width:100%;height:auto;border-radius:6px}
+.ck-opt .ck-label{color:var(--ck-mute)}
+.ck-opt h4{margin:6px 0 6px;font-size:18px;line-height:1.35;font-weight:500;color:var(--ck-text)}
+.ck-opt .sum{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--ck-soft)}
+.ck-pm{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.ck-pm li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:var(--ck-soft)}
+.ck-pm li::before{position:absolute;left:0;top:0;font-weight:600}
+.ck-pm .p::before{content:"+";color:var(--ck-plus)}.ck-pm .m::before{content:"–";color:var(--ck-minus)}
+.ck-verdict{margin:24px 0 0;padding-left:16px;border-left:2px solid var(--ck-research);font-size:16px;line-height:1.6;color:var(--ck-text);max-width:640px}
+
+/* 6 · final pick, the climax: the deck's blue → teal → agent gradient as the frame */
+.ck-final{margin-top:36px;padding:44px clamp(18px,5%,56px) 40px;border-radius:16px;background:var(--ck-ink);text-align:center}
+.ck-final .ck-kick{margin-bottom:10px;color:#7E9BF0}
+.ck-final h3{margin:0;font-size:24px;line-height:1.35;font-weight:500;color:var(--ck-cream)}
+.ck-final .frame{position:relative;margin:28px auto 0;max-width:820px;padding:clamp(14px,3%,28px);border-radius:12px;background:linear-gradient(120deg,#3157D6 0%,#2F9A92 58%,#D3B384 100%)}
+.ck-final .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.ck-final .frame img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 26px 50px -30px rgba(0,0,0,.7)}
+.ck-final ul{display:grid;gap:8px;justify-content:center;margin:26px 0 0;padding:0;list-style:none}
+.ck-final li{font-size:16px;color:var(--ck-g1)}.ck-final li::before{content:"+";margin-right:10px;color:var(--ck-build);font-weight:600}
+.ck-final.is-light{background:var(--ck-bone)}.ck-final.is-light h3,.ck-final.is-light li{color:var(--ck-ink)}.ck-final.is-light .ck-kick{color:var(--ck-research)}.ck-final.is-light li::before{color:var(--ck-plus)}
+
+/* 7 · four bets converge on one agent */
+.ck-merge{display:grid;grid-template-columns:minmax(0,470px) minmax(80px,1fr) 150px;align-items:center}
+.ck-merge .bets{display:grid;gap:10px}
+.ck-merge .bet{display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:10px;background:var(--ck-raised);box-shadow:inset 0 0 0 1px var(--ck-dline)}
+.ck-merge .bet img{width:112px;height:66px;object-fit:cover;object-position:top;border-radius:4px}
+.ck-merge .bet b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--ck-cream)}
+.ck-merge .bet b i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.ck-merge .bet span{display:block;margin-top:3px;font-size:13.5px;color:var(--ck-g2)}
+.ck-merge .wire{position:relative;align-self:stretch}
+.ck-merge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ck-merge svg path{fill:none;stroke:var(--ck-g3);stroke-width:1.5;stroke-dasharray:4 6}
+.ck-merge .node{display:grid;justify-items:center;gap:12px}
+.ck-merge .node div{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.22)}
+.ck-merge .node img{width:60px;height:60px}
+.ck-merge .node b{font-size:14px;font-weight:500;color:var(--ck-cream);text-align:center}
+
+/* 8 · human–AI boundary */
+.ck-bound{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ck-bound>div{padding:22px 16px 16px;border-radius:14px;background:var(--ck-raised);box-shadow:inset 0 0 0 1px var(--ck-dline)}
+.ck-bound h4{display:flex;align-items:center;gap:9px;margin:0 6px 16px;font-size:16px;font-weight:500;color:var(--ck-cream)}
+.ck-bound h4 i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.ck-bound ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ck-bound li{padding:14px 16px;border-radius:10px;background:var(--ck-raised2);font-size:15px;line-height:1.5;color:var(--ck-g1)}
+.ck-bound .is-her{background:var(--ck-cream);box-shadow:none}.ck-bound .is-her h4{color:var(--ck-ink)}.ck-bound .is-her li{background:#fff;color:var(--ck-ink)}
+
+/* 9 · personas, deck style: primary in a dot halo, secondaries small */
+.ck-pers{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.ck-prim{display:flex;align-items:center;gap:22px}
+.ck-halo{position:relative;flex:none;width:230px;height:230px}
+.ck-halo>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.ck-halo>img:last-child{position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%;background:#fff;object-fit:cover}
+.ck-prim .ck-label{color:var(--ck-agent)}
+.ck-prim h4{margin:6px 0 4px;font-size:30px;line-height:1.15;font-weight:500;color:var(--ck-cream)}
+.ck-prim p{margin:0;font-size:15px;line-height:1.5;color:var(--ck-g2);max-width:240px}
+.ck-sec{display:grid;gap:14px}
+.ck-sec>div{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:var(--ck-raised);box-shadow:inset 0 0 0 1px var(--ck-dline)}
+.ck-sec img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:cover}
+.ck-sec b{display:block;font-size:16px;font-weight:500;color:var(--ck-cream)}
+.ck-sec span{display:block;margin-top:2px;font-size:13.5px;color:var(--ck-g2)}
+
+/* 10 · iteration beside the real screen */
+.ck-iter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+.ck-iter .shot{padding:16px;border-radius:12px;background:var(--ck-bone)}
+.ck-iter .shot img{display:block;width:100%;height:auto;border-radius:6px}
+.ck-iter .ck-label{margin:0 0 10px;color:var(--ck-mute)}
+.ck-iter .ck-pm+.ck-label{margin-top:22px}
+
+/* 11 · hint ladder, the deck's build-green steps */
+.ck-ladder{display:grid;gap:8px;justify-items:center}
+.ck-rung{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:16px;width:var(--w);padding:14px 18px;border-radius:10px;background:var(--ck-raised);box-shadow:inset 0 0 0 1px var(--ck-dline),inset 3px 0 0 var(--ck-build)}
+.ck-rung .ck-label{color:var(--ck-build)}
+.ck-rung p{margin:0;font-size:15px;line-height:1.5;color:var(--ck-g1)}
+.ck-rung p em{font-style:normal;color:var(--ck-build)}
+.ck-rung.is-answer{background:var(--ck-build);box-shadow:none}.ck-rung.is-answer p,.ck-rung.is-answer .ck-label{color:var(--ck-ink)}
+.ck-note{margin:18px 0 0;text-align:center;font-size:14px;color:var(--ck-g2)}
+
+/* 12 · explorations map */
+.ck-map{position:relative;margin-top:32px;aspect-ratio:16/9.4;border-radius:14px;background:var(--ck-bone);overflow:hidden}
+.ck-map>.ck-label{position:absolute;left:28px;top:26px;color:var(--ck-mute)}
+.ck-map img{position:absolute;display:block;height:auto;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(42,37,32,.12),0 14px 28px -18px rgba(42,37,32,.5);transition:transform .45s var(--ck-ease)}
+.ck-map img:hover{transform:scale(1.05);z-index:3}
+.ck-map .tag{position:absolute;display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.25;color:rgba(42,37,32,.66)}
+.ck-map .tag i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+
+/* 13 · test results, deck style: one circle per participant */
+.ck-res{display:grid}
+.ck-res>div{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;align-items:center;gap:20px;padding:20px 0;border-top:1px solid var(--ck-dline)}
+.ck-res>div:last-child{border-bottom:1px solid var(--ck-dline)}
+.ck-res b{font-size:18px;font-weight:400;color:var(--ck-cream)}
+.ck-res .dots{display:flex;gap:8px}
+.ck-res .dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ck-agent)}
+.ck-res .dots i.y{background:var(--ck-agent);box-shadow:none}
+.ck-res span{font-size:15px;color:var(--ck-g2);text-align:right}
+.ck-quote{margin:30px 0 0;font-size:22px;line-height:1.45;color:var(--ck-cream);text-wrap:balance}
+.ck-quote cite{display:block;margin-top:10px;font:500 11.5px var(--ck-font);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--ck-g2)}
+.ck-foot{margin:22px 0 0;font-size:13.5px;color:var(--ck-g3)}
+
+/* 14 · pushback → change */
+.ck-push{display:grid;gap:10px;margin-top:28px}
+.ck-pr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:12px}
+.ck-pr>div{padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5}
+.ck-pr .q{background:var(--ck-light);color:var(--ck-text)}
+.ck-pr .q .ck-label{display:block;margin-bottom:4px;color:var(--ck-mute)}
+.ck-pr .a{background:#fff;box-shadow:0 0 0 1px var(--ck-line);color:var(--ck-text)}
+.ck-pr svg{width:28px;height:12px}.ck-pr svg path{fill:none;stroke:var(--ck-research);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 15 · the agent: identity, states, one agent across four stages */
+.ck-states{display:flex;flex-wrap:wrap;gap:clamp(18px,6%,64px);justify-content:center;margin:6px 0 4px}
+.ck-states figure{margin:0;display:grid;justify-items:center;gap:12px}
+.ck-states img{width:64px;height:64px}
+.ck-states figcaption{color:var(--ck-g2)}
+.ck-orbit{position:relative;aspect-ratio:16/8.4;margin-top:8px}
+.ck-orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.ck-orbit svg line{stroke:rgba(255,255,255,.2);stroke-width:1}
+.ck-orbit svg circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2;stroke-dasharray:4 6}
+.ck-orbit .core{position:absolute;left:50%;top:50%;width:17%;transform:translate(-50%,-50%)}
+.ck-orbit .st{position:absolute;display:grid;gap:4px}
+.ck-orbit .st b{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:400;color:var(--ck-cream)}
+.ck-orbit .st b i{width:13px;height:13px;border-radius:2px;background:var(--c)}
+.ck-orbit .st .ck-label{padding-left:23px;color:var(--ck-g2)}
+.ck-orbit .st.r{justify-items:end;text-align:right}
+
+/* 16 · productive friction, deck slide 07 */
+.ck-fric{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:clamp(16px,3%,32px);align-items:center}
+.ck-fric ul{margin:0;padding:0;list-style:none}
+.ck-fric .ck-label{padding-bottom:12px;border-bottom:1px solid var(--ck-dline)}
+.ck-fric li{padding:12px 0;border-bottom:1px solid var(--ck-dline);font-size:17px;color:var(--ck-cream)}
+.ck-fric .keep .ck-label{color:var(--ck-agent)}.ck-fric .del{text-align:right}.ck-fric .del .ck-label{color:var(--ck-design)}
+.ck-fric img{width:100%;height:auto}
+
+@media (max-width:760px){
+  .ck-opt,.ck-iter,.ck-bound,.ck-pers,.ck-fric{grid-template-columns:1fr}
+  .ck-merge{grid-template-columns:1fr}.ck-merge .wire{display:none}.ck-merge .node{margin-top:18px}
+  .ck-prim{flex-direction:column;text-align:center}
+  .ck-rung{grid-template-columns:1fr;width:100%!important}
+  .ck-map{aspect-ratio:3/4}
+  .ck-pr{grid-template-columns:1fr}.ck-pr svg{display:none}
+  .ck-orbit{aspect-ratio:auto;display:grid;gap:18px}.ck-orbit svg{display:none}.ck-orbit .core{position:static;transform:none;width:90px;margin:0 auto}.ck-orbit .st{position:static!important}
+  .ck-fric .del{text-align:left}
+}
+.ck-fric li.ck-label{font-size:11.5px;padding:0 0 12px}
+.ck-orbit{aspect-ratio:16/7}
+.ck-hmw img{z-index:0}.ck-hmw .ck-kick,.ck-hmw p{z-index:1}
+.ck-hmw{padding-bottom:150px}.ck-hmw img{bottom:-60px}
+.ck-hmw p.ck-kick{font-size:11.5px;line-height:1.3}
+.ck-hmw{padding-bottom:0}
+.ck-hmw img{position:relative;display:block;left:auto;bottom:auto;width:calc(100% + 2*clamp(24px,8%,80px));max-width:none;margin:20px calc(-1*clamp(24px,8%,80px)) -70px}
+
+/* ===== round 3: open (unboxed) versions on white. Dark only for 7 and 15. ===== */
+.ck-open{position:relative;margin-top:36px;padding:28px 0 8px}
+.ck-open::before{content:"";position:absolute;inset:-12px -40px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(42,37,32,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,37,32,.07) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask:radial-gradient(ellipse 60% 62% at 50% 50%,#000 40%,transparent 100%);mask:radial-gradient(ellipse 60% 62% at 50% 50%,#000 40%,transparent 100%)}
+.ck-open>.ck-label{margin-bottom:24px;color:var(--ck-mute)}
+.rv{isolation:isolate}
+/* dark grid blocks: soften the box edge so it feels like a field, not a card */
+.ck-dark{border-radius:18px}
+
+/* 2 banner on the page */
+.ck-hmw.is-open{background:none;padding:24px 0 0;overflow:visible;border-radius:0}
+.ck-hmw.is-open p{color:var(--ck-text);font-size:24px}
+.ck-hmw.is-open .ck-kick{color:var(--ck-research)}
+.ck-hmw.is-open img{width:100%;margin:28px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* 3 stack */
+.ck-open .ck-stack .blk{background:var(--ck-light);box-shadow:none;color:var(--ck-text)}
+.ck-open .ck-stack .agent{background:var(--ck-ink);color:var(--ck-cream)}
+.ck-open .ck-stack .reach b{background:rgba(42,37,32,.3)}
+
+/* 8 boundary, round-1 look: gray columns, white cards, her column in ink */
+.ck-open .ck-bound>div{background:var(--ck-light);box-shadow:none}
+.ck-open .ck-bound h4{color:var(--ck-text)}
+.ck-open .ck-bound li{background:#fff;color:var(--ck-text)}
+.ck-open .ck-bound .is-her{background:var(--ck-ink)}
+.ck-open .ck-bound .is-her h4{color:var(--ck-cream)}
+.ck-open .ck-bound .is-her li{background:var(--ck-raised2);color:var(--ck-g1)}
+
+/* 9 personas */
+.ck-open .ck-prim .ck-label{color:#9A7A47}
+.ck-open .ck-prim h4{color:var(--ck-text)}
+.ck-open .ck-prim p{color:var(--ck-soft)}
+.ck-open .ck-sec>div{background:none;box-shadow:none;padding:6px 0;border-bottom:1px solid var(--ck-line);border-radius:0}
+.ck-open .ck-sec img{box-shadow:0 0 0 1px var(--ck-line)}
+.ck-open .ck-sec b{color:var(--ck-text)}.ck-open .ck-sec span{color:var(--ck-mute)}
+
+/* 11 ladder */
+.ck-open .ck-rung{background:#fff;box-shadow:0 0 0 1px var(--ck-line),inset 3px 0 0 var(--ck-build)}
+.ck-open .ck-rung .ck-label{color:#5E8F3E}
+.ck-open .ck-rung p{color:var(--ck-text)}
+.ck-open .ck-rung p em{color:#5E8F3E}
+.ck-open .ck-rung.is-answer{background:var(--ck-build);box-shadow:none}
+.ck-open .ck-note{color:var(--ck-mute)}
+
+/* 13 results */
+.ck-open .ck-res>div{border-color:var(--ck-line)}
+.ck-open .ck-res b{color:var(--ck-text)}
+.ck-open .ck-res span{color:var(--ck-mute)}
+.ck-open .ck-res .dots i{box-shadow:inset 0 0 0 1.5px var(--ck-research)}
+.ck-open .ck-res .dots i.y{background:var(--ck-research);box-shadow:none}
+.ck-open .ck-quote{color:var(--ck-text)}.ck-open .ck-quote cite{color:var(--ck-mute)}
+
+/* 16 friction */
+.ck-open .ck-fric li{color:var(--ck-text);border-color:var(--ck-line)}
+.ck-open .ck-fric .ck-label{border-color:var(--ck-line)!important}
+.ck-open .ck-fric .keep .ck-label{color:#9A7A47}
+.ck-open .ck-fric .del .ck-label{color:var(--ck-design)}
+.ck-open .ck-foot{color:var(--ck-mute)}
+
+/* 12 map on an open grid */
+.ck-map.is-open{background:none;overflow:visible;border-radius:0}
+.ck-map.is-open::before{content:"";position:absolute;inset:-20px -40px;z-index:-1;
+  background-image:linear-gradient(rgba(42,37,32,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,37,32,.07) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask:radial-gradient(ellipse 60% 60% at 50% 50%,#000 40%,transparent 100%);mask:radial-gradient(ellipse 60% 60% at 50% 50%,#000 40%,transparent 100%)}
+.ck-map.is-open>.ck-label{left:0;top:0}
+.ck-prim p.ck-label{font-size:11.5px;max-width:none}
+.ck-hmw.is-open p.ck-kick{font-size:11.5px}
+
+/* ===== ASUS page (Dec 16): clean, no decorative fields ===== */
+.ck-open::before,.ck-map.is-open::before{display:none}
+.ck-open{padding:0;margin-top:28px}
+
+/* nav-style labels replace every mono label on the page */
+body.cs-asus .cb-mono,body.cs-asus .cb-table code,body.cs-asus .cb-stats dt,body.cs-asus .cb-label{font-family:var(--ck-font)!important;font-size:11.5px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase}
+body.cs-asus .cb-table code{text-transform:none;letter-spacing:.02em!important;color:var(--ck-research);background:none;padding:0}
+
+/* team row */
+.ck-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 0!important;padding:18px 0 0!important;list-style:none;border-top:1px solid var(--ck-line)}
+.ck-team li{display:grid;gap:3px;margin:0!important;padding:0!important}
+.ck-team li::before{display:none!important}
+.ck-team i{width:9px;height:9px;margin-bottom:8px;border-radius:2px;background:var(--c)}
+.ck-team b{font-size:16px;font-weight:500;color:var(--ck-text)}
+.ck-team span{font-size:14px;line-height:1.45;color:var(--ck-mute)}
+
+/* HMW, plain bone panel */
+.ck-hmw.is-plain{background:var(--ck-bone);padding:40px clamp(22px,7%,56px) 44px}
+.ck-hmw.is-plain p{color:var(--ck-text);font-size:21px}
+.ck-hmw.is-plain p.ck-kick{color:var(--ck-research);font-size:11.5px}
+
+/* friction, personas, ladder, results on white (outside dark blocks) */
+.cb main .ck-fric{margin-top:32px}
+.cb main .ck-fric li{color:var(--ck-text);border-color:var(--ck-line);margin:0;padding:12px 0}
+.cb main .ck-fric li::before{display:none}
+.cb main .ck-fric li.ck-label{font-size:11.5px;padding:0 0 12px;border-color:var(--ck-line)}
+.cb main .ck-fric .keep .ck-label{color:#9A7A47}.cb main .ck-fric .del .ck-label{color:var(--ck-design)}
+.cb main .ck-fric ul{margin:0;padding:0}
+.ck-foot{margin:18px 0 0!important;font-size:14px!important;color:var(--ck-mute)!important}
+.cb main .ck-pers{margin-top:28px}
+.cb main .ck-prim .ck-label{color:#9A7A47}.cb main .ck-prim h4{margin:6px 0 4px;color:var(--ck-text)}.cb main .ck-prim p:not(.ck-label){color:var(--ck-soft);margin:0}
+.cb main .ck-sec>div{background:none;box-shadow:none;padding:8px 0;border-bottom:1px solid var(--ck-line);border-radius:0}
+.cb main .ck-sec img{box-shadow:0 0 0 1px var(--ck-line)}
+.cb main .ck-sec b{color:var(--ck-text)}.cb main .ck-sec span{color:var(--ck-mute)}
+.ck-plain.ck-ladder{margin:24px 0}
+.ck-plain .ck-rung{background:#fff;box-shadow:0 0 0 1px var(--ck-line),inset 3px 0 0 var(--ck-build)}
+.ck-plain .ck-rung .ck-label{color:#5E8F3E;margin:0}
+.ck-plain .ck-rung p{color:var(--ck-text);margin:0}
+.ck-plain .ck-rung.is-answer{background:var(--ck-build);box-shadow:none}.ck-plain .ck-rung.is-answer .ck-label{color:var(--ck-ink)}
+.ck-plain.ck-res{margin-top:24px}
+.ck-plain.ck-res>div{border-color:var(--ck-line)}
+.ck-plain.ck-res b{color:var(--ck-text)}.ck-plain.ck-res span{color:var(--ck-mute)}
+.ck-plain.ck-res .dots i{box-shadow:inset 0 0 0 1.5px var(--ck-research)}
+.ck-plain.ck-res .dots i.y{background:var(--ck-research);box-shadow:none}
+.cb main .ck-dark p.ck-label,.cb main .ck-dark .ck-label{color:var(--ck-g2)}
+.cb main .ck-dark .ck-orbit .st b{margin:0}
+
+/* iteration, two plain columns */
+.ck-iter2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ck-line)}
+.ck-iter2 .ck-label{margin:0 0 10px;color:var(--ck-mute)}
+.cb main .ck-pm{margin:0;padding:0}
+.cb main .ck-pm li{margin:0 0 4px;padding-left:20px}
+
+/* criteria, one clean list */
+.ck-criteria{margin:24px 0 0!important;padding:0!important;list-style:none}
+.ck-criteria li{display:flex;justify-content:space-between;gap:16px;margin:0!important;padding:14px 0!important;border-top:1px solid var(--ck-line);font-size:16px}
+.ck-criteria li:last-child{border-bottom:1px solid var(--ck-line)}
+.ck-criteria li::before{display:none!important}
+.ck-criteria b{font-weight:400;color:var(--ck-text)}
+.ck-criteria span{font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ck-research);white-space:nowrap;padding-top:3px}
+
+/* final prototype screens, 2 x 2, each on bone */
+.ck-shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ck-shots figure{margin:0}
+.ck-shots figure>div{padding:clamp(10px,2%,18px);border-radius:12px;background:var(--ck-bone)}
+.ck-shots img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 36px -24px rgba(0,0,0,.5)}
+.ck-shots figcaption{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:14px}
+.ck-shots figcaption b{font-weight:500;color:var(--ck-text)}.ck-shots figcaption span{color:var(--ck-mute)}
+
+/* next steps, plain list */
+.ck-next{margin:16px 0 0!important;padding:0!important;list-style:none}
+.ck-next li{margin:0!important;padding:12px 0!important;border-top:1px solid var(--ck-line);font-size:16px;line-height:1.55;color:var(--ck-soft)}
+.ck-next li::before{display:none!important}
+.ck-next b{font-weight:500;color:var(--ck-text)}
+
+/* final pick inside the page */
+.cb main .ck-final ul{margin:24px 0 0;padding:0}.cb main .ck-final li{margin:0;padding:0}
+.cb main .ck-final h3{margin:0}
+.cb main .ck-opt h4{margin:6px 0}
+.cb main .ck-opt .sum{margin:0 0 12px}
+.cb main .ck-bound ul{margin:0;padding:0}.cb main .ck-bound li{margin:0}
+.cb main .ck-bound li::before,.cb main .ck-merge li::before{display:none}
+@media (max-width:760px){.ck-team,.ck-shots,.ck-iter2{grid-template-columns:1fr 1fr}.ck-shots{grid-template-columns:1fr}}
+
+/* ASUS: deck palette replaces the old gold everywhere */
+body.cs-asus{--cb-fill:#EFECE4;--cb-deep:#141518;--cb-gold:#3157D6;--cb-shine:#EFECE4}
+body.cs-asus main .cb-frame,body.cs-asus main .cb-frame.is-deep{background:var(--ck-bone)!important}
+body.cs-asus .cb-time li::before{box-shadow:inset 0 0 0 2px var(--ck-research)!important}
+body.cs-asus .cb-time li.is-key::before{background:var(--ck-research)!important}
+body.cs-asus .cb-table{background:none}
+body.cs-asus .cb-table thead,body.cs-asus .cb-table tr{background:none!important}
+body.cs-asus .cb-table th{font:500 11.5px/1.3 var(--ck-font)!important;letter-spacing:.06em;color:var(--ck-mute);border-bottom:1px solid var(--ck-line)}
+body.cs-asus .cb-table td{border-bottom:1px solid var(--ck-line)}
+body.cs-asus .cb-table code{white-space:nowrap;display:inline-block}
+body.cs-asus .cb-panel{background:var(--ck-light)}
+body.cs-asus .cb-ladder li:first-child{background:var(--ck-ink)!important}
+body.cs-asus .cb-ladder li:first-child b{color:var(--ck-cream)!important}
+body.cs-asus .cb-ladder li:first-child span{color:var(--ck-g2)!important}
+body.cs-asus .cb-quote.cb-question{box-shadow:none;border:0;background:none;padding-left:0}
+.cb main .ck-fric{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:24px}
+.cb main .ck-fric li{font-size:15.5px}
+.cb main .ck-opt{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:32px}
+.cb main .ck-pers{grid-template-columns:1fr;gap:20px}
+.cb main .ck-halo{width:190px;height:190px}
+.cb main .ck-prim p:not(.ck-label){max-width:320px}
+.cb main .ck-sec{grid-template-columns:1fr 1fr;gap:20px}
+.cb main .ck-shots{grid-template-columns:1fr;gap:28px}
+.cb main .ck-shots figcaption{font-size:15px}
+
+/* Dec 16 pm: Notability-style page */
+body.cs-asus .device{aspect-ratio:1440/900;border-radius:8px;background:#000}
+.ck-opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.ck-opts3 figure{margin:0}
+.ck-opts3 img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--ck-line)}
+.ck-opts3 figcaption{display:grid;gap:2px;margin-top:10px}
+.ck-opts3 b{font-size:15px;font-weight:500;color:var(--ck-text)}
+.ck-opts3 span{font-size:14px;line-height:1.45;color:var(--ck-mute)}
+body.cs-asus .cb-ladder{margin:24px 0}
+@media (max-width:760px){.ck-opts3{grid-template-columns:1fr}}
+body.cs-asus .cb-ladder li{background:var(--ck-bone);border-radius:8px}

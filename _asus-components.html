@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>ASUS case study kit · for review</title>
+<link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
+<link rel="stylesheet" href="_build/cs-kit.css?v=f1177286cf" />
+<style>
+  body{margin:0;background:#fff;color:#2a2520;font-family:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .rv-top{max-width:960px;margin:0 auto;padding:72px 32px 24px}
+  .rv-top h1{margin:0;font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+  .rv-top p{max-width:680px;margin:14px 0 0;font-size:16px;line-height:1.65;color:rgba(42,37,32,.72)}
+  .rv-sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+  .rv-sw span{display:flex;align-items:center;gap:8px;padding:6px 11px 6px 7px;border-radius:999px;background:#F3F1EC;font-size:13px}
+  .rv-sw i{width:16px;height:16px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .rv-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .rv-toc a{padding:6px 11px;border-radius:999px;background:#F3F1EC;font-size:13px;color:#2a2520;text-decoration:none}
+  .rv-toc a.new{background:#E4EAFB;color:#2443A8}
+  .rv{max-width:960px;margin:0 auto;padding:72px 32px 24px;border-top:1px solid rgba(42,37,32,.1)}
+  .rv-meta{display:grid;grid-template-columns:180px 1fr;gap:6px 24px;margin:0 0 36px;padding:18px 20px;border-radius:10px;background:#FBFAF7;box-shadow:inset 0 0 0 1px rgba(42,37,32,.07);font-size:14px;line-height:1.55;color:rgba(42,37,32,.72)}
+  .rv-meta b{font-weight:500;color:#2a2520}
+  .rv-meta .n{grid-column:1/-1;font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#3157D6}
+  .rv-col{max-width:680px}
+  .rv-var{margin:44px 0 0;font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(42,37,32,.6)}
+  @media (max-width:700px){.rv-meta{grid-template-columns:1fr}}
+</style>
+<style id="perf-vt">
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.sb{view-transition-name:sb}
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
+</head>
+<body>
+
+<header class="rv-top">
+  <h1>ASUS case study kit, round 3.</h1>
+  <p>Round 1’s light layout with the deck’s colors, grid, and agent pieces folded in. Nothing sits in a dark box except the two diagrams where the grid earns it: the four bets and the agent. Everything else lives on the page with a faint grid that fades out at the edges. One font, Figtree, with nav-style all-caps labels.</p>
+  <div class="rv-sw">
+    <span><i style="--c:#141518"></i>Ink</span><span><i style="--c:#EFECE4"></i>Bone</span>
+    <span><i style="--c:#3157D6"></i>Research</span><span><i style="--c:#2F9A92"></i>Design</span><span><i style="--c:#9CC77A"></i>Build</span><span><i style="--c:#D3B384"></i>Agent</span><span><i style="--c:#EF7A5A"></i>Judgment</span>
+  </div>
+  <nav class="rv-toc">
+    <a href="#c15" class="new">15 The agent</a><a href="#c16" class="new">16 Productive friction</a>
+    <a href="#c1">1 Kicker</a><a href="#c2">2 Problem banner</a><a href="#c3">3 Ecosystem stack</a><a href="#c4">4 Annotated hi-fi</a><a href="#c5">5 Options</a><a href="#c6">6 Final pick</a><a href="#c7">7 Bets → agent</a><a href="#c8">8 Boundary</a><a href="#c9">9 Personas</a><a href="#c10">10 Iteration</a><a href="#c11">11 Hint ladder</a><a href="#c12">12 Map</a><a href="#c13">13 Results</a><a href="#c14">14 Pushback</a>
+  </nav>
+</header>
+
+<!-- 15 -->
+<section class="rv" id="c15">
+  <div class="rv-meta"><span class="n">15 · The agent (new)</span><b>From</b><span>Your deck: pixel mark states, and slide 09 “One agent, four stages”</span><b>What it does</b><span>Introduces Productive as a character before any screen. First its states, then the one agent that carries context through all four stages.</span><b>Where in ASUS</b><span>Right after the reframe, as the answer to “what did we make.” Replaces 3 or 7 if you want fewer diagrams.</span></div>
+  <div class="rv-col"><p class="ck-kick s-agent"><i></i>The agent</p><h2 class="ck-h2">One agent across the whole project.</h2><p class="ck-p">Productive follows her from research to review. It carries what she said at kickoff forward, so every later step is judged against her own goals.</p></div>
+  <div class="ck-dark">
+    <p class="ck-label">Pixel mark · states</p>
+    <div class="ck-states">
+      <figure><img src="assets/asus/deck/st-idle.svg" alt="" /><figcaption class="ck-label">Idle</figcaption></figure>
+      <figure><img src="assets/asus/deck/st-thinking.svg" alt="" /><figcaption class="ck-label">Thinking</figcaption></figure>
+      <figure><img src="assets/asus/deck/st-asking.svg" alt="" /><figcaption class="ck-label">Asking</figcaption></figure>
+      <figure><img src="assets/asus/deck/st-working.svg" alt="" /><figcaption class="ck-label">Working</figcaption></figure>
+    </div>
+    <p class="ck-label" style="margin-top:44px">One agent, four stages</p>
+    <div class="ck-orbit">
+      <svg viewBox="0 0 1000 525" preserveAspectRatio="none" aria-hidden="true"><line x1="200" y1="72" x2="430" y2="210"/><line x1="790" y1="72" x2="570" y2="210"/><line x1="200" y1="440" x2="430" y2="320"/><line x1="790" y1="440" x2="570" y2="320"/><circle cx="500" cy="262" r="170"/></svg>
+      <img class="core" src="assets/asus/face-clean.svg" alt="Productive's pixel mark" />
+      <div class="st" style="left:0;top:4%"><b><i style="--c:#3157D6"></i>Research</b><span class="ck-label">Saves sources + labels</span></div>
+      <div class="st r" style="right:0;top:4%"><b>Design<i style="--c:#2F9A92"></i></b><span class="ck-label" style="padding:0 23px 0 0">Labels become goals</span></div>
+      <div class="st" style="left:0;bottom:4%"><b><i style="--c:#9CC77A"></i>Build</b><span class="ck-label">Hint ladder</span></div>
+      <div class="st r" style="right:0;bottom:4%"><b>Evaluate<i style="--c:#EF7A5A"></i></b><span class="ck-label" style="padding:0 23px 0 0">Review, judged first</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="rv" id="c16">
+  <div class="rv-meta"><span class="n">16 · Productive friction (new)</span><b>From</b><span>Your deck slide 07, plus the dot field “keep → delegate”</span><b>What it does</b><span>Your definition as one picture, the turn Allen pushed you to. Gold for what she keeps, teal for what she hands off, and the field fades between them because most steps are mixed.</span><b>Where in ASUS</b><span>Research, replacing the Keep it / Take it cards.</span></div>
+  <div class="rv-col"><p class="ck-kick s-design"><i></i>The reframe</p><h2 class="ck-h2">Defining friction by what it costs her.</h2><p class="ck-p">An agent can do almost everything, so friction stops looking like friction. People feel productive even when they did nothing, so I sorted every step by what skipping it would cost her.</p></div>
+  <div class="ck-open">
+    <div class="ck-fric">
+      <ul class="keep"><li class="ck-label" style="border-bottom:1px solid rgba(255,255,255,.08);padding:0 0 12px">Keep it when skipping it costs her</li><li>Setting her criteria</li><li>Understanding consequences</li><li>Practicing a chosen skill</li><li>Owning a decision</li></ul>
+      <img src="assets/asus/deck/dot-field.svg" alt="" />
+      <ul class="del"><li class="ck-label" style="border-bottom:1px solid rgba(255,255,255,.08);padding:0 0 12px">Delegate when the result is</li><li>Specifiable</li><li>Easy to check</li><li>Reversible</li><li>Prepped by agent, decided by her</li></ul>
+    </div>
+    <p class="ck-foot">Mixed steps are where the agent prepares and Ava decides.</p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="rv" id="c1">
+  <div class="rv-meta"><span class="n">01 · Kicker + decision headline</span><b>From</b><span>May Wu (SETUP, WORKFLOW), Splunk</span><b>What it does</b><span>The kicker names the chapter in its stage color, and the headline names the decision. The kicker uses your nav style now, no mono.</span><b>Where in ASUS</b><span>Every section. Variant B hides it, since the sidebar already lists sections.</span></div>
+  <p class="rv-var">A · kicker shown</p>
+  <div class="rv-col"><p class="ck-kick"><i></i>The brief</p><h2 class="ck-h2">Keeping the effort that builds judgment.</h2><p class="ck-p">ASUS asked which kinds of effort build a creator’s judgment, and which an agent can take. They didn’t think anyone had drawn that line yet.</p></div>
+  <p class="rv-var">B · kicker hidden</p>
+  <div class="rv-col"><h2 class="ck-h2">Keeping the effort that builds judgment.</h2><p class="ck-p">ASUS asked which kinds of effort build a creator’s judgment, and which an agent can take. They didn’t think anyone had drawn that line yet.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="rv" id="c2">
+  <div class="rv-meta"><span class="n">02 · Problem banner</span><b>From</b><span>Splunk’s problem statement + your deck’s dot signal band</span><b>What it does</b><span>Says the question once, the only big block near the top.</span><b>Where in ASUS</b><span>The brief.</span></div>
+  <div class="ck-hmw is-open"><p class="ck-kick">How might we</p><p>keep the productive friction that builds a creator’s judgment, when the whole point of an AI agent is to take friction away?</p><img src="assets/asus/deck/band.svg" alt="" /></div>
+</section>
+
+<!-- 3 -->
+<section class="rv" id="c3">
+  <div class="rv-meta"><span class="n">03 · Ecosystem stack</span><b>From</b><span>“The stack” (flat blocks, one highlighted)</span><b>What it does</b><span>One agent across the tools she already uses, which is why it’s an agent and not a button.</span><b>Where in ASUS</b><span>After the reframe. Overlaps with 15, so pick one.</span></div>
+  <div class="ck-open">
+    <p class="ck-label">Where Productive lives</p>
+    <div class="ck-stack">
+      <div class="blk agent"><img src="assets/asus/face-clean.svg" alt="" />Productive, one agent across her project</div>
+      <div class="reach" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+      <div class="row"><div class="blk">Figma</div><div class="blk">Notion</div><div class="blk">StoryCube</div><div class="blk">Brand sheet</div></div>
+      <div class="blk w1">Her project, goals, and sources</div>
+      <div class="blk w2">ASUS ProArt ecosystem</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="rv" id="c4">
+  <div class="rv-meta"><span class="n">04 · Annotated hi-fi</span><b>From</b><span>May Wu (numbered pills, curved arrows in)</span><b>What it does</b><span>One real screen explains the system. The pills are research blue now.</span><b>Where in ASUS</b><span>The boundary section, or the start of the solution.</span></div>
+  <figure class="ck-annot" style="margin-left:0;margin-right:0">
+    <img src="assets/asus/hf-corner.webp" alt="The Productive hi-fi, a website build with the agent panel in the bottom right corner" width="1440" height="900" />
+    <svg viewBox="0 0 960 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M232 156 C 420 150, 640 250, 785 309"/><circle cx="789" cy="312" r="4.5"/>
+      <path d="M318 218 C 480 222, 650 330, 770 347"/><circle cx="774" cy="349" r="4.5"/>
+      <path d="M240 281 C 420 300, 640 420, 802 418"/><circle cx="806" cy="418" r="4.5"/>
+      <path d="M246 343 C 480 390, 760 500, 908 426"/><circle cx="913" cy="420" r="4.5"/>
+    </svg>
+    <span class="ck-pill" style="top:30%"><i>1</i>Hands her the decision</span>
+    <span class="ck-pill" style="top:42%"><i>2</i>Says what it did while she worked</span>
+    <span class="ck-pill" style="top:54%"><i>3</i>Learn it or get it done</span>
+    <span class="ck-pill" style="top:66%"><i>4</i>Same corner, every time</span>
+  </figure>
+</section>
+
+<!-- 5 -->
+<section class="rv" id="c5">
+  <div class="rv-meta"><span class="n">05 · Options explored</span><b>From</b><span>May Wu (screenshot left, reasoning right) + Splunk (+ and −)</span><b>What it does</b><span>Three options with the same framing, then a verdict in your words. The pros and trade-offs are the agent’s real read from the prototype.</span><b>Where in ASUS</b><span>The compare decision.</span></div>
+  <div class="rv-col"><p class="ck-kick s-design"><i></i>Design</p><h2 class="ck-h2">Comparing layouts against her goals.</h2><p class="ck-p">The agent builds three real filter layouts from the brief and puts them next to the goals she wrote at kickoff.</p></div>
+  <div class="ck-opts">
+    <div class="ck-opt"><div class="shot"><img src="assets/asus/cs/opt-a.webp" alt="Layout A, chips above the grid" /></div><div><p class="ck-label">Option A</p><h4>Chips above the grid</h4><p class="sum">Chips stay visible on desktop and phone.</p><ul class="ck-pm"><li class="p">Several locations at once</li><li class="p">Filter still there on phone</li><li class="m">Takes a row above the grid</li><li class="m">Wraps to two rows on phone</li></ul></div></div>
+    <div class="ck-opt"><div class="shot"><img src="assets/asus/cs/opt-b.webp" alt="Layout B, checkbox list on the left" /></div><div><p class="ck-label">Option B</p><h4>Checkbox list on the left</h4><p class="sum">Cleanest desktop grid, no filter on phone.</p><ul class="ck-pm"><li class="p">Several locations at once</li><li class="p">Clean grid on desktop</li><li class="m">No location filter on phone</li><li class="m">Takes a side column</li></ul></div></div>
+    <div class="ck-opt"><div class="shot"><img src="assets/asus/cs/opt-c.webp" alt="Layout C, one dropdown menu" /></div><div><p class="ck-label">Option C</p><h4>One dropdown menu</h4><p class="sum">Smallest footprint, same on every screen.</p><ul class="ck-pm"><li class="p">Takes almost no space</li><li class="p">Works the same on phone</li><li class="m">One location at a time</li><li class="m">Locations hidden until opened</li></ul></div></div>
+  </div>
+  <p class="ck-verdict">I hid the agent’s read until she locks in. I wanted her to work through the call against her own goals, not copy the agent’s answer.</p>
+</section>
+
+<!-- 6 -->
+<section class="rv" id="c6">
+  <div class="rv-meta"><span class="n">06 · Final pick</span><b>From</b><span>Splunk (FINAL PICK) + your deck’s grain-over-gradient texture</span><b>What it does</b><span>The climax. The only place the blue → teal → gold gradient appears.</span><b>Where in ASUS</b><span>Right after the options.</span></div>
+  <div class="ck-final is-light"><p class="ck-kick">Final</p><h3>She locks in first, then the agent shares its read.</h3><div class="frame"><img src="prototypes/asus/img/b4-lock.png" alt="" /></div><ul><li>No opinion until she locks in</li><li>Neither lets her reject all three</li><li>One tap says which goal decided it</li></ul></div>
+</section>
+
+<!-- 7 -->
+<section class="rv" id="c7">
+  <div class="rv-meta"><span class="n">07 · Four bets → one agent</span><b>From</b><span>Splunk (chips converging on the product icon)</span><b>What it does</b><span>The real storyboards, each marked with its stage color, flow into the agent. Allen said the bets connect, so present one agent.</span><b>Where in ASUS</b><span>Exploring four concepts.</span></div>
+  <div class="ck-dark">
+    <p class="ck-label">Four storyboards, one agent</p>
+    <div class="ck-merge">
+      <div class="bets">
+        <div class="bet"><img src="assets/asus/cs/sb-org-top.webp" alt="" /><div><b><i style="--c:#3157D6"></i>Organize</b><span>Mikayla · files sources as she browses</span></div></div>
+        <div class="bet"><img src="assets/asus/cs/sb-cmp-top.webp" alt="" /><div><b><i style="--c:#2F9A92"></i>Compare</b><span>Kylie · options judged by her words</span></div></div>
+        <div class="bet"><img src="assets/asus/cs/sb-hint-top.webp" alt="" /><div><b><i style="--c:#9CC77A"></i>Hint</b><span>Daniel · small hints, only when asked</span></div></div>
+        <div class="bet"><img src="assets/asus/cs/sb-rev-top.webp" alt="" /><div><b><i style="--c:#EF7A5A"></i>Review</b><span>Vit · her rating before its read</span></div></div>
+      </div>
+      <div class="wire"><svg viewBox="0 0 120 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C 60 32, 70 130, 120 130"/><path d="M0 98 C 60 98, 70 130, 120 130"/><path d="M0 164 C 60 164, 70 130, 120 130"/><path d="M0 230 C 60 230, 70 130, 120 130"/></svg></div>
+      <div class="node"><div><img src="assets/asus/face-clean.svg" alt="" /></div><b>One agent across<br/>her project</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="rv" id="c8">
+  <div class="rv-meta"><span class="n">08 · Human–AI boundary</span><b>From</b><span>May Wu (three columns, one action per card)</span><b>What it does</b><span>What to automate and what stays human, as one diagram. Her column is the dark one, so the human side stands out.</span><b>Where in ASUS</b><span>Defining the human–AI boundary.</span></div>
+  <div class="rv-col"><p class="ck-kick s-judge"><i></i>The boundary</p><h2 class="ck-h2">Defining the human–AI boundary.</h2><p class="ck-p">I split every moment into what the agent just does, what she decides, and what it has to ask about first.</p></div>
+  <div class="ck-open">
+    <div class="ck-bound">
+      <div><h4><i style="--c:#D3B384"></i>The agent just does it</h4><ul><li>File sources and link images to where they came from</li><li>Show duplicates in one batch at a stopping point</li><li>Build layout options from the real brief</li></ul></div>
+      <div class="is-her"><h4><i style="--c:#EF7A5A"></i>She decides</h4><ul><li>Keep or rewrite the goals it pulls</li><li>Pick a layout before seeing its read</li><li>Call a difference a fix or a choice</li></ul></div>
+      <div><h4><i style="--c:#2F9A92"></i>It asks first</h4><ul><li>Anything that can’t be undone</li><li>Changes to her work, as before and after</li><li>Sources it can’t read</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="rv" id="c9">
+  <div class="rv-meta"><span class="n">09 · Personas</span><b>From</b><span>Your deck’s persona components (primary in a dot halo, secondaries small)</span><b>What it does</b><span>Ava is the obvious focus, and the other two sit beside her as contrast.</span><b>Where in ASUS</b><span>End of research.</span></div>
+  <div class="ck-open">
+    <div class="ck-pers">
+      <div class="ck-prim"><div class="ck-halo"><img src="assets/asus/deck/dot-halo.svg" alt="" /><img src="assets/asus/cs/p-ava.webp" alt="Adaptive Ava" /></div><div><p class="ck-label">Primary</p><h4>Adaptive Ava</h4><p>Uses AI to bridge gaps in her skills.</p></div></div>
+      <div class="ck-sec">
+        <div><img src="assets/asus/cs/p-ted.webp" alt="" /><div><b>Technical Ted</b><span>Delegates the build</span></div></div>
+        <div><img src="assets/asus/cs/p-ken.webp" alt="" /><div><b>Purist Ken</b><span>Values authorship</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="rv" id="c10">
+  <div class="rv-meta"><span class="n">10 · Iteration beside the real screen</span><b>From</b><span>Splunk (+ and − next to the screenshot)</span><b>What it does</b><span>Shows that testing changed the design, using the screen that came out of it.</span><b>Where in ASUS</b><span>Under each of the four decisions.</span></div>
+  <div class="ck-iter">
+    <div class="shot"><img src="prototypes/asus/img/a2-dot.png" alt="The agent face with its ring lit, after a stuck signal" /></div>
+    <div>
+      <p class="ck-label">Round 1</p>
+      <ul class="ck-pm"><li class="m">The glow was too subtle to notice</li><li class="m">Hints had too much text</li></ul>
+      <p class="ck-label">Final</p>
+      <ul class="ck-pm"><li class="p">A ring plus a “hint ready” bubble that stays until she taps</li><li class="p">One or two lines per hint</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="rv" id="c11">
+  <div class="rv-meta"><span class="n">11 · Hint ladder</span><b>From</b><span>Your deck’s ladder icon + build green</span><b>What it does</b><span>Each rung reveals one more layer. The offer and Hint 2 are the agent’s real lines from Daniel’s storyboard. Hint 1 is described the way the storyboard describes it.</span><b>Where in ASUS</b><span>Hints that build the skill.</span></div>
+  <div class="ck-open">
+    <p class="ck-label">What each hint reveals</p>
+    <div class="ck-ladder">
+      <div class="ck-rung" style="--w:72%"><p class="ck-label">Offer</p><p>The filter was undone 3 times. Want a hint? I’ll start small.</p></div>
+      <div class="ck-rung" style="--w:82%"><p class="ck-label">Hint 1</p><p>Points at the tabs and asks a question, instead of giving the fix.</p></div>
+      <div class="ck-rung" style="--w:92%"><p class="ck-label">Hint 2</p><p>Here’s the pattern on one card, on a copy. Your file is untouched. <em>If card.type = activeFilter, show card.</em></p></div>
+      <div class="ck-rung is-answer" style="--w:100%"><p class="ck-label">Answer</p><p>Only if she asks. Then it asks why the first try broke.</p></div>
+    </div>
+    <p class="ck-note">Same buttons on every rung, and the answer is always one tap away.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="rv" id="c12">
+  <div class="rv-meta"><span class="n">12 · Explorations map</span><b>From</b><span>Hardware form factor map</span><b>What it does</b><span>Shows the range of work clustered by stage, so it reads as a process.</span><b>Where in ASUS</b><span>Exploring four concepts. Overlaps with 7.</span></div>
+  <div class="ck-map is-open">
+    <p class="ck-label">How we got to four bets</p>
+    <img src="assets/asus/aff-v1.webp" alt="First affinity map" style="left:5%;top:15%;width:21%" />
+    <img src="assets/asus/competitive.webp" alt="Competitive research board" style="left:22%;top:22%;width:12%" />
+    <span class="tag" style="left:6%;top:56%"><i style="--c:#3157D6"></i>Research</span>
+    <img src="assets/asus/crazy8.jpg" alt="Crazy 8s" style="left:40%;top:10%;width:24%" />
+    <span class="tag" style="left:41%;top:41%"><i style="--c:#2F9A92"></i>Crazy 8s</span>
+    <img src="assets/asus/sketch-kylie.webp" alt="Compare concept sketch" style="left:70%;top:12%;width:20%" />
+    <img src="assets/asus/sketch-vit.webp" alt="Review concept notes" style="left:79%;top:31%;width:16%" />
+    <img src="assets/asus/flow-hint.webp" alt="First hint and compare flow" style="left:66%;top:36%;width:12%" />
+    <span class="tag" style="left:70%;top:63%"><i style="--c:#2F9A92"></i>Concepts and flows</span>
+    <img src="assets/asus/cs/sb-org-top.webp" alt="" style="left:8%;top:68%;width:15%" />
+    <img src="assets/asus/cs/sb-cmp-top.webp" alt="" style="left:21%;top:72%;width:15%" />
+    <img src="assets/asus/cs/sb-hint-top.webp" alt="" style="left:34%;top:68%;width:15%" />
+    <img src="assets/asus/cs/sb-rev-top.webp" alt="" style="left:47%;top:72%;width:15%" />
+    <span class="tag" style="left:64%;top:84%"><i style="--c:#D3B384"></i>Four storyboards</span>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="rv" id="c13">
+  <div class="rv-meta"><span class="n">13 · Test results</span><b>From</b><span>Your deck slide 15 (“fill one circle per participant”)</span><b>What it does</b><span>Turns Testing into proof. One circle per real tester, filled if they did it.</span><b>Data</b><span>P1 and P2 only. P3 and P4 are marked as simulated sessions run by Claude, so they’re left out.</span></div>
+  <div class="rv-col"><p class="ck-kick s-judge"><i></i>Testing</p><h2 class="ck-h2">What testing showed.</h2><p class="ck-p">Both testers scored under the pass line. Hiding the agent’s read until she locked in wasn’t enough, because once it disagreed they went with it.</p></div>
+  <div class="ck-open">
+    <div class="ck-res">
+      <div><b>Fixed the filter herself</b><span class="dots"><i class="y"></i><i></i></span><span>1 of 2</span></div>
+      <div><b>Kept her own pick after the agent’s read</b><span class="dots"><i></i><i></i></span><span>0 of 2</span></div>
+      <div><b>Caught the off-brand photo</b><span class="dots"><i></i><i></i></span><span>0 of 2</span></div>
+    </div>
+    <p class="ck-quote">“It did the thinking for me … I kind of fell into it.”<cite>P1, after review</cite></p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="rv" id="c14">
+  <div class="rv-meta"><span class="n">14 · Pushback → change</span><b>From</b><span>May Wu’s pivot moment, as a diagram</span><b>What it does</b><span>Each critique next to what you changed.</span><b>Check</b><span>Are Allen and Elvin from ASUS, or course mentors? The labels say ASUS for now.</span></div>
+  <div class="rv-col"><h2 class="ck-h2">Changing the plan when ASUS pushed back.</h2></div>
+  <div class="ck-push">
+    <div class="ck-pr"><div class="q"><span class="ck-label">Allen · ASUS</span>“Effort the agent can absorb” is circular. Define it by its nature.</div><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5"/></svg><div class="a">Defined friction by what it costs her. Productive if skipping it costs her judgment, unproductive if it’s easy to check and teaches her nothing.</div></div>
+    <div class="ck-pr"><div class="q"><span class="ck-label">Allen · ASUS</span>The four bets connect. Present one agent.</div><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5"/></svg><div class="a">Merged four storyboards into one agent across her project, and prototyped two moments.</div></div>
+    <div class="ck-pr"><div class="q"><span class="ck-label">Elvin · ASUS</span>Is choosing between AI options real control?</div><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5"/></svg><div class="a">Added “Neither” so she can reject all three and give her own direction.</div></div>
+    <div class="ck-pr"><div class="q"><span class="ck-label">Elvin · ASUS</span>A difference isn’t an error.</div><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5"/></svg><div class="a">Added “Intentional” in review. Her reason becomes a rule and the agent stops flagging it.</div></div>
+  </div>
+</section>
+
+<section class="rv" style="padding-bottom:96px">
+  <div class="rv-col">
+    <h2 class="ck-h2">What I’d use on ASUS.</h2>
+    <p class="ck-p">My pick is all of them except 3 and 12, which repeat what 15 and 7 already show. 10 goes under each decision.</p>
+  </div>
+</section>
+
+</body>
+</html>

@@ -78,7 +78,7 @@
     }
     requestAnimationFrame(frame);
   }
-  window.Casper = { mount: mount, lines: LINES };
+  window.Casper = { mount: mount, lines: LINES, svg: SVG };
 })();
 
 // Site: mount once into the sidebar (React renders it, so wait for it).

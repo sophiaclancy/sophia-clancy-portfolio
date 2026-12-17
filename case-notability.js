@@ -27,7 +27,7 @@
     const show = (i) => {
       btns.forEach((b, k) => b.classList.toggle("on", k === i));
       panes.forEach((p, k) => (p.hidden = k !== i));
-      const src = "prototypes/notability/index.html?embed&tour=" + btns[i].dataset.tour;
+      const src = (loop.dataset.proto || "prototypes/notability/index.html") + "?embed&tour=" + btns[i].dataset.tour;
       if (frame.src || frame.dataset.loaded) frame.src = src; else frame.dataset.src = src;
       frame.dataset.loaded = 1;
     };

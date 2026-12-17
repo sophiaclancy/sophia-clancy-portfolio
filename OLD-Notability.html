@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notability Learn · Study Session | Sophia Clancy</title>
+<meta name="description" content="Case study: designing Study Session and Profile Personalization for Notability Learn, an AI study experience that motivates through evidence of progress instead of gamification." />
+<link rel="icon" href="favicon.ico?v=2" sizes="any" />
+<link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
+<link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
+<style id="perf-vt">
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.sb{view-transition-name:sb}
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
+</head>
+<body class="cs-min cs-nb cs-boxes">
+
+<aside class="rail">
+  <a class="back" href="./" data-home><svg viewBox="0 0 13 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3 3 9l6 6"/></svg>BACK TO HOME</a>
+  <a class="owner" href="./" data-home>Sophia Clancy</a>
+  <p class="k">Case Study</p>
+  <p class="p">Notability</p>
+  <ul class="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#challenge">The Challenge</a></li>
+    <li><a href="#found">What We Found</a></li>
+    <li><a href="#question">The Reframe</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#decisions">Key Decisions</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#role">My Role</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+</aside>
+
+<main>
+<section id="overview" class="m-sec first">
+  <div class="m-hero">
+    <p class="m-eyebrow">Notability × Berkeley Innovation</p>
+    <h1 class="m-h1">Helping students find where to begin.</h1>
+    <p class="m-lede">Notability asked us to make its AI study tool, Learn, more gamified. Research said students didn’t want a game. They wanted a starting point. We designed Study Session: a plan built from your own notes, a focused timer, and real evidence of progress.</p>
+    <span class="m-soon m-done"><i></i>Concept delivered to Notability · Fall 2025</span>
+  </div>
+  <div class="m-cover nb-cover-live"><span class="live-tag"><i></i>Live prototype · tap to take over</span><div class="device"><iframe src="prototypes/notability/index.html?embed&tour=all" title="Study Session prototype, playing the full flow" loading="eager"></iframe></div></div>
+  <dl class="m-meta">
+    <div><dt>Role</dt><dd>UX Researcher<br>Product Designer</dd></div>
+    <div><dt>Timeline</dt><dd>Aug – Dec 2025</dd></div>
+    <div><dt>Scope</dt><dd>UX Research<br>AI Product Design</dd></div>
+    <div><dt>Team</dt><dd>Cheyenne Paw, Mikayla Acosta,<br>Grace Zhang, Karen Pham</dd></div>
+  </dl>
+</section>
+
+<section id="challenge" class="m-sec">
+  <p class="m-label">The challenge</p>
+  <h2 class="m-h2">Learn could do almost everything. So could every other AI study tool.</h2>
+  <p class="m-body">Learn already summarized, quizzed, and chatted about your notes. But nothing tied those tools into a study routine, and every one started from a blank prompt.</p>
+  <div class="tiles">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><b>Smart Notes</b><span>Restructures messy notes.</span></div>
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><b>Summaries</b><span>Condenses each section.</span></div>
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg><b>Quizzes</b><span>Practice from your notes.</span></div>
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><b>AI Chat</b><span>Answers about your notes.</span></div>
+  </div>
+  <p class="m-sub">…and the brief asked for two things at once.</p>
+  <div class="badges b2">
+    <div class="bx blue"><div class="k">Ask 1 · Inclusion</div><div class="v"><p>Design a more inclusive, AI-powered study experience for students with <b style="color:#171a20">learning differences</b>.</p></div></div>
+    <div class="bx mango"><div class="k">Ask 2 · Engagement</div><div class="v"><p>Make Learn more <b style="color:#171a20">gamified</b>, personalized, and engaging.</p></div></div>
+  </div>
+</section>
+
+<section id="found" class="m-sec">
+  <p class="m-label">What we found</p>
+  <h2 class="m-h2">Students wanted motivation, but rejected almost every way of providing it.</h2>
+  <div class="badges">
+    <div class="bx blue"><div class="k">Survey responses</div><div class="v center"><b>85</b></div></div>
+    <div class="bx berry"><div class="k">Interviews</div><div class="v center"><b>15</b></div></div>
+    <div class="bx mango"><div class="k">Focus groups</div><div class="v center"><b>5</b></div></div>
+    <div class="bx mint"><div class="k">Diary studies</div><div class="v center"><b>5</b></div></div>
+  </div>
+  <div class="bubbles" style="margin-top:24px">
+    <div class="bub">I would personally put gamification last, it’s not the most useful compared to personalization.<small>Focus group participant</small></div>
+    <div class="bub">I don’t want points. I want to know I’m actually getting better.<small>Student participant</small></div>
+  </div>
+  <p class="m-sub">Four themes from the affinity map</p>
+  <div class="stickies">
+    <div class="sticky y"><b>Less gamification</b><span>Streaks and badges don’t matter; progress in a tool that feels personal does.</span></div>
+    <div class="sticky p"><b>Time efficiency</b><span>Lectures move fast. Help students stay present and organize after.</span></div>
+    <div class="sticky b"><b>Trust & accuracy</b><span>When AI makes mistakes, students stop using it.</span></div>
+    <div class="sticky g"><b>Simplification</b><span>Complicated tools break focus. Clarity beats novelty.</span></div>
+  </div>
+  <details class="m-more"><summary>See the FigJam affinity map</summary><img decoding="async" width="2400" height="1121" src="assets/notability/cs/figjam-affinity.webp" alt="FigJam affinity map" loading="lazy" /></details>
+</section>
+
+<section id="question" class="m-sec">
+  <p class="m-label">The reframe</p>
+  <h2 class="m-h2">The brief asked for a game. Research asked for a starting point.</h2>
+  <div class="tabs">
+    <div class="tb"><button class="on">Gamification (the brief)</button><button>Evidence of progress (the research)</button></div>
+    <div class="pn"><div class="vs x"><div><b>Streaks</b>Created pressure.</div><div><b>Badges</b>Felt childish.</div><div><b>Points</b>Rewarded activity, not understanding.</div><div><b>Auto-answers</b>Made students doubt they were learning.</div></div></div>
+    <div class="pn" hidden><div class="vs"><div><b>A starting point</b>AI suggests what to review.</div><div><b>Small goals</b>Intentions become microtasks.</div><div><b>Focus</b>A session with an end in sight.</div><div><b>What changed</b>Real evidence of progress.</div></div></div>
+  </div>
+  <div class="question" style="margin-top:24px"><p class="old">How do we make studying more engaging?</p><p>How can we help students find where to begin?</p></div>
+</section>
+
+<section id="strategy" class="m-sec">
+  <p class="m-label">Strategy</p>
+  <h2 class="m-h2">Win on the student, not the feature.</h2>
+  <div class="vsbox">
+    <div class="a"><p class="lab">What competitors do · e.g. NotebookLM</p><h5>Adapt to your content.</h5><p>Study methods, podcasts, and chat grounded in your sources. Flashcards, quizzes, and summaries are table stakes.</p></div>
+    <div class="b"><p class="lab">The gap</p><h5>Nobody adapts to the student.</h5><p>None we reviewed learned how someone studies, or let them turn the AI <b>down</b>.</p></div>
+  </div>
+  <div class="badges b3" style="margin-top:16px">
+    <div class="bx blue"><div class="k">Bet 1</div><div class="v"><h5>Know the student</h5><p>Style, struggles, goals.</p></div></div>
+    <div class="bx berry"><div class="k">Bet 2</div><div class="v"><h5>Stay inside the note</h5><p>Plans start from notes students already own.</p></div></div>
+    <div class="bx mango"><div class="k">Bet 3</div><div class="v"><h5>Earn trust</h5><p>Transparent AI you can turn down.</p></div></div>
+  </div>
+</section>
+
+<section id="decisions" class="m-sec">
+  <p class="m-label">Key decisions</p>
+  <h2 class="m-h2">Four decisions that shaped Study Session.</h2>
+  <div class="kd">
+    <div class="kd-t"><span class="kd-n">1</span><h3>Personalize first, but keep it optional and private.</h3><p>A one-minute survey tailors everything after it. The struggles question is optional, private, and hideable. Disclosure should never be the price of personalization.</p></div>
+    <div class="scene paper"><div class="device"><iframe data-src="prototypes/notability/index.html?embed&tour=survey" title="Onboarding survey demo"></iframe></div></div>
+  </div>
+  <div class="kd">
+    <div class="kd-t"><span class="kd-n">2</span><h3>Let students turn the AI down.</h3><p>Students write goals in their own words. Learn can turn them into specific tasks, or leave them as written. One toggle, always reversible. No competitor we reviewed let students use less AI.</p></div>
+    <div class="segdemo">
+      <div class="sd-step"><span class="sd-n">1</span><p class="sd-l">The student writes</p></div>
+      <div class="sd-typed"><span>understand what a dwarf planet is</span><span>review notes about pluto</span></div>
+      <div class="sd-step"><span class="sd-n">2</span><p class="sd-l">They choose how much help</p><div class="seg"><button data-m="ai">✦ AI goals</button><button data-m="list">☰ My list</button></div></div>
+      <div class="sd-step"><span class="sd-n">3</span><p class="sd-l" id="sdOut">Learn turns it into</p></div>
+      <div class="rows"></div><div class="ft"></div>
+    </div>
+  </div>
+  <div class="kd">
+    <div class="kd-t"><span class="kd-n">3</span><h3>Replace streaks with evidence of progress.</h3><p>Our early profile had a day streak. Research said streaks created pressure, so we replaced it with concepts reviewed and before → after scores.</p></div>
+    <div class="scene paper"><div class="device"><iframe data-src="prototypes/notability/index.html?embed&tour=profile" title="Learning profile demo"></iframe></div></div>
+  </div>
+  <div class="kd">
+    <div class="kd-t"><span class="kd-n">4</span><h3>Celebrate completion, not activity.</h3><p>One brief moment at a natural stopping point: time studied, topics read, goals completed. Nothing can be farmed, and nothing asks you to come back tomorrow.</p></div>
+    <div class="scene paper"><div class="device"><iframe data-src="prototypes/notability/index.html?embed&tour=session" title="Session and completion demo"></iframe></div></div>
+  </div>
+</section>
+
+<section id="solution" class="m-sec">
+  <p class="m-label">The solution</p>
+  <h2 class="m-h2">Study Session gives studying a beginning, middle, and end.</h2>
+  <div class="loop">
+    <div class="steps">
+      <button data-tour="survey">Tailor</button><button data-tour="content">Choose</button><button data-tour="goals">Set goals</button><button data-tour="timer">Time</button><button data-tour="session">Focus & finish</button>
+    </div>
+    <div class="stage">
+      <div class="scene paper" style="margin:0"><div class="device"><iframe data-src="" title="Core loop step demo"></iframe></div></div>
+      <div style="margin-top:18px">
+        <div data-pane><p class="body" style="margin:0">Three questions shape every screen after.</p></div>
+        <div data-pane hidden><p class="body" style="margin:0">AI suggests chapters from past sessions; the outline comes from the note itself.</p></div>
+        <div data-pane hidden><p class="body" style="margin:0">Type goals, enhance them with AI, or keep your own list.</p></div>
+        <div data-pane hidden><p class="body" style="margin:0">Knowing when you’ll stop makes it easier to start.</p></div>
+        <div data-pane hidden><p class="body" style="margin:0">Check off goals beside your notes, then see what changed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="role" class="m-sec">
+  <p class="m-label">My role</p>
+  <h2 class="m-h2">I turned research into the direction.</h2>
+  <div class="badges">
+    <div class="bx blue"><div class="k">Research</div><div class="v center"><p>Surveys, interviews, focus groups, diary studies</p></div></div>
+    <div class="bx berry"><div class="k">Synthesis</div><div class="v center"><p>Affinity + feature maps, personas</p></div></div>
+    <div class="bx mango"><div class="k">Reframe</div><div class="v center"><p>Revised HMW off gamification</p></div></div>
+    <div class="bx mint"><div class="k">Prototype</div><div class="v center"><p>Clickable rebuild of our hi-fi</p></div></div>
+  </div>
+</section>
+
+<section id="impact" class="m-sec">
+  <p class="m-label">Impact</p>
+  <h2 class="m-h2">We changed the client’s question, and the product followed.</h2>
+  <div class="badges b3">
+    <div class="bx blue"><div class="k">Direction</div><div class="v"><p>Moved Notability from gamifying Learn to supporting growth with evidence of progress.</p></div></div>
+    <div class="bx berry"><div class="k">Delivered</div><div class="v"><p>Hi-fi prototype of Study Session + Profile Personalization, plus three written concepts.</p></div></div>
+    <div class="bx mango"><div class="k">In market</div><div class="v"><p>Notability launched a Study Timer on iOS in April 2026, the direction we explored.</p></div></div>
+  </div>
+</section>
+
+<section class="m-sec m-end">
+  <p class="m-label">What I learned</p>
+  <p class="m-endt">Treat the brief as a hypothesis. Students didn’t need more engagement. They needed less friction getting started.</p>
+  <a class="m-link" href="prototypes/notability/index.html">Try the full prototype ↗</a>
+</section>
+
+  <footer>
+    <p class="eyebrow">Connect with me</p>
+    <p>Built with Berkeley Innovation for Notability alongside Cheyenne Paw, Mikayla Acosta, Grace Zhang, and Karen Pham. Say hi at <a href="mailto:sophiaclancy@berkeley.edu">sophiaclancy@berkeley.edu</a></p>
+    <div class="nextcs"><a href="./" data-home>← All work</a><a href="ASUS.html">Next: ASUS ProArt →</a></div>
+  </footer>
+</main>
+
+<script src="_build/case-notability.js?v=75a2d66882"></script>
+</body>
+</html>

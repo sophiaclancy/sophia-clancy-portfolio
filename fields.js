@@ -13,7 +13,10 @@
     sand:       { file: "assets/fields/peach-blue.png",   crop: [20, 20, 1400, 190],   sat: 1.05, con: 1.05 },
     baro:       { file: "assets/fields/flowers-soft.png", crop: [0, 0, 735, 986],      sat: 1.05, con: 1.0 },
     circuit:    { file: "assets/fields/green-grain.png",  crop: [0, 0, 820, 978],      sat: 1.1,  con: 1.0 },
-    brain:      { file: "assets/fields/mitosis.png",      crop: [140, 160, 880, 300],  sat: 1.0,  con: 1.0 }
+    brain:      { file: "assets/fields/mitosis.png",      crop: [140, 160, 880, 300],  sat: 1.0,  con: 1.0 },
+    // terrariums: baked straight from their scenes (see assets/fields/baked)
+    antfarm:    { file: "assets/terrarium/dreamy.webp",   crop: [300, 125, 1075, 430], sat: 1.9,  con: 1.0 },
+    casper:     { file: "assets/terrarium/casper-bg.webp", crop: [230, 70, 1076, 860], sat: .9,   con: 1.0 }
   };
 
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
@@ -23,7 +26,7 @@
 
   // soft, slightly uneven blob used as the resting mask. Pre-baked PNG (made in Chrome): Safari can't blur a canvas,
   // so drawing it at runtime gave iPhones a hard, jagged edge.
-  var BLOB = "url(\"" + new URL("assets/fields/mask.png", location.href).href + "\")";
+  var BLOB = "url(\"" + new URL("assets/fields/mask.png?v=4", location.href).href + "\")";
 
   var IMGS = {};
   function load(f) { return IMGS[f] || (IMGS[f] = new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.src = f; })); }
@@ -59,7 +62,8 @@
     cv.style.background = "url(assets/fields/baked/" + cv.dataset.field + ".webp) center/cover no-repeat";
   }
   function run() { document.querySelectorAll("canvas.da-field").forEach(BAKE ? paint : show); }
-  var tries = 0; (function wait() { run(); if (++tries < 40 && !document.querySelector("canvas.da-field[data-done]")) setTimeout(wait, 150); })();
+  // keep watching: filters and re-renders swap in new canvases, which need their field too
+  run(); new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true });
   if (!BAKE) return;
   var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { document.querySelectorAll("canvas.da-field").forEach(function (c) { delete c.dataset.done; }); run(); }, 200); });
 })();
