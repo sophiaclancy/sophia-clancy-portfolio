@@ -15,14 +15,8 @@
 </style>
 <link rel="stylesheet" href="_build/proto/styles.css?v=b24076238b" />
 <style id="perf-vt">
+/* page transitions live in motion-v2.css; this only turns them on for pages that don't load it */
 @view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
-.sb{view-transition-name:sb}
-::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>

@@ -18,26 +18,11 @@ html body .sb-main .wcard.is-tilt .card-plate{transform:perspective(1000px) rota
 html body .sb-main .wcard .card-title::after{content:"\2192";display:inline-block;margin-left:7px;opacity:0;transform:translateX(-6px);transition:opacity .3s var(--mi-e),transform .3s var(--mi-e)}
 html body .sb-main .wcard:hover .card-title::after,html body .sb-main .wcard:focus-visible .card-title::after{opacity:1;transform:none}
 
-/* case-study TOC: one thin line that fills as you read */
-.toc.has-line li::before{display:none}
-.toc-line{position:absolute;left:3px;width:1.5px;background:rgba(0,0,0,.08);pointer-events:none;z-index:0}
-.toc-fill{position:absolute;inset:0;background:rgba(0,0,0,.55);transform-origin:50% 0;transform:scaleY(0)}
-.toc.has-line a::before{z-index:1}
-@media (max-width:900px){.toc-line{display:none}.toc.has-line li::before{display:none}}
 
 /* "Try the full prototype ↗" */
 .cb-link .arr{display:inline-block;transition:transform .3s var(--mi-e)}
 .cb-link:hover .arr{transform:translate(2px,-2px)}
 
-/* prototype controls under each live demo */
-.pt-ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.pt-ctl button,.pt-ctl a{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid rgba(42,37,32,.14);border-radius:999px;background:rgba(255,255,255,.7);font:500 12.5px/1 Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;color:rgba(42,37,32,.8);text-decoration:none;cursor:pointer;transition:transform .2s var(--mi-e),background .2s var(--mi-e)}
-.pt-ctl button:hover,.pt-ctl a:hover{background:#fff;transform:translateY(-1px)}
-.pt-ctl button:active,.pt-ctl a:active{transform:scale(.96)}
-.pt-ctl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pt-ctl .pt-try svg path[d^="M5 3.5"]{fill:currentColor;stroke:none}
-.pt-ctl button:focus-visible,.pt-ctl a:focus-visible{outline:2px solid #2a2520;outline-offset:2px}
-@media (max-width:720px){.pt-ctl .pt-full{display:none}}
 
 /* About: lemon photo straightens up */
 .abn-lemon img{transition:transform .4s var(--mi-e),opacity .3s var(--mi-e)}
@@ -63,9 +48,21 @@ html body .sb-main .wcard:hover .card-title::after,html body .sb-main .wcard:foc
   .abn-hi:hover .hi-bang,.abn-rows li:hover .abn-logo,.cp-bug:hover .cp-body{animation:none}
 }
 
-/* Play: in-progress tile */
-.pl-soon{position:absolute;left:14px;top:14px;z-index:4;display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 1px 2px rgba(42,37,32,.08),0 6px 16px -8px rgba(42,37,32,.3);font:500 12px/1 Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;color:rgba(42,37,32,.78)}
-.pl-soon i{width:6px;height:6px;border-radius:50%;background:#D49A2E}
+/* Play: in-progress tile, a quiet label under the chip */
+html body .pl-flow .pl-art>.pl-soon{position:absolute!important;inset:auto!important;left:50%!important;top:66%!important;width:auto!important;height:auto!important;z-index:4;transform:translateX(-50%)!important;margin:0;padding:0;background:none;box-shadow:none;border-radius:0;font:500 11.5px/1 Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:rgba(22,32,64,.62)}
+.pl-soon i{display:none}
 html body .pl-flow .pl-item.is-soon .pl-art{filter:saturate(.75)}
 html body .pl-flow .pl-item.is-soon:hover .da-field{-webkit-mask-size:100% 100%;mask-size:100% 100%}
-html body .pl-flow .pl-art>.pl-soon{position:absolute!important;inset:auto!important;left:14px!important;top:14px!important;width:auto!important;height:26px!important;transform:none!important;border-radius:999px!important}
+
+/* sidebar nav: a size up (was 12.5px) */
+html body .sb-nav a{font-size:14px!important;letter-spacing:.07em!important;min-height:32px!important}
+
+/* sidebar: everything a size up */
+html body .sb .sb-sub{font-size:15px!important}
+html body .sb .hero-role{font-size:16px!important}
+html body .sb .sb-wm,html body .sb .sb-wm svg{width:218px!important;height:auto!important}
+html body .sb-nav a{font-size:15px!important}
+html body .sb-out a svg{width:21px!important;height:21px!important}
+html body .sb-now-t b{font-size:14px!important}
+html body .sb-now-t span{font-size:13.5px!important}
+html body .sb-now-ic,html body .sb-now-ic svg{width:22px!important;height:22px!important}

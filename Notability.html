@@ -4,22 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Notability Learn · Study Session | Sophia Clancy</title>
+<!-- page transitions: hold the first frame until the scripts above #vt-end have built the page (Chrome only) -->
+<link rel="expect" href="#vt-end" blocking="render" />
 <meta name="description" content="Case study: designing Study Session and Profile Personalization for Notability Learn, an AI study experience that motivates through evidence of progress instead of gamification." />
 <link rel="icon" href="favicon.ico?v=5" sizes="any" />
 <link rel="stylesheet" href="vendor/fonts/2b1e607304.css?v=a104d2598e" />
 <link rel="stylesheet" href="_build/case-a.css?v=d9eeae5e74" />
 <link rel="stylesheet" href="_build/case-b.css?v=823c26b203" />
-<link rel="stylesheet" href="_build/motion-v2.css?v=ecda08c811" />
-<link rel="stylesheet" href="_build/micro.css?v=1bd5525611" />
+<link rel="stylesheet" href="_build/motion-v2.css?v=e1aa85e912" />
+<link rel="stylesheet" href="_build/micro.css?v=b38c291a9b" />
 <style id="perf-vt">
+/* page transitions live in motion-v2.css; this only turns them on for pages that don't load it */
 @view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(root){animation:vt-out .18s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
-.sb{view-transition-name:sb}
-::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script type="speculationrules" id="perf-spec">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"eager"}]}</script>
@@ -47,26 +43,26 @@
 
 <main>
 <section id="overview">
-  <figure class="cb-hero cb-frame has-field"><canvas class="da-field" data-field="notability" aria-hidden="true"></canvas><div class="device"><iframe src="prototypes/notability/index.html?embed&tour=all" title="Study Session prototype, playing the full flow" loading="eager"></iframe></div></figure>
+  <figure class="cb-hero cb-frame has-field"><canvas class="da-field" data-field="notability" aria-hidden="true"></canvas><div class="device"><iframe data-hero-src="prototypes/notability/index.html?embed&tour=all" title="Study Session prototype, playing the full flow" loading="eager"></iframe></div></figure>
   <p class="cb-label">Notability × Berkeley Innovation</p>
   <h1>Designing a guided AI study session for Notability.</h1>
-  <p class="cb-lede">Notability asked us to make its AI study tool, Learn, more gamified. Research said students didn’t want a game. They wanted a starting point, so we designed Study Session.</p>
+  <p class="cb-lede">Notability asked us to make its AI study tool, Learn, more gamified. Our research kept pointing somewhere else. What students wanted was a place to start, so we designed Study Session.</p>
   <dl class="cb-meta"><div><dt>Role</dt><dd>UX Researcher,<br>Product Designer</dd></div><div><dt>Timeline</dt><dd>Aug – Dec 2025</dd></div><div><dt>Team</dt><dd>Cheyenne Paw, Mikayla Acosta, Grace Zhang, Karen Pham</dd></div><div><dt>Status</dt><dd>Delivered; 2 concepts later appeared in Notability’s app</dd></div></dl>
-  <div class="cb-glance"><div><b>The ask</b><p>Make Notability&rsquo;s AI study tool, Learn, more gamified and engaging, and more inclusive for students with learning differences.</p></div><div><b>What I did</b><p>Led research (85 surveys, 15 interviews, 5 focus groups, 5 diary studies) that showed students didn&rsquo;t want a game. Reframed it to Study Session and built the clickable prototype.</p></div><div><b>Outcome</b><p>2 of our concepts later appeared in Notability&rsquo;s app, and in April 2026 Notability launched a Study Timer on iOS, the direction we explored.</p></div></div>
-  <p class="cb-thread"><b>The thread:</b> treat the brief as a hypothesis. What students needed wasn&rsquo;t more engagement, it was less friction getting started.</p>
+  <div class="cb-glance"><div><b>The ask</b><p>Make Notability&rsquo;s AI study tool, Learn, more gamified and engaging, and more inclusive for students with learning differences.</p></div><div><b>What I did</b><p>Led research across 85 surveys, 15 interviews, 5 focus groups and 5 diary studies, which showed students had no interest in a game. I reframed the project around Study Session and built the clickable prototype.</p></div><div><b>Outcome</b><p>2 of our concepts later appeared in Notability&rsquo;s app, and in April 2026 Notability launched a Study Timer on iOS, the direction we explored.</p></div></div>
+  <p class="cb-thread">Treat the brief as a hypothesis. Students needed less friction getting started far more than they needed engagement.</p>
 </section>
 
 <section id="role">
   <p class="cb-label">My role</p>
   <h2>I turned research into the direction.</h2>
-  <p>I worked across our surveys, interviews, focus groups, and diary studies, then synthesized them into affinity maps, feature maps, and personas. From there, I revised our how-might-we away from gamification and rebuilt our hi-fi as the clickable prototype on this page.</p>
+  <p>I worked across our surveys, interviews, focus groups and diary studies, then pulled them together into affinity maps, feature maps and personas. From there I rewrote our how-might-we to move away from gamification, and rebuilt our hi-fi into the clickable prototype on this page.</p>
 </section>
 
 <section id="challenge">
   <p class="cb-label">The brief</p>
   <h2>Learn could do almost everything. So could every other AI study tool.</h2>
-  <p>Learn already summarized notes, quizzed students, and answered questions in chat. But nothing tied those tools into a study routine, and every one started from a blank prompt.</p>
-  <p>Notability asked us for two things: a more inclusive study experience for students with learning differences, and a version of Learn that felt more gamified, personalized, and engaging.</p>
+  <p>Learn already summarized notes, quizzed students and answered questions in chat. Nothing tied those tools into a study routine, though, and every one of them started from a blank prompt.</p>
+  <p>Notability asked us for two things, a more inclusive study experience for students with learning differences and a version of Learn that felt more gamified, personalized and engaging.</p>
 </section>
 
 <section id="found">
@@ -94,14 +90,14 @@
 <section id="question">
   <p class="cb-label">The reframe</p>
   <h2>The brief asked for a game. Research asked for a starting point.</h2>
-  <p>Streaks created pressure. Badges felt childish. Points rewarded activity instead of understanding, and automatic answers made students doubt they were learning. Adding game mechanics would have solved the wrong problem, so we changed the question.</p>
+  <p>Streaks created pressure, badges felt childish, and points rewarded activity instead of understanding. Automatic answers even made students doubt they were learning anything. Adding game mechanics would have solved the wrong problem, so we changed the question.</p>
   <blockquote class="cb-quote cb-question"><p class="cb-old">How do we make studying more engaging?</p><p>How can we help students find where to begin?</p></blockquote>
 </section>
 
 <section id="strategy">
   <p class="cb-label">Strategy</p>
-  <h2>Win on the student, not the feature.</h2>
-  <p>Tools like NotebookLM already adapt to your content, and flashcards, quizzes, and summaries are table stakes. But none we reviewed learned how someone studies, or let them turn the AI down. That gap became three bets.</p>
+  <h2>Compete on knowing the student.</h2>
+  <p>Tools like NotebookLM already adapt to your content, and flashcards, quizzes and summaries are table stakes at this point. None of the tools we reviewed learned how someone studies or let them turn the AI down, and that gap became our three bets.</p>
   <div class="cb-cols three">
     <div><b>Know the student</b><p>Learn their style, struggles, and goals.</p></div>
     <div><b>Stay inside the note</b><p>Start plans from notes students already own.</p></div>
@@ -119,7 +115,7 @@
   </div>
   <div class="cb-group">
     <h3>Let students turn the AI down.</h3>
-    <p>Students write goals in their own words. Learn can turn them into specific tasks, or leave them as written. No competitor we reviewed let students use less AI.</p>
+    <p>Students write goals in their own words, and Learn can turn them into specific tasks or leave them exactly as written. No competitor we reviewed let students use less AI.</p>
     <div class="cb-demo"><div class="segdemo">
       <div class="sd-step"><span class="sd-n">1</span><p class="sd-l">The student writes</p></div>
       <div class="sd-typed"><span>understand what a dwarf planet is</span><span>review notes about pluto</span></div>
@@ -130,12 +126,12 @@
   </div>
   <div class="cb-group">
     <h3>Replace streaks with evidence of progress.</h3>
-    <p>Our early profile had a day streak. Research said streaks created pressure, so we replaced it with concepts reviewed and before-and-after scores.</p>
+    <p>Our early profile had a day streak. Research said streaks created pressure, so we swapped it for concepts reviewed and before-and-after scores.</p>
     <figure class="cb-media cb-frame"><div class="device"><iframe data-src="prototypes/notability/index.html?embed&tour=profile" title="Learning profile demo"></iframe></div></figure>
   </div>
   <div class="cb-group">
-    <h3>Celebrate completion, not activity.</h3>
-    <p>One brief moment marks a natural stopping point: time studied, topics read, and goals completed. Nothing can be farmed, and nothing asks you to come back tomorrow.</p>
+    <h3>Celebrate finishing.</h3>
+    <p>One brief moment marks a natural stopping point, with time studied, topics read and goals completed. There’s nothing to farm and nothing nagging you to come back tomorrow.</p>
     <figure class="cb-media cb-frame"><div class="device"><iframe data-src="prototypes/notability/index.html?embed&tour=session" title="Session and completion demo"></iframe></div></figure>
   </div>
 </section>
@@ -170,8 +166,8 @@
 <section id="reflection">
   <p class="cb-label">Reflection</p>
   <h2>Treat the brief as a hypothesis.</h2>
-  <p>Students didn’t need more engagement. They needed less friction getting started. If we had built what the brief first asked for, we would have answered the wrong question well.</p>
-  <div class="cb-group"><h3>What I learned</h3><ol class="cb-take"><li><b>Listen for the no.</b> Students wanted motivation but rejected almost every way of providing it. The rejections told us more than the requests did.</li><li><b>Make less AI an option.</b> No competitor we reviewed let students use less AI. Letting them turn it down became the trust feature.</li><li><b>Show evidence, not effort.</b> Progress was what students asked for, so we measured understanding instead of activity.</li></ol></div><div class="cb-group cb-aside"><h3>What I got wrong first</h3><p>Our early profile had a day streak. It looked like engagement on paper, but research said streaks created pressure, so it became concepts reviewed and before-and-after scores.</p></div>
+  <p>Students needed less friction getting started far more than they needed engagement. If we had built what the brief first asked for, we would have answered the wrong question really well.</p>
+  <div class="cb-group"><h3>What I learned</h3><p>Listening for the no taught me the most. Students wanted motivation but rejected almost every way of providing it, and those rejections told us more than the requests did. Making less AI an option ended up being the trust feature, since no competitor we reviewed let students turn it down. And because progress was what students actually asked for, we measured understanding instead of activity.</p></div><div class="cb-group cb-aside"><h3>What I got wrong first</h3><p>Our early profile had a day streak. It looked like engagement on paper, but research said streaks created pressure, so it became concepts reviewed and before-and-after scores.</p></div>
   <a class="cb-link" href="prototypes/notability/index.html">Try the full prototype <span class="arr">↗</span></a>
   <div class="cb-thanks is-one"><h3>Thank you</h3><p>Thank you to my team, and to everyone at Notability for having us at the office and being so open with us the whole way.</p><div class="cb-thanks-row"><figure class="cb-thanks-ph"><img decoding="async" width="1400" height="1050" src="assets/team/notability-team.webp" alt="My Notability team in front of the Notability sign at their office" loading="lazy"></figure></div></div>
 </section>
@@ -185,7 +181,8 @@
 
 <script src="_build/case-notability.js?v=75a2d66882"></script>
 <script src="_build/fields.js?v=80c7472184"></script>
-<script src="_build/motion-v2.js?v=5dc4b09c4e"></script>
-<script defer src="_build/micro.js?v=9e05df9123"></script>
+<script src="_build/motion-v2.js?v=730fca9fba"></script>
+<i id="vt-end" hidden></i>
+<script defer src="_build/micro.js?v=0235257806"></script>
 </body>
 </html>

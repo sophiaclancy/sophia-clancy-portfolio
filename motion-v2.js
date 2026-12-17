@@ -4,25 +4,50 @@
   function when(sel, fn, n) { var el = document.querySelector(sel); if (el) return fn(el); if ((n || 0) < 60) setTimeout(function () { when(sel, fn, (n || 0) + 1); }, 80); }
   function on(els, gap, start) { els.forEach(function (el, i) { el.style.setProperty("--m-d", (start + Math.min(i, 5) * gap) + "ms"); requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("m-on"); }); }); }); }
 
-  // Same-origin page change from a card: name the clicked card's field so it morphs into the hero.
-  addEventListener("pagereveal", function () { nameFields(); });
-  function nameFields() {
-    document.querySelectorAll("canvas.da-field[data-field]").forEach(function (c) {
-      var host = c.closest(".cb-hero") || c.closest(".pl-art") || c.closest(".card-plate");
-      if (host && !host.style.viewTransitionName) host.dataset.mField = c.dataset.field;
-    });
+  // Page changes: the clicked card grows into the case-study hero (and shrinks back on the way home).
+  // Names are set only for the one transition and always cleared, so a page restored from the back/forward
+  // cache never carries a stale name (two elements with one name would cancel the whole transition).
+  var MF = "m-field";
+  function plates() { return document.querySelectorAll("a.wcard .card-plate, a.pl-item .pl-art"); }
+  function clearNames() { plates().forEach(function (h) { h.style.viewTransitionName = ""; }); var hero = document.querySelector(".cb-hero.has-field"); if (hero) hero.style.viewTransitionName = ""; }
+  function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 40 && r.top < innerHeight - 40; }
+  function plateFor(url) {
+    if (!url) return null; url = url.split("#")[0];
+    var a = Array.prototype.find.call(document.querySelectorAll("a.wcard, a.pl-item"), function (x) { return x.href.split("#")[0] === url; });
+    var host = a && (a.querySelector(".card-plate") || a.querySelector(".pl-art"));
+    return host && inView(host) ? host : null;
   }
   addEventListener("pageswap", function (e) {
-    var to = e.activation && e.activation.entry && e.activation.entry.url; if (!to) return;
-    var a = Array.prototype.find.call(document.querySelectorAll("a.wcard, a.pl-item"), function (x) { return x.href === to; });
-    var host = a && (a.querySelector(".card-plate") || a.querySelector(".pl-art"));
-    if (host) host.style.viewTransitionName = "m-field";
+    clearNames(); if (!e.viewTransition) return;
+    var to = e.activation && e.activation.entry && e.activation.entry.url, host = plateFor(to);
+    if (host) host.style.viewTransitionName = MF;
+    var hero = document.querySelector(".cb-hero.has-field"); if (hero && !inView(hero)) hero.style.viewTransitionName = "none";
   });
-  addEventListener("pagereveal", function () {
-    var hero = document.querySelector(".cb-hero.has-field"); if (hero) hero.style.viewTransitionName = "m-field";
-    setTimeout(function () { if (hero) hero.style.viewTransitionName = ""; }, 900);
+  addEventListener("pagereveal", function (e) {
+    clearNames(); if (!e.viewTransition) return;
+    var from = window.navigation && navigation.activation && navigation.activation.from, host = plateFor(from && from.url);
+    if (host) { host.style.viewTransitionName = MF; var card = host.closest("a"); if (card && card.getAnimations) card.getAnimations().forEach(function (an) { an.finish(); }); }
+    e.viewTransition.finished.finally(clearNames);
   });
 
+  // Case-study hero: show the prototype once its first frame is ready (see motion-v2.css).
+  (function () {
+    var hero = document.querySelector(".cb-hero.has-field"), f = hero && hero.querySelector(".device iframe");
+    if (!f) return;
+    // The prototype is a whole second page running on the same thread. Starting it mid-morph is what dropped
+    // frames, so it loads once the page transition has finished (or right away on a plain load / prerender).
+    if (f.dataset.heroSrc) {
+      var load = function () { if (!f.getAttribute("src")) f.src = f.dataset.heroSrc; };
+      if (document.prerendering) load();
+      else {
+        addEventListener("pagereveal", function (e) { if (e.viewTransition) e.viewTransition.finished.finally(function () { setTimeout(load, 40); }); else load(); }, { once: true });
+        setTimeout(load, 900); // in case the reveal already happened before this script ran
+      }
+    }
+    function ready() { setTimeout(function () { hero.classList.add("is-ready"); }, 120); }
+    try { if (f.contentDocument && f.contentDocument.readyState === "complete" && f.contentDocument.URL !== "about:blank") return ready(); } catch (e) {}
+    f.addEventListener("load", ready, { once: true });
+  })();
 
   // Collapsible sidebar (≤1100px): tab on the left edge opens it, the page dims behind it.
   when(".sb.fh", function (sb) {
@@ -77,11 +102,12 @@
     var order = els.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
     els.forEach(function (el, i) {
       var d = Math.round(order[i] / Math.max(1, els.length - 1) * total * .5);
-      el.animate([{ opacity: 0, transform: "translateY(18px) scale(.97)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+      el.animate([{ opacity: 0, transform: "translateY(18px) scale(.97)" }, { opacity: 1, transform: "none" }],
         { duration: total - d, delay: d, easing: "cubic-bezier(.5,0,0,1)", fill: "backwards" });
     });
   }
   window.SfConverge = converge;
+  // every visit, same as Play: each card fades in at its own moment and they all land together
   when("a.wcard", function () { converge([].slice.call(document.querySelectorAll("a.wcard"))); });
   // Play: wait (briefly) for the terrariums to be built so every tile lands the same way
   when(".pl-item", function () {

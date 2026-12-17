@@ -90,48 +90,35 @@
 
   // Paint soil + stippled tunnels once per size (about 40ms at desktop width; skipped until the footer is near view).
 
-  // Canvas blur that works everywhere (Safari ignores ctx.filter): 3 box-blur passes ≈ gaussian.
-  // ch = which channels to blur (alpha only for masks, rgb for the soil photo).
-  function boxBlur(data, w, h, r, ch) {
-    r = Math.max(1, Math.round(r)); var tmp = new Float32Array(w * h), n = ch.length;
-    for (var pass = 0; pass < 3; pass++) for (var q = 0; q < n; q++) {
-      var o = ch[q], x, y, acc, i;
-      for (y = 0; y < h; y++) { acc = 0; var row = y * w;
-        for (x = -r; x <= r; x++) acc += data[(row + Math.min(w - 1, Math.max(0, x))) * 4 + o];
-        for (x = 0; x < w; x++) { tmp[row + x] = acc / (2 * r + 1);
-          acc += data[(row + Math.min(w - 1, x + r + 1)) * 4 + o] - data[(row + Math.max(0, x - r)) * 4 + o]; } }
-      for (x = 0; x < w; x++) { acc = 0;
-        for (y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
-        for (y = 0; y < h; y++) { data[(y * w + x) * 4 + o] = acc / (2 * r + 1);
-          acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x]; } }
+  // Soil painting. Drawing (the photo, the tunnel shapes) happens here; the heavy per-pixel work (blurs, colour,
+  // grain) runs in a worker so it never freezes the page (it was a ~300ms stall right as pages arrived).
+  // crunch() is self-contained on purpose: its source is what the worker runs.
+  function crunch(d) {
+    function rng(s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+    function blur(data, w, h, r, ch) {
+      r = Math.max(1, Math.round(r)); var tmp = new Float32Array(w * h), n = ch.length;
+      for (var pass = 0; pass < 3; pass++) for (var q = 0; q < n; q++) {
+        var o = ch[q], x, y, acc;
+        for (y = 0; y < h; y++) { acc = 0; var row = y * w;
+          for (x = -r; x <= r; x++) acc += data[(row + Math.min(w - 1, Math.max(0, x))) * 4 + o];
+          for (x = 0; x < w; x++) { tmp[row + x] = acc / (2 * r + 1);
+            acc += data[(row + Math.min(w - 1, x + r + 1)) * 4 + o] - data[(row + Math.max(0, x - r)) * 4 + o]; } }
+        for (x = 0; x < w; x++) { acc = 0;
+          for (y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
+          for (y = 0; y < h; y++) { data[(y * w + x) * 4 + o] = acc / (2 * r + 1);
+            acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x]; } }
+      }
     }
-  }
-
-  function paint(f, lay) {
-    var W = f.clientWidth, H = f.clientHeight, S = Math.min(1, 1400 / W), w = Math.round(W * S), h = Math.round(H * S), gy = lay.ground * h;
-    var cv = f.querySelector(".sf-soil"); cv.width = w; cv.height = h; var c = cv.getContext("2d");
-    var soil = document.createElement("canvas"); soil.width = w; soil.height = h; var sc = soil.getContext("2d");
-    sc.drawImage(soilImg, 0, 0, soilImg.width, soilImg.height * .82, -w * .02, gy - h * .02, w * 1.04, (h - gy) * 1.05);
-    var simg = sc.getImageData(0, 0, w, h), sdat = simg.data;
-    boxBlur(sdat, w, h, w * .006 / 1.7, [0, 1, 2]);
-    for (var si = 0; si < sdat.length; si += 4) { // saturate(1.15) contrast(1.05), by hand
-      var r0 = sdat[si], g0 = sdat[si + 1], b0 = sdat[si + 2], L = .2126 * r0 + .7152 * g0 + .0722 * b0;
-      sdat[si] = ((L + (r0 - L) * 1.15) - 128) * 1.05 + 128; sdat[si + 1] = ((L + (g0 - L) * 1.15) - 128) * 1.05 + 128; sdat[si + 2] = ((L + (b0 - L) * 1.15) - 128) * 1.05 + 128; }
-    sc.putImageData(simg, 0, 0);
-    function mask(blur, grow) {
-      var mk = document.createElement("canvas"); mk.width = w; mk.height = h; var mc = mk.getContext("2d");
-      mc.strokeStyle = mc.fillStyle = "#fff"; mc.lineCap = mc.lineJoin = "round"; mc.lineWidth = 32 * S + grow;
-      lay.tunnels.forEach(function (t) { mc.stroke(new Path2D(smooth(t, w, h))); });
-      lay.chambers.forEach(function (k, ci) { var Rn = rng(31 + ci * 7), ph = [Rn() * 6, Rn() * 6, Rn() * 6]; mc.beginPath();
-        for (var a = 0; a <= 64; a++) { var th = a / 64 * Math.PI * 2, j = 1 + .07 * Math.sin(th * 2 + ph[0]) + .05 * Math.sin(th * 3 + ph[1]) + .03 * Math.sin(th * 5 + ph[2]);
-          var px = k[0] * w + Math.cos(th) * (k[2] * w * j + grow / 2), py = k[1] * h + Math.sin(th) * (k[3] * h * j + grow / 2); a ? mc.lineTo(px, py) : mc.moveTo(px, py); }
-        mc.closePath(); mc.fill(); });
-      var md = mc.getImageData(0, 0, w, h).data; boxBlur(md, w, h, blur / 1.7, [3]);
-      for (var yy = 0, top = Math.max(0, Math.round(gy - 2)); yy < top; yy++) for (var xx = 0; xx < w; xx++) md[(yy * w + xx) * 4 + 3] = 255;
-      return md;
-    }
-    var tight = mask(9 * S + 2, 0), wide = mask(16 * S + 4, 22 * S);
-    var sd = sc.getImageData(0, 0, w, h).data, out = c.createImageData(w, h), o = out.data, R = rng(7);
+    var w = d.w, h = d.h, gy = d.gy, S = d.S, sd = d.soil, tight = d.tight, wide = d.wide;
+    blur(sd, w, h, w * .006 / 1.7, [0, 1, 2]);
+    for (var si = 0; si < sd.length; si += 4) { // saturate(1.15) contrast(1.05), by hand
+      var r0 = sd[si], g0 = sd[si + 1], b0 = sd[si + 2], L = .2126 * r0 + .7152 * g0 + .0722 * b0;
+      sd[si] = ((L + (r0 - L) * 1.15) - 128) * 1.05 + 128; sd[si + 1] = ((L + (g0 - L) * 1.15) - 128) * 1.05 + 128; sd[si + 2] = ((L + (b0 - L) * 1.15) - 128) * 1.05 + 128; }
+    [[tight, 9 * S + 2], [wide, 16 * S + 4]].forEach(function (m) {
+      blur(m[0], w, h, m[1] / 1.7, [3]);
+      for (var yy = 0, top = Math.max(0, Math.round(gy - 2)); yy < top; yy++) for (var xx = 0; xx < w; xx++) m[0][(yy * w + xx) * 4 + 3] = 255;
+    });
+    var o = new Uint8ClampedArray(w * h * 4), R = rng(7);
     for (var i = 0; i < o.length; i += 4) {
       var t = tight[i + 3] / 255, rim = wide[i + 3] / 255, y = (i / 4 / w) | 0;
       var open = Math.min(1, Math.max(0, (t - .08) * 1.6)); if (y < gy + 10) open = Math.max(open, 1 - Math.max(0, Math.min(1, (y - gy) / 10)));
@@ -139,7 +126,34 @@
       var dark = 1 - .3 * rim * (1 - t), n = (R() - .5) * 34;
       o[i] = sd[i] * dark + n; o[i + 1] = sd[i + 1] * dark + n; o[i + 2] = sd[i + 2] * dark + n; o[i + 3] = 255;
     }
-    c.putImageData(out, 0, 0);
+    return o;
+  }
+  var worker = null;
+  try { worker = new Worker(URL.createObjectURL(new Blob(["var crunch=" + crunch.toString() + ";onmessage=function(e){var o=crunch(e.data);postMessage({id:e.data.id,o:o},[o.buffer])}"], { type: "text/javascript" }))); } catch (e) { worker = null; }
+  var jobs = {}, jobId = 0;
+  if (worker) { worker.onmessage = function (e) { var j = jobs[e.data.id]; delete jobs[e.data.id]; if (j) j(e.data.o); }; worker.onerror = function () { worker = null; }; }
+  function paint(f, lay) {
+    var W = f.clientWidth, H = f.clientHeight, S = Math.min(1, 1400 / W), w = Math.round(W * S), h = Math.round(H * S), gy = lay.ground * h;
+    var soil = document.createElement("canvas"); soil.width = w; soil.height = h; var sc = soil.getContext("2d", { willReadFrequently: true });
+    sc.drawImage(soilImg, 0, 0, soilImg.width, soilImg.height * .82, -w * .02, gy - h * .02, w * 1.04, (h - gy) * 1.05);
+    function mask(grow) {
+      var mk = document.createElement("canvas"); mk.width = w; mk.height = h; var mc = mk.getContext("2d", { willReadFrequently: true });
+      mc.strokeStyle = mc.fillStyle = "#fff"; mc.lineCap = mc.lineJoin = "round"; mc.lineWidth = 32 * S + grow;
+      lay.tunnels.forEach(function (t) { mc.stroke(new Path2D(smooth(t, w, h))); });
+      lay.chambers.forEach(function (k, ci) { var Rn = rng(31 + ci * 7), ph = [Rn() * 6, Rn() * 6, Rn() * 6]; mc.beginPath();
+        for (var a = 0; a <= 64; a++) { var th = a / 64 * Math.PI * 2, j = 1 + .07 * Math.sin(th * 2 + ph[0]) + .05 * Math.sin(th * 3 + ph[1]) + .03 * Math.sin(th * 5 + ph[2]);
+          var px = k[0] * w + Math.cos(th) * (k[2] * w * j + grow / 2), py = k[1] * h + Math.sin(th) * (k[3] * h * j + grow / 2); a ? mc.lineTo(px, py) : mc.moveTo(px, py); }
+        mc.closePath(); mc.fill(); });
+      return mc.getImageData(0, 0, w, h).data;
+    }
+    var d = { id: ++jobId, w: w, h: h, gy: gy, S: S, soil: sc.getImageData(0, 0, w, h).data, tight: mask(0), wide: mask(22 * S) };
+    var mine = f.dataset.paint = String(d.id);
+    function show(o) {
+      if (f.dataset.paint !== mine) return; // a newer paint (resize) replaced this one
+      var cv = f.querySelector(".sf-soil"); cv.width = w; cv.height = h; cv.getContext("2d").putImageData(new ImageData(o, w, h), 0, 0);
+    }
+    if (worker) { jobs[d.id] = show; worker.postMessage(d, [d.soil.buffer, d.tight.buffer, d.wide.buffer]); }
+    else show(crunch(d));
   }
 
   // Grass, flowers and ants live in an SVG on top. Ants pause when the footer is off screen.
@@ -157,6 +171,10 @@
     lay.tunnels.forEach(function (t) {
       var p = document.createElementNS(NS, "path"); p.setAttribute("d", smooth(t, W, H)); p.setAttribute("fill", "none"); svg.appendChild(p);
       var len = p.getTotalLength();
+      // sample the tunnel once (every 2px), so moving the ants never asks the browser to measure the path again
+      var N = Math.max(2, Math.ceil(len / 2)), lx = new Float32Array(N + 1), ly = new Float32Array(N + 1);
+      for (var q = 0; q <= N; q++) { var pt = p.getPointAtLength(q / N * len); lx[q] = pt.x; ly[q] = pt.y; }
+      p.lut = { x: lx, y: ly, n: N, len: len };
       for (var j = 0, n = Math.max(1, Math.round(len / 140)); j < n; j++) {
         var a = document.createElementNS(NS, "g"); a.setAttribute("class", "sf-ant"); a.innerHTML = ANT; svg.appendChild(a);
         st.ants.push({ el: a, p: p, len: len, s: R3() * len, d: R3() < .5 ? 1 : -1, v: 14 + R3() * 10, off: (R3() - .5) * 5 });
@@ -190,11 +208,12 @@
       return !gone;
     });
   }
+  function at(L, s) { var t = s / L.len * L.n, i = Math.min(L.n - 1, Math.max(0, Math.floor(t))), f = t - i; return { x: L.x[i] + (L.x[i + 1] - L.x[i]) * f, y: L.y[i] + (L.y[i + 1] - L.y[i]) * f }; }
   function step(st, dt) {
     stepForagers(st, dt);
     st.ants.forEach(function (a) {
       a.s += a.d * a.v * dt; if (a.s > a.len) { a.s = a.len; a.d = -1; } if (a.s < 0) { a.s = 0; a.d = 1; }
-      var q1 = a.p.getPointAtLength(a.s), q2 = a.p.getPointAtLength(Math.min(a.len, Math.max(0, a.s + a.d * 2)));
+      var q1 = at(a.p.lut, a.s), q2 = at(a.p.lut, Math.min(a.len, Math.max(0, a.s + a.d * 2)));
       var ang = Math.atan2(q2.y - q1.y, q2.x - q1.x) * 57.3, nx = -(q2.y - q1.y), ny = q2.x - q1.x, l = Math.hypot(nx, ny) || 1;
       a.el.setAttribute("transform", "translate(" + (q1.x + nx / l * a.off).toFixed(1) + " " + (q1.y + ny / l * a.off).toFixed(1) + ") rotate(" + ang.toFixed(1) + ") scale(1.25)");
     });
@@ -230,10 +249,14 @@
     layout();
     // Load the soil after the page is done (idle), or sooner if the footer comes close. Ants only run while it's visible.
     var asked = false;
-    function load() { if (asked) return; asked = true; var im = new Image(); im.onload = function () { soilImg = im; layout(); }; im.src = SOIL; }
-    if (document.readyState === "complete") (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 });
-    else addEventListener("load", function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 }); });
-    new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; if (st.vis) load(); }, { rootMargin: "400px 0px" }).observe(f);
+    function load() { if (asked) return; asked = true; var im = new Image(); im.src = SOIL; (im.decode ? im.decode() : new Promise(function (ok) { im.onload = ok; })).then(function () { soilImg = im; layout(); }, function () { im.onload = function () { soilImg = im; layout(); }; }); /* decode off the main thread */ }
+    // Painting the soil is ~300ms of solid work. Never do it while a page transition is playing (it froze the
+    // card morph): wait for the transition to finish, then for an idle moment.
+    function calm(fn) { var vt = document.activeViewTransition; if (vt && vt.finished) vt.finished.finally(function () { setTimeout(fn, 60); }); else fn(); }
+    function later() { setTimeout(function () { calm(function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 }); }); }, 1200); }
+    if (document.readyState === "complete") later(); else addEventListener("load", later);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) calm(load); }, { rootMargin: "400px 0px" }).observe(f);
+    new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; }).observe(f); // only animate while it is actually on screen
     // hook for the food easter egg: page-space ground line + a way to drop food on it
     window.SfFarm = {
       ready: function () { return !!st.svg; },

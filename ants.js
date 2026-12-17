@@ -143,5 +143,12 @@
   var tries = 0;
   function go() { var n = document.querySelectorAll("[data-ants]:not([data-ants-on])"); n.forEach(function (h) { h.dataset.antsOn = "1"; init(h); }); if (!document.querySelector("[data-ants-on]") && ++tries < 40) setTimeout(go, 150); }
   window.initAnts = go;
-  if (document.readyState === "loading") addEventListener("DOMContentLoaded", go); else go();
+  // Arriving through a page transition: set the ants up once it has finished, so their first layout pass
+  // doesn't land in the middle of the card morph. They fade in where they are.
+  function start() {
+    var vt = document.activeViewTransition;
+    if (vt && vt.finished) vt.finished.finally(function () { document.documentElement.classList.add("ants-late"); go(); });
+    else go();
+  }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
 })();

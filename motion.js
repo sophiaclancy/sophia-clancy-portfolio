@@ -3,7 +3,7 @@
 // No scroll listeners, no per-frame work, transform + opacity only.
 (function () {
   var TARGETS = [
-    ".sec-label", ".wcard", ".exp-body", ".hero-tl",
+    ".sec-label", ".exp-body", ".hero-tl", // home cards use the Play-style converge in motion-v2.js
     ".cb-head", ".cb-step", ".cb-journey", ".cb-media", ".cb-img",
     ".cb-imgrow", ".cb-gallery", ".cb-collage", ".cb-versus",
     ".cb-quotes", ".cb-bigquote", ".cb-big", ".cb-points",

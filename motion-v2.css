@@ -9,21 +9,45 @@
   --m-quick:180ms; --m-std:360ms; --m-slow:560ms;
 }
 
-/* ---------- 1. Page changes: the sidebar stays put, the page underneath swaps ---------- */
+/* ---------- 1. Page changes ----------
+   The old page steps out fast, the new one rises in right behind it, the sidebar crossfades in place,
+   and the clicked card grows into the case-study hero. One curve for all of it. */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:m-out var(--m-quick) var(--m-ease-in) both}
-::view-transition-new(root){animation:m-in var(--m-slow) var(--m-ease) both}
-::view-transition-group(*){animation-duration:var(--m-slow);animation-timing-function:var(--m-ease-io)}
-/* no blur on whole-page snapshots: it's expensive and is what made it stutter */
+::view-transition-group(*){animation-duration:520ms;animation-timing-function:cubic-bezier(.5,0,0,1)}
+::view-transition-old(root){animation:m-out 200ms cubic-bezier(.5,0,0,1) both}
+::view-transition-new(root){animation:m-in 440ms cubic-bezier(.5,0,0,1) 120ms both}
 @keyframes m-out{to{opacity:0}}
-@keyframes m-in{from{opacity:0;transform:translateY(8px)}}
-.sb{view-transition-name:sidebar}
-::view-transition-old(sidebar),::view-transition-new(sidebar){animation:none;mix-blend-mode:normal}
-/* card field <-> case-study hero share a name (set in motion-v2.js), so the field morphs between pages */
-::view-transition-group(m-field){animation-duration:620ms;animation-timing-function:var(--m-ease-io)}
-::view-transition-old(m-field){animation:m-fade-out 300ms var(--m-ease-in) both;height:100%;object-fit:cover}
-::view-transition-new(m-field){animation:m-fade-in 420ms var(--m-ease) 120ms both;height:100%;object-fit:cover}
-@keyframes m-fade-out{to{opacity:0}}@keyframes m-fade-in{from{opacity:0}}
+@keyframes m-in{from{opacity:0;transform:translateY(12px)}}
+/* sidebar: home's and the case-study rail sit in the same spot. Shown at their own size (never stretched)
+   and crossfaded, so an identical sidebar stays perfectly still and a different one just dissolves. */
+@media (min-width:1101px){.sb{view-transition-name:sb}body.cb .rail{view-transition-name:rail}}
+/* home sidebar <-> case-study rail are different things: the old one gets out of the way fast, the new one
+   comes in right after, so the home nav never lingers over the case study (or the rail over home) */
+::view-transition-old(sb):only-child,::view-transition-old(rail):only-child{animation:m-out 140ms cubic-bezier(.5,0,0,1) both}
+::view-transition-new(sb):only-child,::view-transition-new(rail):only-child{animation:m-fade-in 360ms cubic-bezier(.5,0,0,1) 110ms both}
+@keyframes m-fade-in{from{opacity:0}}
+::view-transition-group(sb){animation-duration:400ms}
+::view-transition-old(sb),::view-transition-new(sb){width:auto;height:auto;object-fit:none;object-position:left top;animation-duration:400ms;animation-timing-function:cubic-bezier(.5,0,0,1)}
+/* card <-> hero. The hero always carries the name (named in CSS so it's there for the very first frame);
+   the card is named only for the click that's happening. Both ends crop instead of squashing. */
+.cb-hero.has-field{view-transition-name:m-field}
+/* the hero's field is painted straight from CSS (same file the home card already loaded), so it's there on the
+   very first frame of the morph instead of popping in after the scripts run */
+.cb-hero>.da-field[data-field="asus"]{background:url(/assets/fields/baked/asus.webp) center/cover no-repeat}
+.cb-hero>.da-field[data-field="notability"]{background:url(/assets/fields/baked/notability.webp) center/cover no-repeat}
+.cb-hero>.da-field[data-field="contexto"]{background:url(/assets/fields/baked/contexto.webp) center/cover no-repeat}
+.cb-hero>.da-field[data-field="partake"]{background:url(/assets/fields/baked/partake.webp) center/cover no-repeat}
+.cb-hero>.da-field[data-field="sand"]{background:url(/assets/fields/baked/sand.webp) center/cover no-repeat}
+.cb-hero>.da-field[data-field="baro"]{background:url(/assets/fields/baked/baro.webp) center/cover no-repeat}
+/* the live prototype fades in once it has actually loaded, so the morph never shows an empty black box.
+   (falls back to showing it after 2.5s if the load event never comes) */
+.cb-hero.has-field .device{opacity:0;transform:translateY(8px);transition:opacity .45s cubic-bezier(.5,0,0,1),transform .45s cubic-bezier(.5,0,0,1);animation:m-show 0s 2.5s forwards}
+.cb-hero.has-field.is-ready .device{opacity:1;transform:none;animation:none}
+@keyframes m-show{to{opacity:1;transform:none}}
+::view-transition-group(m-field){animation-duration:560ms;z-index:2}
+::view-transition-old(m-field),::view-transition-new(m-field){height:100%;object-fit:cover;animation-duration:560ms;animation-timing-function:cubic-bezier(.5,0,0,1)}
+::view-transition-old(m-field):only-child{animation:m-out 260ms cubic-bezier(.5,0,0,1) both}
+::view-transition-new(m-field):only-child{animation:m-in 440ms cubic-bezier(.5,0,0,1) 120ms both}
 
 /* Case-study hero: the field is solid (the card's hover state), so the card grows straight into it */
 .cb-hero.has-field>.da-field,.cb-hero.has-field:hover>.da-field{-webkit-mask:none!important;mask:none!important;border-radius:inherit}
@@ -80,3 +104,7 @@ html body .sb-main .wcard:hover .card-tag{background:rgba(42,37,32,.1)}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   html body .sb-main .wcard:hover .card-plate,.pl-item:hover .pl-art{transform:none!important}
 }
+
+/* ants set up after a page transition fade in instead of popping */
+html.ants-late [data-ants] .ant,html.ants-late [data-ants] .ant-team{animation:m-ants-in .4s cubic-bezier(.5,0,0,1) both}
+@keyframes m-ants-in{from{opacity:0}}

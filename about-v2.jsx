@@ -196,8 +196,8 @@
         <div className="abn-top">
           <div className="abn-body">
             <h1 className="abn-h1 abn-hi" title="Click to write it again" onClick={(e) => { const ps = e.currentTarget.querySelectorAll(".abn-hi-svg path"); ps.forEach((p) => (p.style.animation = "none")); void e.currentTarget.offsetWidth; ps.forEach((p) => (p.style.animation = "")); }}><span className="abn-hi-art" dangerouslySetInnerHTML={{ __html: HI_SVG }} /><span className="abn-hi-txt">Hi, I&rsquo;m Sophia!</span></h1>
-            <p>I study <b>cognitive science and data science at Berkeley</b>. I started in frontend and full stack dev, got hooked on design, and now do a bit of everything: research, design, and building.</p>
-            <p>I&rsquo;m really into the human mind. I worked as a <b>behavior technician</b> the summer after freshman year and loved it. I&rsquo;ve also always been obsessed with AI, world building, and imagination.</p>
+            <p>I study <b>cognitive science and data science at Berkeley</b>. I started out in frontend and full stack dev, got hooked on design somewhere along the way, and now I do a bit of everything, from research to design to building the actual thing.</p>
+            <p>What I care about most is how people think. The summer after freshman year I worked as a <b>behavior technician</b> and loved it, and I&rsquo;ve been obsessed with AI, world building and imagination for about as long as I can remember, which explains most of this website.</p>
           </div>
           <Lemon />
         </div>
@@ -205,11 +205,11 @@
         <section className="abn-sec">
           <h2 className="abn-h">Why bugs?</h2>
           <div className="abn-body">
-            <p>Casper was a ghost mantis I got during quarantine. I&rsquo;ve collected mantises ever since.</p>
-            <p>Ants are how I think about people. One ant on its own doesn&rsquo;t do much, but a colony builds, farms, and finds food without anyone telling it what to do. All the smarts are in how they work together.</p>
-            <p>So when I look at a problem, I don&rsquo;t start with one person. I look at the group: what everyone is doing, what&rsquo;s pushing them to do it, and what happens when all those choices add up. Most of what goes wrong (and right) in products, schools, and society comes from small habits stacking up, not one big decision.</p>
-            <p>That&rsquo;s what I like designing for. Change one small thing in the environment and the whole colony can move differently.</p>
-            <p><a href="Why-Bugs.html">If you want to hear more in depth, I wrote about it here &rarr;</a></p>
+            <p>Casper was a ghost mantis I got during quarantine, which was great timing for a pet whose whole personality is standing still. I&rsquo;ve collected mantises ever since.</p>
+            <p>Ants are how I think about people. One ant on its own doesn&rsquo;t do much. A colony, though, builds, farms and finds food with nobody in charge, which I find fascinating, because all the smarts live in how they work together.</p>
+            <p>So when I look at a problem, I start with the group, meaning what everyone is doing, what&rsquo;s nudging them to do it, and what happens when all those little choices add up. Most of what goes wrong in products and schools (and most of what goes right) comes from small habits stacking up.</p>
+            <p>Change one small thing in the environment and the whole colony can move differently. That&rsquo;s my favorite kind of design problem.</p>
+            <p><a href="Why-Bugs.html">I wrote a longer version of this here &rarr;</a></p>
           </div>
         </section>
 
@@ -230,8 +230,8 @@
         <section className="abn-sec">
           <h2 className="abn-h">Outside of work</h2>
           <div className="abn-body">
-            <p>Solo travel, tandem biking, soccer, pickleball, Brazilian zouk, painting, and a lot of concerts. Next up: music production and fine dining cooking. Big fan of Anthony Bourdain and Frank Ocean.</p>
-            <p>I also keep a digital photo collection called clancystuff, which is kind of my brand. I love collecting photos and memories, so here&rsquo;s a little glimpse.</p>
+            <p>Solo travel, tandem biking, soccer, pickleball, Brazilian zouk, painting, and a lot of concerts. Next on the list are music production and fine dining cooking, ambitiously. Big fan of Anthony Bourdain and Frank Ocean.</p>
+            <p>I also keep a photo collection called clancystuff, which at this point is kind of my brand. I love collecting photos and memories, so here&rsquo;s a little glimpse.</p>
           </div>
           <Glimpse items={CLANCYSTUFF} />
         </section>
