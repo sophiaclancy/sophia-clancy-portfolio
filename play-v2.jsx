@@ -4,11 +4,11 @@
   // Three soft columns; every tile has its own blurred color field behind the work.
   const ITEMS = [
     { id: "antfarm", cat: "Experiment", title: "Ant farm", sub: "A little terrarium · click to look closer", href: "#ant-farm", art: "terrarium", terra: "ants", ratio: "1075 / 665", span: 4, field: "antfarm" },
-    { id: "brain", cat: "Experiment", title: "Pick at my brain", sub: "Still building this one", soon: true, href: "Pick%20at%20My%20Brain.html", ratio: "1 / 1", span: 3, field: "brain", fg: { src: "assets/chip-brain.webp", cls: "pl-chip" } },
-    { id: "casper", cat: "Experiment", title: "Casper's terrarium", sub: "Home of Casper the mantis", href: "#casper", art: "terrarium", terra: "casper", ratio: "1076 / 860", span: 2, field: "casper" },
     { id: "sand", cat: "Designathon", title: "Sand: helping people feel time", sub: "AR glasses, ring, and app · FigBuild 2026", href: "Sand.html", ratio: "4 / 5", span: 3, field: "sand", fg: { src: "assets/sand/home.webp", cls: "pl-phone" } },
     { id: "baro", cat: "Shipped", title: "Baro: behavior support for classrooms", sub: "Project Manager · 0-to-1 product with 6 engineers", href: "Baro.html", ratio: "1 / 1", span: 3, field: "baro", fg: { src: "assets/baro/t-home.webp", cls: "pl-win" } },
+    { id: "brain", cat: "Experiment", title: "Pick at my brain", sub: "Still building this one, check back soon", soon: true, ratio: "1 / 1", span: 3, field: "brain", fg: { src: "assets/chip-brain.webp", cls: "pl-chip" } },
     { id: "circuit", cat: "Shipped", title: "Circuit: virtual speed dating", sub: "Front-end implementation · 1,000+ users · Live site ↗", href: "https://www.circuitspeeddating.com/", ext: true, ratio: "1 / 1", span: 3, field: "circuit", fg: { src: "assets/circuit/cover.webp", cls: "pl-site" } },
+    { id: "casper", cat: "Experiment", title: "Casper's terrarium", sub: "Home of Casper the mantis", href: "#casper", art: "terrarium", terra: "casper", ratio: "1076 / 860", span: 2, field: "casper" },
   ];
   const CATS = ["All", "Experiment", "Designathon", "Shipped"];
   const EASE = "cubic-bezier(.5,0,0,1)";
@@ -31,7 +31,7 @@
     return React.createElement(it.soon ? "div" : "a", { className: "pl-item" + (it.soon ? " is-soon" : "") + (hidden ? " is-hidden" : ""), "data-id": it.id, href: it.soon ? undefined : it.href, target: it.ext ? "_blank" : undefined, rel: it.ext ? "noopener noreferrer" : undefined, "aria-hidden": hidden ? "true" : undefined, tabIndex: hidden ? -1 : undefined,
         "aria-label": it.title + ". " + it.sub, onPointerEnter: () => onTip(it), onPointerLeave: () => onTip(null) },
       <div className="pl-in">
-        <div className="pl-art has-field" style={{ aspectRatio: it.ratio }}><Art it={it} /></div>
+        <div className="pl-art has-field" style={{ aspectRatio: it.ratio }}><Art it={it} />{it.soon ? <span className="pl-soon"><i></i>In progress</span> : null}</div>
       </div>
     );
   }

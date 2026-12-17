@@ -35,7 +35,7 @@
   const TILT = [-2.2, 1.4, -0.8, 2, -1.6, 0.9, -2.4, 1.7, -1.1, 2.3, -0.6, 1.2, -1.9, 0.7];
 
   // "hi, i'm sophia!" in the same strokes as her handwritten wordmark (m, comma, apostrophe and ! added in that style)
-  const HI_SVG = "<svg class=\"abn-hi-svg\" viewBox=\"-12 -4 700 156\" aria-hidden=\"true\"><g transform=\"translate(0 -1.6) rotate(-1.3 25 80)\"><path style=\"--i:0\" d=\"M9 10 L9 100 M9 70 C14 55 40 53 40 71 L40 100\" stroke-width=\"12\"></path></g><g transform=\"translate(59 -1.4) rotate(-0.5 25 80)\"><path style=\"--i:1\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(93 -0.4) rotate(-2.2 25 80)\"><path style=\"--i:2\" d=\"M11 95 C13 104 10 112 5 118\" stroke-width=\"12\"></path></g><g transform=\"translate(149 1.2) rotate(2.1 25 80)\"><path style=\"--i:3\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(183 -1.1) rotate(1.3 25 80)\"><path style=\"--i:4\" d=\"M11 12 C12 20 11 28 8 36\" stroke-width=\"12\"></path></g><g transform=\"translate(207 -0.9) rotate(0.2 25 80)\"><path style=\"--i:5\" d=\"M9 55 L9 100 M9 70 C13 56 33 54 34 71 L34 100 M34 71 C38 56 60 54 60 71 L60 100\" stroke-width=\"12\"></path></g><g transform=\"translate(315 -1.6) rotate(-1.6 25 80)\"><path style=\"--i:6\" d=\"M40 60 C33 50 12 50 11 63 C10 76 40 72 41 87 C42 101 17 105 7 94\" stroke-width=\"12\"></path></g><g transform=\"translate(373 1.7) rotate(-1.4 25 80)\"><path style=\"--i:7\" d=\"M26 52 C40 52 46 64 46 77 C46 91 38 101 26 101 C13 101 6 91 6 77 C6 63 13 52 26 52 Z\" stroke-width=\"12\"></path></g><g transform=\"translate(435 1.2) rotate(1.6 25 80)\"><path style=\"--i:8\" d=\"M9 54 L9 138 M9 68 C14 54 42 50 44 72 C46 93 26 101 10 92\" stroke-width=\"12\"></path></g><g transform=\"translate(497 -1.2) rotate(1.5 25 80)\"><path style=\"--i:9\" d=\"M9 10 L9 100 M9 70 C14 55 40 53 40 71 L40 100\" stroke-width=\"12\"></path></g><g transform=\"translate(556 0.5) rotate(-1.0 25 80)\"><path style=\"--i:10\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(590 1.4) rotate(1.2 25 80)\"><path style=\"--i:11\" d=\"M40 64 C34 51 8 53 6 77 C4 97 31 104 40 87 M40 56 L41 100\" stroke-width=\"12\"></path></g><g transform=\"translate(646 -1.7) rotate(1.9 25 80)\"><path style=\"--i:12\" d=\"M12 10 C12 40 12 60 13 78 M13 99 L13 100\" stroke-width=\"12\"></path></g></svg>";
+  const HI_SVG = "<svg class=\"abn-hi-svg\" viewBox=\"-12 -4 700 156\" aria-hidden=\"true\"><g transform=\"translate(0 -1.6) rotate(-1.3 25 80)\"><path style=\"--i:0\" d=\"M9 10 L9 100 M9 70 C14 55 40 53 40 71 L40 100\" stroke-width=\"12\"></path></g><g transform=\"translate(59 -1.4) rotate(-0.5 25 80)\"><path style=\"--i:1\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(93 -0.4) rotate(-2.2 25 80)\"><path style=\"--i:2\" d=\"M11 95 C13 104 10 112 5 118\" stroke-width=\"12\"></path></g><g transform=\"translate(149 1.2) rotate(2.1 25 80)\"><path style=\"--i:3\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(183 -1.1) rotate(1.3 25 80)\"><path style=\"--i:4\" d=\"M11 12 C12 20 11 28 8 36\" stroke-width=\"12\"></path></g><g transform=\"translate(207 -0.9) rotate(0.2 25 80)\"><path style=\"--i:5\" d=\"M9 55 L9 100 M9 70 C13 56 33 54 34 71 L34 100 M34 71 C38 56 60 54 60 71 L60 100\" stroke-width=\"12\"></path></g><g transform=\"translate(315 -1.6) rotate(-1.6 25 80)\"><path style=\"--i:6\" d=\"M40 60 C33 50 12 50 11 63 C10 76 40 72 41 87 C42 101 17 105 7 94\" stroke-width=\"12\"></path></g><g transform=\"translate(373 1.7) rotate(-1.4 25 80)\"><path style=\"--i:7\" d=\"M26 52 C40 52 46 64 46 77 C46 91 38 101 26 101 C13 101 6 91 6 77 C6 63 13 52 26 52 Z\" stroke-width=\"12\"></path></g><g transform=\"translate(435 1.2) rotate(1.6 25 80)\"><path style=\"--i:8\" d=\"M9 54 L9 138 M9 68 C14 54 42 50 44 72 C46 93 26 101 10 92\" stroke-width=\"12\"></path></g><g transform=\"translate(497 -1.2) rotate(1.5 25 80)\"><path style=\"--i:9\" d=\"M9 10 L9 100 M9 70 C14 55 40 53 40 71 L40 100\" stroke-width=\"12\"></path></g><g transform=\"translate(556 0.5) rotate(-1.0 25 80)\"><path style=\"--i:10\" d=\"M12 56 L12 100 M12 31 L12 32\" stroke-width=\"12\"></path></g><g transform=\"translate(590 1.4) rotate(1.2 25 80)\"><path style=\"--i:11\" d=\"M40 64 C34 51 8 53 6 77 C4 97 31 104 40 87 M40 56 L41 100\" stroke-width=\"12\"></path></g><g transform=\"translate(646 -1.7) rotate(1.9 25 80)\"><g class=\"hi-bang\"><path style=\"--i:12\" d=\"M12 10 C12 40 12 60 13 78 M13 99 L13 100\" stroke-width=\"12\"></path></g></g></svg>";
 
   // Top: just her and the lemon; the other lemon photo fades in on hover.
   function Lemon() {
@@ -165,9 +165,10 @@
     React.useEffect(() => { if (mode === "prev" && idx === 0) setMode(null); if (mode === "next" && idx === n - 1) setMode(null); }, [idx]);
     const key = (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); } };
     const cap = items[idx].cap;
+    const md = (mode === "next" && idx >= n - 1) || (mode === "prev" && idx <= 0) ? null : mode; // never point past either end
     return (
       <div className="abn-glw">
-        <div className={"abn-gl" + (mode === "cap" ? " is-hovering" : "") + (mode === "prev" || mode === "next" ? " is-arrow" : "")} ref={box}
+        <div className={"abn-gl" + (md === "cap" ? " is-hovering" : "") + (md === "prev" || md === "next" ? " is-arrow" : "")} ref={box}
           onPointerMove={move} onPointerLeave={() => setMode(null)} onClick={click} onKeyDown={key} tabIndex={0}
           style={{ "--h": H + "px", "--pad": PAD + "px", "--bot": BOT + "px" }} role="group" aria-roledescription="carousel" aria-label={"clancystuff, photo " + (idx + 1) + " of " + n + (cap ? ", " + cap : "") + ". Use the arrow keys to move."}>
           <div className="abn-gl-row">
@@ -177,11 +178,11 @@
               </figure>
             ))}
           </div>
-          {ReactDOM.createPortal(<div className={"abn-tag abn-gl-tag" + (mode ? " is-on" : "") + (mode === "prev" || mode === "next" ? " is-arrow" : "")} ref={tag} aria-hidden="true">
-            {mode === "prev" || mode === "next"
-              ? (mode === "prev"
-                ? <span className="abn-gl-step"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" /></svg>{items[idx - 1].cap}</span>
-                : <span className="abn-gl-step">{items[idx + 1].cap}<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" /></svg></span>)
+          {ReactDOM.createPortal(<div className={"abn-tag abn-gl-tag" + (md ? " is-on" : "") + (md === "prev" || md === "next" ? " is-arrow" : "")} ref={tag} aria-hidden="true">
+            {md === "prev" || md === "next"
+              ? (md === "prev"
+                ? <span className="abn-gl-step"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" /></svg>{(items[idx - 1] || {}).cap}</span>
+                : <span className="abn-gl-step">{(items[idx + 1] || {}).cap}<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" /></svg></span>)
               : <React.Fragment><i></i><span>{cap}</span></React.Fragment>}
           </div>, document.body)}
         </div>
@@ -194,7 +195,7 @@
       <div className="abn">
         <div className="abn-top">
           <div className="abn-body">
-            <h1 className="abn-h1 abn-hi"><span className="abn-hi-art" dangerouslySetInnerHTML={{ __html: HI_SVG }} /><span className="abn-hi-txt">Hi, I&rsquo;m Sophia!</span></h1>
+            <h1 className="abn-h1 abn-hi" title="Click to write it again" onClick={(e) => { const ps = e.currentTarget.querySelectorAll(".abn-hi-svg path"); ps.forEach((p) => (p.style.animation = "none")); void e.currentTarget.offsetWidth; ps.forEach((p) => (p.style.animation = "")); }}><span className="abn-hi-art" dangerouslySetInnerHTML={{ __html: HI_SVG }} /><span className="abn-hi-txt">Hi, I&rsquo;m Sophia!</span></h1>
             <p>I study <b>cognitive science and data science at Berkeley</b>. I started in frontend and full stack dev, got hooked on design, and now do a bit of everything: research, design, and building.</p>
             <p>I&rsquo;m really into the human mind. I worked as a <b>behavior technician</b> the summer after freshman year and loved it. I&rsquo;ve also always been obsessed with AI, world building, and imagination.</p>
           </div>

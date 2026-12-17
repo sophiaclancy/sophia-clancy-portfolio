@@ -583,7 +583,7 @@ function SiteFooter() {
         <a href="https://www.linkedin.com/in/sophia-clancy-488970325/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sophiaclancy" target="_blank" rel="noopener">GitHub</a>
         <a href="https://x.com/clancystufff" target="_blank" rel="noopener">X</a>
-        <a href="#top" className="sf-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>✦ Back to top</a>
+        <a href="#top" className="sf-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span className="sf-star" aria-hidden="true">✦</span> Back to top</a>
       </nav>
     </footer>
   );

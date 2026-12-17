@@ -73,5 +73,5 @@
   addEventListener('pointerdown', e => { if (e.isTrusted) stop(); }, true);
   // pause while scrolled out of view (parent page posts {pfCmd:'play'|'pause'})
   addEventListener('message', e => { const c = e.data && e.data.pfCmd; if (c === 'pause') stop(); if (c === 'play' && !on) run(Q.get('tour') || 'all'); });
-  run(Q.get('tour') || 'all');
+  if (Q.get('tour')) run(Q.get('tour'));
 })();

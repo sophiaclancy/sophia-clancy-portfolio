@@ -92,6 +92,7 @@
       var tile = host.closest(".pl-item"); if (tile) tile.addEventListener("click", function (e) { e.preventDefault(); }); }
     if (cfg.casper && !(window.Casper && window.Casper.svg)) { setTimeout(function () { empty(host, cfg); }, 150); return; }
     if (cfg.casper) host.innerHTML = '<span class="pl-terra-who">' + window.Casper.svg + '</span><span class="pl-terra-soon">painting coming</span>';
+    host.dataset.ready = 1;
   }
 
   function build(host, cfg) {
@@ -105,6 +106,7 @@
       rays.style.width = (A[2] - A[0]) / CW * 100 + "%"; rays.style.height = (A[3] + 160 - A[1]) / CH * 100 + "%";
       stage.insertBefore(rays, stage.querySelector(".terra-under"));
     }
+    stage.style.transition = "none"; // land at tile size; the zoom transition is only for opening
     host.appendChild(stage);
     var scrim = document.querySelector(".terra-scrim"), back = document.querySelector(".terra-back"), fresh = !scrim;
     if (fresh) { scrim = document.createElement("div"); scrim.className = "terra-scrim"; document.body.appendChild(scrim);
@@ -122,6 +124,8 @@
     }
     function fit() { stage.style.transform = "scale(" + (host.clientWidth / Z) + ")"; }
     sizeStage(); addEventListener("resize", sizeStage);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.style.transition = ""; }); });
+    host.dataset.ready = 1;
     if (window.ResizeObserver) new ResizeObserver(function () { if (!open) fit(); }).observe(host);
 
     // ---- soft side-view ants, like the painted ones: muted, a little see-through, no outlines ----

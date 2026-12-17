@@ -83,7 +83,18 @@
   }
   window.SfConverge = converge;
   when("a.wcard", function () { converge([].slice.call(document.querySelectorAll("a.wcard"))); });
-  when(".pl-item", function () { converge([].slice.call(document.querySelectorAll(".pl-item:not(.is-hidden)"))); });
+  // Play: wait (briefly) for the terrariums to be built so every tile lands the same way
+  when(".pl-item", function () {
+    var grid = document.querySelector(".pl-flow"), t0 = performance.now();
+    if (grid) grid.classList.add("is-waiting");
+    (function ready() {
+      var terras = [].slice.call(document.querySelectorAll(".pl-terra[data-terra]"));
+      var done = terras.every(function (h) { return h.dataset.ready; });
+      if (!done && performance.now() - t0 < 1500) return setTimeout(ready, 60);
+      if (grid) grid.classList.remove("is-waiting");
+      converge([].slice.call(document.querySelectorAll(".pl-item:not(.is-hidden)")));
+    })();
+  });
 
   // Nav pill: sits on the current page, slides to whatever you hover.
   when(".sb-nav a", function () {
