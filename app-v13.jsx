@@ -415,7 +415,7 @@ function Cover({ item }) {
 const HAS_ART = ["p1", "p2", "p3", "p7", "asus"];
 // Terrarium "fields": blurred nature behind the work (painted by fields.js). 
 // Ants per card (ants.js): mode + what they walk around
-const ANTS = { asus: ["march", ".ax-flat"], p1: ["edge", ".nx-live"], p7: ["keys"], p2: ["cookie"] };
+const ANTS = { asus: ["march", ".ax-flat"], p7: ["keys"], p2: ["cookie"] };
 const FIELD = { asus: "asus", p1: "notability", p7: "contexto", p2: "partake" };
 
 function Card({ item, lead }) {
@@ -627,7 +627,7 @@ function App() {
         <main className="sb-main is-about"><window.AboutMain /></main>
       ) : (
       <main className="sb-main" id="work">
-        <div className="da-grid">
+        <div className="da-grid" data-ant-net="12">
           {WORK_LEFT.flatMap((w, i) => [w, WORK_RIGHT[i]]).filter(Boolean).map((w) => <Card key={w.id} item={w} />)}
         </div>
 

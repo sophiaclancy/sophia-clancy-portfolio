@@ -140,8 +140,65 @@
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(host);
     (function frame(now) { var dt = Math.min(64, now - last); last = now; if (visible) actors.forEach(function (a) { a.step(dt, now); }); requestAnimationFrame(frame); })(last);
   }
+
+  // Net: one ant colony for the whole homepage grid ([data-ant-net]). Every card's outline is a loop of
+  // trail, and short bridges cross the gutters to the neighbouring cards, so ants wander the grid as one.
+  function initNet(grid) {
+    var layer = document.createElement("div"); layer.className = "ant-net"; grid.appendChild(layer);
+    var nodes = [], adj = [], plates = [];
+    function graph() {
+      plates = [].slice.call(grid.querySelectorAll(".card-plate"));
+      var g = grid.getBoundingClientRect(), R = plates.map(function (p) { var r = p.getBoundingClientRect(); return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; });
+      nodes = []; adj = [];
+      function node(x, y) { nodes.push([x, y]); adj.push([]); return nodes.length - 1; }
+      function link(a, b) { adj[a].push(b); adj[b].push(a); }
+      var mids = R.map(function (r) {
+        var k = Math.min(14, r.w / 6, r.h / 6), x0 = r.x, x1 = r.x + r.w, y0 = r.y, y1 = r.y + r.h, xm = r.x + r.w / 2, ym = r.y + r.h / 2;
+        // clockwise from top-left: chamfered corners (the cards are rounded) with a node mid-side for bridges
+        var ring = [[x0 + k, y0], [xm, y0], [x1 - k, y0], [x1, y0 + k], [x1, ym], [x1, y1 - k], [x1 - k, y1], [xm, y1], [x0 + k, y1], [x0, y1 - k], [x0, ym], [x0, y0 + k]].map(function (q) { return node(q[0], q[1]); });
+        for (var i = 0; i < ring.length; i++) link(ring[i], ring[(i + 1) % ring.length]);
+        return { top: ring[1], right: ring[4], bottom: ring[7], left: ring[10] };
+      });
+      for (var i = 0; i < R.length; i++) for (var j = 0; j < R.length; j++) {
+        if (i === j) continue; var a = R[i], b = R[j];
+        var vOver = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), hOver = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+        if (vOver > 40 && b.x > a.x + a.w - 1 && b.x - (a.x + a.w) < 90) link(mids[i].right, mids[j].left);
+        if (hOver > 40 && b.y > a.y + a.h - 1 && b.y - (a.y + a.h) < 90) link(mids[i].bottom, mids[j].top);
+      }
+    }
+    function Ant(i, n) {
+      var el = makeAnt(layer, 14 + (i % 4)), from = 0, to = 0, t = 0, speed = rnd(17, 25), ang = 0, wob = rnd(0, 6), pause = rnd(1500, 6000), stopped = 0;
+      function place() { from = Math.floor(i / n * nodes.length) % nodes.length; to = adj[from][0]; t = rnd(0, 1); }
+      function next() { var opts = adj[to].filter(function (q) { return q !== from; }); var q = opts.length ? opts[Math.floor(Math.random() * opts.length)] : from; from = to; to = q; t = 0; }
+      return {
+        reset: function () { if (!nodes[from] || !nodes[to]) place(); },
+        place: place,
+        step: function (dt, now) {
+          if (!nodes.length) return;
+          var a = nodes[from], b = nodes[to], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, moving = true;
+          if (stopped > 0) { stopped -= dt; moving = false; }
+          else if ((pause -= dt) <= 0) { stopped = rnd(500, 1400); pause = rnd(3000, 7000); moving = false; }
+          if (moving) { t += speed * dt / 1000 / d; while (t >= 1) { t = (t - 1) * d; next(); a = nodes[from]; b = nodes[to]; d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; t /= d; } }
+          var x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, target = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2;
+          ang += Math.atan2(Math.sin(target - ang), Math.cos(target - ang)) * Math.min(1, dt / 120);
+          var lat = moving ? Math.sin(now / 180 + wob) * .8 : 0;
+          el.style.transform = "translate(" + (x + Math.cos(ang) * lat) + "px," + (y + Math.sin(ang) * lat) + "px) rotate(" + ang * 180 / Math.PI + "deg)";
+          el.classList.toggle("is-still", !moving);
+        }
+      };
+    }
+    graph();
+    var N = +(grid.dataset.antNet) || 12, actors = []; for (var i = 0; i < N; i++) { var a = Ant(i, N); actors.push(a); if (nodes.length) a.place(); }
+    // node ids are stable across resizes (same cards, same order), so ants keep their place on the trail
+    function reset() { var n0 = nodes.length; graph(); actors.forEach(function (a) { if (nodes.length !== n0) a.place(); else a.reset(); }); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(reset); ro.observe(grid); } addEventListener("load", reset);
+    if (REDUCE) { actors.forEach(function (a) { a.step(0, 0); }); layer.classList.add("ants-still"); return; }
+    var last = performance.now(), visible = true;
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(grid);
+    (function frame(now) { var dt = Math.min(64, now - last); last = now; if (visible && !document.hidden) actors.forEach(function (a) { a.step(dt, now); }); requestAnimationFrame(frame); })(last);
+  }
   var tries = 0;
-  function go() { var n = document.querySelectorAll("[data-ants]:not([data-ants-on])"); n.forEach(function (h) { h.dataset.antsOn = "1"; init(h); }); if (!document.querySelector("[data-ants-on]") && ++tries < 40) setTimeout(go, 150); }
+  function go() { var n = document.querySelectorAll("[data-ants]:not([data-ants-on])"); n.forEach(function (h) { h.dataset.antsOn = "1"; init(h); }); document.querySelectorAll("[data-ant-net]:not([data-ants-on])").forEach(function (g) { if (!g.querySelector(".card-plate")) return; g.dataset.antsOn = "1"; initNet(g); }); if (!document.querySelector("[data-ants-on]") && ++tries < 40) setTimeout(go, 150); }
   window.initAnts = go;
   // Arriving through a page transition: set the ants up once it has finished, so their first layout pass
   // doesn't land in the middle of the card morph. They fade in where they are.

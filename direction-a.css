@@ -1099,3 +1099,7 @@ html body .sf-farm .sf-col::before{font-family:Figtree,"Helvetica Neue",Helvetic
 
 /* Dec 18: Play tiles use her picked images instead of painted fields */
 html body .pl-flow img.pl-bgimg{object-fit:cover;filter:none!important}
+/* Dec 18: one ant colony across the whole homepage grid (ants.js initNet) */
+html body .da-grid[data-ant-net]{position:relative}
+.ant-net{position:absolute;inset:0;z-index:6;pointer-events:none}
+.ants-late .ant-net{animation:m-fade-in .5s cubic-bezier(.5,0,0,1) both}
