@@ -699,6 +699,13 @@
       "out": "assets/terrarium/casper-scene.webp",
       "from": 2593392,
       "to": 105892
+    },
+    "assets/og-image-dec18.jpg": {
+      "src": "536374:1797618912480.8572",
+      "used": true,
+      "out": "assets/og-image-dec18.webp",
+      "from": 536374,
+      "to": 77924
     }
   },
   "outputs": {

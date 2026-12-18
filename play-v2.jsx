@@ -18,7 +18,7 @@
   function Art({ it }) {
     return (
       <React.Fragment>
-        <canvas className="da-field" data-field={it.field} aria-hidden="true"></canvas>
+        <img className="da-field pl-bgimg" src={"assets/play/bg/" + it.id + ".webp"} alt="" aria-hidden="true" loading="lazy" />
         {it.art === "terrarium"
           ? <div className="pl-terra pl-terra-in" data-terra={it.terra} aria-hidden="true"></div>
           : <img className={"pl-fg " + it.fg.cls} src={it.fg.src} alt="" loading="lazy" />}
