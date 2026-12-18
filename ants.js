@@ -141,19 +141,25 @@
     (function frame(now) { var dt = Math.min(64, now - last); last = now; if (visible) actors.forEach(function (a) { a.step(dt, now); }); requestAnimationFrame(frame); })(last);
   }
 
-  // Net: one ant colony for the whole homepage grid ([data-ant-net]). Every card's outline is a loop of
-  // trail, and short bridges cross the gutters to the neighbouring cards, so ants wander the grid as one.
+  // Net: one ant colony for the whole Play grid ([data-ant-net]). Every tile's outline is a loop of
+  // trail, and short bridges cross the gutters to the neighbouring tiles, so ants wander the grid as one.
+  // The layer sits beside the grid (not inside it), so React and the CSS columns never see it.
   function initNet(grid) {
-    var layer = document.createElement("div"); layer.className = "ant-net"; grid.appendChild(layer);
-    var nodes = [], adj = [], plates = [];
+    var host = grid.parentNode, layer = document.createElement("div"); layer.className = "ant-net"; host.appendChild(layer);
+    var SEL = grid.dataset.antPlates || ".pl-art";
+    var nodes = [], adj = [], plates = [], rects = [];
+    // over the paper between tiles the ants are "underneath": hidden until they come up in the next tile
+    function onTile(x, y) { for (var i = 0; i < rects.length; i++) { var r = rects[i], m = Math.min(r.w, r.h) * .08; if (x > r.x + m && x < r.x + r.w - m && y > r.y + m && y < r.y + r.h - m) return true; } return false; }
     function graph() {
-      plates = [].slice.call(grid.querySelectorAll(".card-plate"));
-      var g = grid.getBoundingClientRect(), R = plates.map(function (p) { var r = p.getBoundingClientRect(); return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; });
+      plates = [].slice.call(grid.querySelectorAll(SEL)).filter(function (p) { return p.offsetWidth && !p.closest(".is-hidden, .is-leaving"); });
+      var g = layer.getBoundingClientRect(), R = plates.map(function (p) { var r = p.getBoundingClientRect(); return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; });
       nodes = []; adj = [];
       function node(x, y) { nodes.push([x, y]); adj.push([]); return nodes.length - 1; }
       function link(a, b) { adj[a].push(b); adj[b].push(a); }
+      rects = R;
       var mids = R.map(function (r) {
-        var k = Math.min(14, r.w / 6, r.h / 6), x0 = r.x, x1 = r.x + r.w, y0 = r.y, y1 = r.y + r.h, xm = r.x + r.w / 2, ym = r.y + r.h / 2;
+        // the trail runs inside the tile, on the color (the tile's edge fades out into the paper)
+        var m = Math.min(r.w, r.h) * .13, k = Math.min(14, r.w / 6, r.h / 6), x0 = r.x + m, x1 = r.x + r.w - m, y0 = r.y + m, y1 = r.y + r.h - m, xm = r.x + r.w / 2, ym = r.y + r.h / 2;
         // clockwise from top-left: chamfered corners (the cards are rounded) with a node mid-side for bridges
         var ring = [[x0 + k, y0], [xm, y0], [x1 - k, y0], [x1, y0 + k], [x1, ym], [x1, y1 - k], [x1 - k, y1], [xm, y1], [x0 + k, y1], [x0, y1 - k], [x0, ym], [x0, y0 + k]].map(function (q) { return node(q[0], q[1]); });
         for (var i = 0; i < ring.length; i++) link(ring[i], ring[(i + 1) % ring.length]);
@@ -162,8 +168,8 @@
       for (var i = 0; i < R.length; i++) for (var j = 0; j < R.length; j++) {
         if (i === j) continue; var a = R[i], b = R[j];
         var vOver = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), hOver = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-        if (vOver > 40 && b.x > a.x + a.w - 1 && b.x - (a.x + a.w) < 90) link(mids[i].right, mids[j].left);
-        if (hOver > 40 && b.y > a.y + a.h - 1 && b.y - (a.y + a.h) < 90) link(mids[i].bottom, mids[j].top);
+        if (vOver > 40 && b.x > a.x + a.w - 1 && b.x - (a.x + a.w) < 140) link(mids[i].right, mids[j].left);
+        if (hOver > 40 && b.y > a.y + a.h - 1 && b.y - (a.y + a.h) < 140) link(mids[i].bottom, mids[j].top);
       }
     }
     function Ant(i, n) {
@@ -184,6 +190,7 @@
           var lat = moving ? Math.sin(now / 180 + wob) * .8 : 0;
           el.style.transform = "translate(" + (x + Math.cos(ang) * lat) + "px," + (y + Math.sin(ang) * lat) + "px) rotate(" + ang * 180 / Math.PI + "deg)";
           el.classList.toggle("is-still", !moving);
+          el.classList.toggle("is-under", !onTile(x, y));
         }
       };
     }
@@ -191,14 +198,17 @@
     var N = +(grid.dataset.antNet) || 12, actors = []; for (var i = 0; i < N; i++) { var a = Ant(i, N); actors.push(a); if (nodes.length) a.place(); }
     // node ids are stable across resizes (same cards, same order), so ants keep their place on the trail
     function reset() { var n0 = nodes.length; graph(); actors.forEach(function (a) { if (nodes.length !== n0) a.place(); else a.reset(); }); }
-    if (window.ResizeObserver) { var ro = new ResizeObserver(reset); ro.observe(grid); } addEventListener("load", reset);
+    var rt = 0; function later() { clearTimeout(rt); rt = setTimeout(reset, 120); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(later); ro.observe(grid); } addEventListener("load", reset);
+    // filters hide and show tiles: rebuild the trail once they've settled
+    new MutationObserver(function () { clearTimeout(rt); rt = setTimeout(reset, 420); }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class"] });
     if (REDUCE) { actors.forEach(function (a) { a.step(0, 0); }); layer.classList.add("ants-still"); return; }
     var last = performance.now(), visible = true;
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(grid);
     (function frame(now) { var dt = Math.min(64, now - last); last = now; if (visible && !document.hidden) actors.forEach(function (a) { a.step(dt, now); }); requestAnimationFrame(frame); })(last);
   }
   var tries = 0;
-  function go() { var n = document.querySelectorAll("[data-ants]:not([data-ants-on])"); n.forEach(function (h) { h.dataset.antsOn = "1"; init(h); }); document.querySelectorAll("[data-ant-net]:not([data-ants-on])").forEach(function (g) { if (!g.querySelector(".card-plate")) return; g.dataset.antsOn = "1"; initNet(g); }); if (!document.querySelector("[data-ants-on]") && ++tries < 40) setTimeout(go, 150); }
+  function go() { var n = document.querySelectorAll("[data-ants]:not([data-ants-on])"); n.forEach(function (h) { h.dataset.antsOn = "1"; init(h); }); document.querySelectorAll("[data-ant-net]:not([data-ants-on])").forEach(function (g) { if (!g.querySelector(g.dataset.antPlates || ".pl-art")) return; g.dataset.antsOn = "1"; initNet(g); }); if (!document.querySelector("[data-ants-on]") && ++tries < 40) setTimeout(go, 150); }
   window.initAnts = go;
   // Arriving through a page transition: set the ants up once it has finished, so their first layout pass
   // doesn't land in the middle of the card morph. They fade in where they are.

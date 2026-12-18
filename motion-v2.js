@@ -108,7 +108,10 @@
   }
   window.SfConverge = converge;
   // every visit, same as Play: each card fades in at its own moment and they all land together
-  when("a.wcard", function () { converge([].slice.call(document.querySelectorAll("a.wcard"))); });
+  // ...except when arriving through a page transition: the transition already brings the page in, and a second
+  // animation layered on top of it is what made coming back home look glitchy
+  var viaVT = arrived && "CSSViewTransitionRule" in window;
+  when("a.wcard", function () { if (!viaVT) converge([].slice.call(document.querySelectorAll("a.wcard"))); });
   // Play: wait (briefly) for the terrariums to be built so every tile lands the same way
   when(".pl-item", function () {
     var grid = document.querySelector(".pl-flow"), t0 = performance.now();

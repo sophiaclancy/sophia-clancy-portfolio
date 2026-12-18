@@ -14,10 +14,11 @@
    and the clicked card grows into the case-study hero. One curve for all of it. */
 @view-transition{navigation:auto}
 ::view-transition-group(*){animation-duration:520ms;animation-timing-function:cubic-bezier(.5,0,0,1)}
-::view-transition-old(root){animation:m-out 200ms cubic-bezier(.5,0,0,1) both}
-::view-transition-new(root){animation:m-in 440ms cubic-bezier(.5,0,0,1) 120ms both}
+/* overlapping crossfade: the new page starts as the old one leaves, so there's never an empty frame between */
+::view-transition-old(root){animation:m-out 260ms cubic-bezier(.5,0,0,1) both}
+::view-transition-new(root){animation:m-in 420ms cubic-bezier(.5,0,0,1) 40ms both}
 @keyframes m-out{to{opacity:0}}
-@keyframes m-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes m-in{from{opacity:0;transform:translateY(8px)}}
 /* sidebar: home's and the case-study rail sit in the same spot. Shown at their own size (never stretched)
    and crossfaded, so an identical sidebar stays perfectly still and a different one just dissolves. */
 @media (min-width:1101px){.sb{view-transition-name:sb}body.cb .rail{view-transition-name:rail}}

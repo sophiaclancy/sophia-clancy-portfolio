@@ -18,7 +18,7 @@
   function Art({ it }) {
     return (
       <React.Fragment>
-        <img className="da-field pl-bgimg" style={{ "--blob": "url(\"assets/fields/mask.png?v=4\")" }} src={"assets/play/bg/" + it.id + ".webp?v=field5"} alt="" aria-hidden="true" loading="lazy" />
+        <img className="da-field pl-bgimg" style={{ "--blob": "url(\"/assets/fields/mask.png?v=4\")" }} src={"assets/play/bg/" + it.id + ".webp?v=field5"} alt="" aria-hidden="true" loading="lazy" />
         {it.art === "terrarium"
           ? <div className="pl-terra pl-terra-in" data-terra={it.terra} aria-hidden="true"></div>
           : <img className={"pl-fg " + it.fg.cls} src={it.fg.src} alt="" loading="lazy" />}
@@ -88,7 +88,7 @@
         <div className="pl-filters pl-nav" role="tablist" aria-label="Filter projects">
           {CATS.map((c) => <button key={c} type="button" role="tab" aria-selected={c === cat} className={c === cat ? "is-on" : ""} onClick={() => pick(c)}>{c}</button>)}
         </div>
-        <div className="pl-grid pl-flow" ref={grid} onPointerMove={move}>
+        <div className="pl-grid pl-flow" ref={grid} onPointerMove={move} data-ant-net="12">
           {ITEMS.map((it) => <Item key={it.id} it={it} hidden={!vis(it, shown)} onTip={setTip} />)}
         </div>
         <div className={"abn-tag pl-tag" + (tip ? " is-on" : "")} ref={tag} aria-hidden="true"><i></i><span>{tip ? <React.Fragment><b>{tip.title}</b>{tip.sub ? <em>{tip.sub}</em> : null}</React.Fragment> : null}</span></div>
