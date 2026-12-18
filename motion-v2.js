@@ -121,7 +121,7 @@
       var done = terras.every(function (h) { return h.dataset.ready; });
       if (!done && performance.now() - t0 < 1500) return setTimeout(ready, 60);
       if (grid) grid.classList.remove("is-waiting");
-      converge([].slice.call(document.querySelectorAll(".pl-item:not(.is-hidden)")));
+      if (!viaVT) converge([].slice.call(document.querySelectorAll(".pl-item:not(.is-hidden)")));
     })();
   });
 
