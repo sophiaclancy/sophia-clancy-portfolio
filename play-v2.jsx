@@ -88,7 +88,7 @@
         <div className="pl-filters pl-nav" role="tablist" aria-label="Filter projects">
           {CATS.map((c) => <button key={c} type="button" role="tab" aria-selected={c === cat} className={c === cat ? "is-on" : ""} onClick={() => pick(c)}>{c}</button>)}
         </div>
-        <div className="pl-grid pl-flow" ref={grid} onPointerMove={move} data-ant-net="4">
+        <div className="pl-grid pl-flow" ref={grid} onPointerMove={move} data-ant-net="24">
           {ITEMS.map((it) => <Item key={it.id} it={it} hidden={!vis(it, shown)} onTip={setTip} />)}
         </div>
         <div className={"abn-tag pl-tag" + (tip ? " is-on" : "")} ref={tag} aria-hidden="true"><i></i><span>{tip ? <React.Fragment><b>{tip.title}</b>{tip.sub ? <em>{tip.sub}</em> : null}</React.Fragment> : null}</span></div>

@@ -1114,3 +1114,8 @@ html body .pl-flow img.pl-bgimg{
 html body .pl-grid.pl-flow{column-gap:14px}
 html body .pl-flow .pl-item{margin:0 0 12px!important}
 html body .pl-flow img.pl-bgimg{clip-path:inset(2px)}
+/* same fade width on every side (percentages made the top of wide tiles sharper than the sides) */
+html body .pl-flow img.pl-bgimg{
+  -webkit-mask-image:linear-gradient(to right,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px)),linear-gradient(to bottom,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px))!important;
+  mask-image:linear-gradient(to right,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px)),linear-gradient(to bottom,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px))!important;
+  clip-path:none}

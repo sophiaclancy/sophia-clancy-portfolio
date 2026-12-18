@@ -172,40 +172,36 @@
         if (hOver > 40 && b.y > a.y + a.h - 1 && b.y - (a.y + a.h) < 140) link(mids[i].bottom, mids[j].top);
       }
     }
-    // Lines: a leader picks its way through the trail and the rest follow single file, exactly in its footsteps.
-    // Always moving, steady pace. History is kept as (edge, t) so it survives resizes.
-    function pos(h) { var a = nodes[h[0]], b = nodes[h[1]]; return a && b ? [a[0] + (b[0] - a[0]) * h[2], a[1] + (b[1] - a[1]) * h[2], Math.atan2(b[1] - a[1], b[0] - a[0])] : null; }
-    function Line(i, n, count) {
-      var from = 0, to = 0, t = 0, s = 0, speed = rnd(20, 26), hist = [], GAP = 10, ants = [], angs = [];
-      for (var k = 0; k < count; k++) { ants.push(makeAnt(layer, rnd(9.5, 11))); angs.push(0); }
-      function place() { from = Math.floor(i / n * nodes.length) % nodes.length; to = adj[from][0]; t = 0; hist = []; s = 0; advance(GAP * count + 20); }
+    // Each ant wanders the trail on its own and keeps walking. The only stop: two ants bump into each other
+    // and touch antennae for a moment, then carry on.
+    function Ant(i, n) {
+      var el = makeAnt(layer, rnd(7.5, 9)), from = 0, to = 0, t = 0, speed = rnd(18, 26), ang = 0, wob = rnd(0, 6), wait = 0, met = -9999, x = 0, y = 0, under = false, still = false, self;
+      function place() { from = Math.floor(i / n * nodes.length) % nodes.length; to = adj[from][Math.floor(Math.random() * adj[from].length)]; t = rnd(0, 1); }
       function next() { var opts = adj[to].filter(function (q) { return q !== from; }); var q = opts.length ? opts[Math.floor(Math.random() * opts.length)] : from; from = to; to = q; t = 0; }
-      function advance(dist) {
-        while (dist > 0) {
-          var a = nodes[from], b = nodes[to], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, room = (1 - t) * d, step = Math.min(dist, room, 2);
-          t += step / d; s += step; dist -= step; hist.push([from, to, t, s]);
-          if (t >= 1 - 1e-6) next();
-        }
-        var keep = s - GAP * count - 30; while (hist.length > 2 && hist[1][3] < keep) hist.shift();
-      }
-      function at(target) { for (var j = hist.length - 1; j >= 0; j--) if (hist[j][3] <= target) return hist[j]; return hist[0]; }
-      return {
+      return self = {
         place: place,
+        xy: function () { return [x, y]; },
         reset: function () { if (!nodes[from] || !nodes[to]) place(); },
-        step: function (dt) {
+        bump: function (now) { if (wait <= 0 && now - met > 3500) { wait = rnd(450, 800); met = now; } },
+        step: function (dt, now) {
           if (!nodes.length) return;
-          if (dt) advance(speed * dt / 1000);
-          ants.forEach(function (el, k) {
-            var h = at(s - k * GAP), p = h && pos(h); if (!p) return;
-            var target = p[2] + Math.PI / 2; angs[k] += Math.atan2(Math.sin(target - angs[k]), Math.cos(target - angs[k])) * Math.min(1, (dt || 999) / 60);
-            el.style.transform = "translate(" + p[0] + "px," + p[1] + "px) rotate(" + angs[k] * 180 / Math.PI + "deg)";
-            el.classList.toggle("is-under", !onTile(p[0], p[1]));
-          });
+          var a = nodes[from], b = nodes[to], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, moving = wait <= 0;
+          if (!moving) wait -= dt;
+          else { t += speed * (under ? 3.5 : 1) * dt / 1000 / d; /* hurry through the tunnel */ while (t >= 1) { t = (t - 1) * d; next(); a = nodes[from]; b = nodes[to]; d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; t /= d; } }
+          x = a[0] + (b[0] - a[0]) * t; y = a[1] + (b[1] - a[1]) * t;
+          if (moving && dt && now - met > 3500) actors.forEach(function (o) { if (o !== self) { var p = o.xy(); if (Math.abs(p[0] - x) < 8 && Math.abs(p[1] - y) < 8) { self.bump(now); o.bump(now); } } });
+          var target = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2;
+          ang += Math.atan2(Math.sin(target - ang), Math.cos(target - ang)) * Math.min(1, (dt || 999) / 110);
+          var lat = moving ? Math.sin(now / 160 + wob) * .6 : 0;
+          el.style.transform = "translate(" + (x + Math.cos(ang) * lat) + "px," + (y + Math.sin(ang) * lat) + "px) rotate(" + ang * 180 / Math.PI + "deg)";
+          // class changes only when the state flips (touching classList every frame restyles the ant every frame)
+          if (still !== !moving) { still = !moving; el.classList.toggle("is-still", still); }
+          var u = !onTile(x, y); if (u !== under) { under = u; el.classList.toggle("is-under", u); }
         }
       };
     }
     graph();
-    var N = +(grid.dataset.antNet) || 4, actors = []; for (var i = 0; i < N; i++) { var a = Line(i, N, 5); actors.push(a); if (nodes.length) a.place(); }
+    var N = +(grid.dataset.antNet) || 24, actors = []; for (var i = 0; i < N; i++) { var a = Ant(i, N); actors.push(a); if (nodes.length) a.place(); }
     // node ids are stable across resizes (same cards, same order), so lines keep their place on the trail
     function reset() { var n0 = nodes.length; graph(); actors.forEach(function (a) { if (nodes.length !== n0) a.place(); else a.reset(); }); }
     var rt = 0; function later() { clearTimeout(rt); rt = setTimeout(reset, 120); }
