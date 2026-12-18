@@ -1,8 +1,8 @@
-# Progress — Direction A (Bao-led)
+# Progress - Direction A (Bao-led)
 
 Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its `<link>` to revert); structural edits are in `app-v13.jsx`. Rebuild with `cd tools && npm run build`.
 
-### Milestone 1.0 — Design contract with strict inspiration hierarchy
+### Milestone 1.0 - Design contract with strict inspiration hierarchy
 - What changed: Rewrote DESIGN.md around the ranked hierarchy (Bao > Brandon > Airla > Lazim > Megan), with Direction A/B split, tokens, card spec and a 10-rule never list. Created CHECKLIST.md and this log.
 - Primary inspiration used: Bao
 - Why this is better: Every later change has one tiebreaker, so decisions stop drifting toward an average of five sites.
@@ -11,7 +11,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.1 — Foundation: Bao paper/ink, Airla grotesk, Brandon mono
+### Milestone 1.1 - Foundation: Bao paper/ink, Airla grotesk, Brandon mono
 - What changed: Added `direction-a.css` (linked last on index/About/Play). Page + sidebar on Bao's `#F5F1EC`, all text on his warm ink `#2A2520` tiers. Instrument Serif/Sans and Satoshi replaced by Hanken Grotesk everywhere; Fragment Mono for nav, sub-title, tags. Name set in Hanken 500 / 30px / -0.035em.
 - Primary inspiration used: Bao (color), Airla (grotesk + tight tracking), Brandon (mono meta)
 - Why this is better: The serif name + three sans families read as "tasteful template". One grotesk + one mono gives the crisp, single-voice feel Bao and Airla have, and the name becomes the one big thing (Brandon).
@@ -20,7 +20,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.2 — Sidebar becomes Bao's plain column
+### Milestone 1.2 - Sidebar becomes Bao's plain column
 - What changed: Sidebar panel color + right border removed (same paper as page). NOW carousel (glass card, pulsing dot, 1/3 counter, typewriter blur) replaced by a static "Currently" list in the sidebar, using the existing three phrases verbatim. Nav is one row of mono caps text (WORK ABOUT PLAY RESUME), no pill, no arrows; active = ink, rest = ink-3. Social icons shrunk to 15px thin strokes, no boxes. Intro keywords kept but turned into Bao's regular-weight colored nouns (moss + clay), no glow.
 - Primary inspiration used: Bao (sidebar on /work, "Recently, I've been:" list, text nav), Brandon (mono caps nav)
 - Why this is better: The sidebar went from four competing UI objects (glass nav pill, icon boxes, NOW widget, bold highlights) to text only. Work is now the first thing in the content column.
@@ -29,7 +29,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.3 — Work grid rows align
+### Milestone 1.3 - Work grid rows align
 - What changed: Two independent flex columns (masonry) replaced by one CSS grid (`.da-grid`), same visual order: ASUS, Notability / Contexto, Partake. Row gap 48px, column gap 24px, content padding 40px. 3 columns ≥ 1600px, 1 column < 720px.
 - Primary inspiration used: Bao (/work grid)
 - Why this is better: Second-row cards were offset ~20px because ASUS has a 2-line description. Now every title sits on one baseline per row, which is most of what makes Bao's grid feel crisp.
@@ -38,7 +38,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.4 — Cards get Bao's flat frame + text meta
+### Milestone 1.4 - Cards get Bao's flat frame + text meta
 - What changed: Removed the glass rim/inner highlight/shadow on every card plate (radius 8px, flat). Tags are no longer gray chips: 10px Fragment Mono caps in ink-3, joined with " · ", right-aligned on the title baseline. Title 16px/500/-0.015em ink; description 13.5px ink-2, max 58ch. Focus ring = 2px moss on the frame; all hover lift/scale/shadow neutralised.
 - Primary inspiration used: Bao (card caption row: title left, tiny tags right, gray description)
 - Why this is better: Chips + glass edges made each card look like a UI kit component. Text-only meta lets the artwork carry the card, and the title/tag baseline gives the crisp line Bao has.
@@ -47,7 +47,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.5 — Flat paper (page grain removed)
+### Milestone 1.5 - Flat paper (page grain removed)
 - What changed: Disabled the fixed full-page SVG noise overlay (`body::before`, 34% opacity) on Direction A pages.
 - Primary inspiration used: Bao (flat #F5F1EC ground)
 - Why this is better: The grain made the paper look muddy and slightly gray next to the screenshots. Flat paper is what gives Bao's page its "refreshing" crispness.
@@ -56,7 +56,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.6 — ASUS cover: flat frame + ink lockup
+### Milestone 1.6 - ASUS cover: flat frame + ink lockup
 - What changed: On the homepage card, hid the lava-lamp gradient, bloom, vignette, grain and sheen layers of the ASUS cover; the lockup now sits at 38% width in ink on Bao's flat frame color, static.
 - Primary inspiration used: Bao (light flat frames)
 - Why this is better: It was the single most "AI-generated" element on the page (glowing logo on a blurred gradient). Now it matches the other frames and reads as a quiet, honest placeholder for in-progress work.
@@ -65,7 +65,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.7 — Mobile check + no divider line
+### Milestone 1.7 - Mobile check + no divider line
 - What changed: Verified homepage at a true 390px viewport (iframe; headless Chrome's own min window width had produced a false overflow). Layout holds: sidebar stacks, 1-column cards, tags fit. Added a defensive `min-width:0` on grid items and wrap for the caption on small screens. Removed the 1px rule under the stacked sidebar on mobile.
 - Primary inspiration used: Bao (sections separated by space, not lines)
 - Why this is better: One less line on mobile; the work starts after whitespace like on desktop.
@@ -74,7 +74,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.8 — Play page joins the system
+### Milestone 1.8 - Play page joins the system
 - What changed: Play filter pills (glass active pill, 16px) became Bao-/art-style category text: 11px Fragment Mono caps, active = ink, others ink-3. Play cards: radius 16 → 8, shadow and hover lift removed, flat frame color; title/subtitle use the homepage card type spec. Top padding removed so the first row sits at the same 40px line as the homepage grid.
 - Primary inspiration used: Bao (/art category list + flat frames)
 - Why this is better: Play no longer looks like a different site. Same frame, same caption, same nav voice as Work.
@@ -83,7 +83,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.9 — Sub-title breaks on purpose
+### Milestone 1.9 - Sub-title breaks on purpose
 - What changed: "CogSci & Data Science @ UC Berkeley" now breaks deliberately before "@" on desktop (one line on mobile). Wording unchanged.
 - Primary inspiration used: Brandon (clean, intentional meta line)
 - Why this is better: The browser was breaking it as "… @ UC / BERKELEY" or "DATA / SCIENCE …", which looked accidental.
@@ -92,7 +92,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.10 — About: one big thing, small headings
+### Milestone 1.10 - About: one big thing, small headings
 - What changed: "Hi, I'm Sophia!" 52px → 30px/500/-0.035em (same spec as the sidebar name). Section heads (My Communities, clancystuff, Interests) 38px → 20px/500. Community names 28px → 18px/500 so they sit below section heads. Body 17–18px → 15.5px ink-2; labels to mono.
 - Primary inspiration used: Brandon (one dominant element), Bao (small, quiet About page)
 - Why this is better: The About page had three competing display sizes. Now the hierarchy reads name → section → item → body, all within the Bao scale.
@@ -101,7 +101,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 1.11 — Contexto thumbnail on a light frame
+### Milestone 1.11 - Contexto thumbnail on a light frame
 - What changed: Contexto's animated Finder thumbnail moved from a saturated navy stage (`#0f2545`) with a heavy drop shadow to Bao's frame color `#ECE7E0` with a 1px `#E0DBD4` hairline around the window. Two values in `Contexto Finder Thumb.html`; the wrapper in `contextoflowcover.jsx` uses `var(--da-frame)` with the old navy as fallback.
 - Primary inspiration used: Bao (light UI inset on light frame, 1px border, no shadow)
 - Why this is better: Three of four covers now share one frame language, so the grid reads as one body of work; Partake's green campaign art becomes the single deliberate accent.
@@ -122,7 +122,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 2. Footer: pixel-tree band + one-line colophon so the homepage ends deliberately.
 3. Notability cover: its pale-blue wash is the last pastel field; test it on the frame color.
 
-### Milestone 1.12 — Fix: WORK link when previewing locally
+### Milestone 1.12 - Fix: WORK link when previewing locally
 - What changed: WORK (sidebar) and the case-study home mark linked to `./`, which opens a folder listing when the site is viewed as local files. They now use `index.html` under `file://` and keep `./` on the live site.
 - Primary inspiration used: n/a (bug fix)
 - Why this is better: Local review works end to end; live URLs unchanged.
@@ -132,9 +132,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Review: [ ]
 
 ---
-# Round 2 — after Sophia's review ("flat, soulless", "nav should be vertical")
+# Round 2 - after Sophia's review ("flat, soulless", "nav should be vertical")
 
-### Milestone 2.0 — Fix: Back / Home buttons on case studies when previewing locally
+### Milestone 2.0 - Fix: Back / Home buttons on case studies when previewing locally
 - What changed: All case-study "Back", "Home", "work" and Escape-to-close links used `./#work`, which opens a folder listing from local files. They now use `index.html#work` locally and `./#work` live (`HOMEW` in casestudy-v13/v15.jsx). The case-study background iframe got the same fix.
 - Primary inspiration used: n/a (bug fix)
 - Why this is better: Local review no longer dead-ends.
@@ -143,7 +143,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.1 — Navigation stacked vertically
+### Milestone 2.1 - Navigation stacked vertically
 - What changed: WORK / ABOUT / PLAY / RESUME back to a vertical list, 11.5px mono caps; active item in ink with a small moss dot to its left.
 - Primary inspiration used: Sophia's direction; Bao's quiet caps for the type
 - Why this is better: Reads top-to-bottom with the rest of the sidebar instead of a cramped row.
@@ -152,7 +152,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.2 — Sidebar text in ink, not gray
+### Milestone 2.2 - Sidebar text in ink, not gray
 - What changed: Bio sentence and "Currently" list raised from gray to ~80% ink.
 - Primary inspiration used: Bao (his intro copy is near-black)
 - Why this is better: Round 1 made too much text gray, which read as washed-out and lifeless.
@@ -161,7 +161,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.3 — Bao's frame + inset screen + chips + hover label
+### Milestone 2.3 - Bao's frame + inset screen + chips + hover label
 - What changed: Card frames are soft gray with an inner glow; each project image is inset 9% with 6px corners and a thin bezel, like Bao's screenshots. Tags are Bao-style soft chips again (black 4% fill). Title black/90 and fades on hover; frame darkens; a frosted "View case study →" label appears bottom-right (real element `.da-view`, not a pseudo-element, to avoid old glass rules).
 - Primary inspiration used: Bao (observed at 2x: frame glow, bezel, chips, hover icons)
 - Why this is better: Round 1's flat frames + text tags removed the depth that makes Bao's cards feel crafted. This restores it using his actual treatment.
@@ -170,7 +170,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.4 — ASUS uses Sophia's own paper cover
+### Milestone 2.4 - ASUS uses Sophia's own paper cover
 - What changed: Replaced the bare ink lockup (1.6) with `assets/asus-proart-cover2.png` (navy lockup on paper with dot grid and soft green/blue corners), inset like the other screens.
 - Primary inspiration used: Bao (inset screens) + Sophia's existing art
 - Why this is better: Has character and matches the paper palette; no glowing gradient.
@@ -179,7 +179,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.5 — Contexto back to navy (reverts 1.11)
+### Milestone 2.5 - Contexto back to navy (reverts 1.11)
 - What changed: Restored the thumbnail's original navy stage and shadow.
 - Primary inspiration used: Bao (screens with real, vivid content inside a neutral frame)
 - Why this is better: With the new inset bezel, a light stage made a frame-inside-a-frame. Navy reads as a lit screen, like Partake's green.
@@ -188,7 +188,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 2.6 — Plain-language DESIGN.md + versions gallery
+### Milestone 2.6 - Plain-language DESIGN.md + versions gallery
 - What changed: DESIGN.md rewritten as 8 plain principles, each traceable to Bao's page. Screenshots of every version saved to `~/git/portfolio-design-versions/` (open `index.html` there).
 - Primary inspiration used: Bao
 - Why this is better: Round-1 rules were abstract and some contradicted Bao (e.g., "no chips").
@@ -198,9 +198,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Review: [ ]
 
 ---
-# Round 3 — card hover, matched to Bao's actual markup
+# Round 3 - card hover, matched to Bao's actual markup
 
-### Milestone 3.1 — Bao's hover: arrow, tool squares, title fade, press, edge glints
+### Milestone 3.1 - Bao's hover: arrow, tool squares, title fade, press, edge glints
 - What changed: Read Bao's card HTML directly. Implemented his exact values: white ↗ arrow (2.5 stroke, drop shadow) fades in top-right; frosted 28px tool squares (white/30, blur, white/20 border) fade in bottom-right when a card has `tools`; title 90% → 70% black; description black/50; card scales to 0.985 on press (150ms); always-on glass-edge glints (thin blurred white lines top and bottom, soft white glows in three corners). Removed my round-2 "View case study →" label and the frame-darken on hover (Bao doesn't do either).
 - Primary inspiration used: Bao (values copied from his markup)
 - Why this is better: Round 2 guessed at his hover; this is his hover.
@@ -210,9 +210,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Review: [ ]
 - Waiting on Sophia: hover videos (his main effect) and tool lists per project.
 
-## Round 4 — bubble frames, scenes, sidebar (Sophia's screenshots of Bao's cards)
+## Round 4 - bubble frames, scenes, sidebar (Sophia's screenshots of Bao's cards)
 
-### Milestone 4.1 — Glassy "bubble" frames
+### Milestone 4.1 - Glassy "bubble" frames
 - What changed: Frames are 16px-rounded with a thick glassy bezel: a light highlight on top, shade on the bottom, and a frosted 14px rim (`.da-rim`, backdrop blur). The screen sits inside with a tinted 3px bezel and a soft drop shadow.
 - Primary inspiration used: Bao (Scraps / DemoStudio / Zen / chords cards)
 - Why this is better: The cards now feel like objects instead of gray boxes, which is what Sophia liked.
@@ -221,7 +221,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 4.2 — A scene behind every screen
+### Milestone 4.2 - A scene behind every screen
 - What changed: Each project gets its own frame background:
   - ASUS: warm dusk sand.
   - Notability: sky with soft clouds.
@@ -234,7 +234,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 4.3 — Sidebar hierarchy and spacing
+### Milestone 4.3 - Sidebar hierarchy and spacing
 - What changed: The sidebar now uses one font (sans) and no small caps. There are 3 levels:
   - name (28px)
   - body (15px ink)
@@ -248,9 +248,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-## Round 5 — case-study covers (Brandon-style full view + mixed view, inside Bao's frame)
+## Round 5 - case-study covers (Brandon-style full view + mixed view, inside Bao's frame)
 
-### Milestone 5.1 — Contexto cover
+### Milestone 5.1 - Contexto cover
 - What changed: The inner "screen" box is removed for Contexto. Sophia's macOS wallpaper now fills the whole frame, with two pieces of the software on top of it:
   - the Constellation Finder window (top right)
   - the Spotlight "math" panel overlapping it (bottom left)
@@ -263,7 +263,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 5.2 — ASUS cover: glass lens
+### Milestone 5.2 - ASUS cover: glass lens
 - What changed: The ASUS card is now a full-bleed soft pastel field: white with mint at the top right, blush at the bottom left and lavender at the bottom right, plus fine grain. In the center, a single frosted-glass pill holds the white ASUS ProArt lockup. The pill has a highlight on its top edge and a soft lavender shadow. Everything is CSS plus the existing lockup PNG. The old `AsusCover` is no longer used on the home card.
 - Primary inspiration used: Sophia's reference (Apple card with a glass disc), kept inside Bao's frame
 - Why this is better: It's premium and quiet, and it works while the real ASUS work can't be shown yet.
@@ -272,7 +272,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 5.3 — Notability: one screen on the sky
+### Milestone 5.3 - Notability: one screen on the sky
 - What changed: Removed the double square (sky frame, then pale box, then app window). The app window is cropped out of the cover art (`assets/thumbs/notability-window.png/.webp`) and now sits directly on the sky. It's 82% wide, centered, with a thin slate bezel and a soft shadow. The sky got more cloud contrast. The old floating pills and the `nb-cover` are no longer used on the home card.
 - Primary inspiration used: Bao (Scraps card)
 - Why this is better: There's one frame and one screen, and the UI is about 1.5× larger and readable.
@@ -281,7 +281,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 5.2c — ASUS in muted gem tones
+### Milestone 5.2c - ASUS in muted gem tones
 - What changed: Pastels were replaced with muted gem tones: an amethyst base, jade at the top right, garnet at the bottom left and sapphire at the bottom right. The grain uses overlay blending. The glass lens is clearer, with a deeper shadow.
 - Primary inspiration used: Sophia's direction ("more gem tones or muted")
 - Why this is better: It's richer and more confident, and the white lockup now has real contrast.
@@ -290,7 +290,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 5.2d — ASUS led by green + blue
+### Milestone 5.2d - ASUS led by green + blue
 - What changed: The ASUS cover is now jade green at the top left and sapphire blue at the bottom right, with deep teal in the bottom-left corner and a lighter steel blue in the top-right corner. The purple and red are gone.
 - Primary inspiration used: Sophia's direction ("the main colors are green and blue")
 - Why this is better: It matches what she asked for and ties back to the green/blue of the original ASUS cover.
@@ -299,7 +299,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 5.2e — ASUS: green + blue, shiny again
+### Milestone 5.2e - ASUS: green + blue, shiny again
 - What changed: The green/blue palette is lighter and more luminous:
   - a mint-white glow at the top left, flowing into jade, then steel blue, then sapphire
   - two diagonal satin sheen bands (soft-light)
@@ -313,9 +313,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-## Phase 0 — Notability clickable prototype (`prototypes/notability/`)
+## Phase 0 - Notability clickable prototype (`prototypes/notability/`)
 
-### Milestone P0.1 — First clickable build (8 screens)
+### Milestone P0.1 - First clickable build (8 screens)
 - What changed:
   - Built a standalone prototype (plain HTML/CSS/JS, no build step; it opens from the folder), styled after the real Notability screens:
     1. Note
@@ -335,7 +335,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done, waiting on Sophia's test notes
 - Review: [ ]
 
-### Milestone P0.2 — Rebuilt on the team's real Figma UI
+### Milestone P0.2 - Rebuilt on the team's real Figma UI
 - What changed:
   - Replaced the invented UI with an exact rebuild of the team's frames (`ref/`): note view, Goals (AI ↔ list toggle, ••• cards), "Great Goals!" ready screen, and the Outline session with + chapters and the Timer.
   - The toolbars, icons, AI sparkle and mascot are cropped from the frames, so they're pixel-exact. Layout was measured from the frames at 0.6536×.
@@ -348,7 +348,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done, waiting on test notes and Figma access for the remaining frames
 - Review: [ ]
 
-### Milestone P0.3 — Rebuilt from the Figma file (Final Hi-fi › Combined)
+### Milestone P0.3 - Rebuilt from the Figma file (Final Hi-fi › Combined)
 - What changed:
   - Connected to the team's Figma and pulled every Study Session frame (about 45), its type and color styles, and the original vector assets: mascots, confetti, icons, and the toolbars at 2×.
   - Rebuilt all 6 flows: Entry → Selecting Content → AI-assisted goals (typed and manual) → Setting a Timer → In Progress → Ending.
@@ -360,7 +360,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done, waiting on test notes
 - Review: [ ]
 
-### Milestone P0.4 — Onboarding survey + Learn Profile, with motion
+### Milestone P0.4 - Onboarding survey + Learn Profile, with motion
 - What changed:
   - Added the Figma "Profile Personalization" flows (onboarding survey and Learn profile), improved.
   - Added motion matching the team's flow videos: scrim fade, modal lift, progress fills, orange check pops, staggered content, the blue band rising, a mascot pop, confetti, count-ups. It plays only on change and respects reduced motion.
@@ -383,9 +383,9 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done, waiting on test notes
 - Review: [ ]
 
-## Round 6 — Notability case study (Bao methodology)
+## Round 6 - Notability case study (Bao methodology)
 
-### Milestone 6.1 — `Notability.html`: hero case study with live demos
+### Milestone 6.1 - `Notability.html`: hero case study with live demos
 - What changed: Built a new case study in Bao's shell: left rail + dot TOC, eyebrow → H2 → 40px rhythm, core-concept rail, meta grid, link card, Try-it card. It has 17 sections:
   - Meet Learn, Brief, Strategy (competitive analysis, positioning map, 3 strategic bets), Research (85/15/5/5)
   - Synthesis (FigJam affinity map, themes, personas), Reframe (tab panel + struck-through HMW), Ideation (Crazy 8's, impact/effort FigJam)
@@ -400,7 +400,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 6.2 — Notability visual layer
+### Milestone 6.2 - Notability visual layer
 - What changed: Replaced text-heavy blocks with components in Notability's own visual language:
   - Learn-style blue tiles with icons (features, market patterns, research methods)
   - "Awesome Work"-style colored badge boxes (stats, asks, strategic bets, diary findings, prototype decisions)
@@ -414,7 +414,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 6.3 — Leaner structure (Rachel Chen model)
+### Milestone 6.3 - Leaner structure (Rachel Chen model)
 - What changed: Cut the case study to what shows impact, thought process, and decisions:
   - Overview → Problem → My Role → What We Found → Reframe → Strategy → Exploration → Key Decisions (4) → Solution → Impact & Reflection → Try It.
   - Removed: Motion, Focus, Meet Learn detail, research-method tiles, positioning map, personas, long decision grids.
@@ -423,7 +423,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 6.4 — Live Notability card + lighter hero
+### Milestone 6.4 - Live Notability card + lighter hero
 - What changed:
   - The home card's Notability cover is now the real prototype (an iframe) on the sky scene. It rests on the "Goals for Today's Study Session" screen and plays the full tour on hover or focus. It returns to rest on mouse-out (postMessage play/rest), and stays still under reduced motion.
   - The case-study hero frame is now soft paper (#f6f6f4) with subtle grain instead of the dark sky.
@@ -431,12 +431,12 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 7.0 — Geist type + Bao ink
+### Milestone 7.0 - Geist type + Bao ink
 - What changed: Hanken Grotesk was replaced site-wide with Geist (closest free match to Bao's PP Mori; self-hosted by the build). Text now uses Bao-style soft near-black opacities (headings 88–90%, body 60–70%, meta 45%).
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 7.3 — ASUS: password-protected preview
+### Milestone 7.3 - ASUS: password-protected preview
 - What changed:
   - `ASUS.html` is now a minimal, type-led preview in the Rachel / Michelle / Bao style. No boxes, no prototypes.
   - Sections: hero ("AI that knows when to step back."), "Coming December 2026" pill, HMW, a role list (oversee sprint leads, pick direction, client relationship, narrow scope), a sprint timeline (Prototyping = now), two early signals, and a "coming December" close.
@@ -448,7 +448,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 
 ## 8.0 Contexto v2 (Nov 17, 2026)
 - CONTEXTO-PRODUCT-SPEC.md (full spec, macOS 26 kit measurements) + CONTEXTO-COMPETITIVE.md (landscape, matrix, 2×2, teardowns)
-- prototypes/contexto/: Flow A "right résumé" — Safari upload → open-panel suggestion + Why this? → wrong-version guard → Job Search workspace → Constellation (hover focus, time scrubber, archive proposal)
+- prototypes/contexto/: Flow A "right résumé" - Safari upload → open-panel suggestion + Why this? → wrong-version guard → Job Search workspace → Constellation (hover focus, time scrubber, archive proposal)
 - Real Tahoe wallpaper + Dock icons from Apple's macOS 26 Figma kit (img/)
 - URL params: ?s=sheet|why|guard|finder|graph|archived (stills) · ?embed&tour=resume (self-playing, loops) · tour=once
 
@@ -491,7 +491,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Case study: ContextFile v1 Figma reference gallery; live demos for Day one + Find any file; features renumbered 1–9
 - ASUS password gate removed (backup: portfolio-private/ASUS.locked.html)
 
-### Milestone 10.0 — Partake case study joins Direction A
+### Milestone 10.0 - Partake case study joins Direction A
 - What changed: `CaseStudy.html` now links `direction-a.css`. A scoped `.c15` block moves Partake from navy ink, blue accents and cream paper to the warm ink, moss accent, white paper and heading scale of the other case studies. The ASUS meta description no longer says "Password-protected."
 - Primary inspiration used: Bao (warm ink, restrained type)
 - Why this is better: All four case studies now read as one site.
@@ -548,7 +548,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Sand app film verified end to end in real time (11 phone-to-phone transitions, about 41 seconds per loop)
 - Play: added Circuit (front-end implementation, external link). Sand credits corrected: Sophia made the app and AR, team effort. Baro timeline added: Sept–Dec 2025
 
-### Milestone 10.1 — Contexto and Partake covers
+### Milestone 10.1 - Contexto and Partake covers
 - What changed: Contexto now shows the real Mail moment from the prototype and plays it on hover. Partake shows the three TikTok concepts the team posted, on Partake blue.
 - Primary inspiration used: Bao (hover reveals motion)
 - Why this is better: Both cards now show shipped work instead of an old concept screen and abstract artwork.
@@ -556,7 +556,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 11.0 — Notability on the shared case-study system
+### Milestone 11.0 - Notability on the shared case-study system
 - What changed: New `case-b.css` with five text sizes, two weights, and one 680px reading column. Cards, tiles, and colored stat boxes became plain text. Live demos stayed.
 - Primary inspiration used: Rachel Chen (structure and breathing room), Bao To (live demos)
 - Why this is better: Clearer hierarchy, more space, and the work carries the page.
@@ -564,23 +564,23 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 11.1 — All six case studies on the shared system
+### Milestone 11.1 - All six case studies on the shared system
 - What changed: Title back on top of every hero with a specific one-line title. Contexto, Sand, Partake, Baro, and ASUS moved onto `case-b.css`: one 680px column, five text sizes, two weights, cards turned into plain text and lists. Copy unchanged.
 - Risk: Low (backups in `~/git/portfolio-design-versions/backups/*-before-audit-pass.html`)
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 11.2 — One spacing scale + challenge rows
+### Milestone 11.2 - One spacing scale + challenge rows
 - What changed: `case-b.css` spacing tokens (16 / 32 / 64 / 128px; 32px frame padding; 16 / 24 / 48 / 96 / 16 on phone). Every media block now sits in the 680px column; only the hero runs wider (after May Wu's QoderWake study). Contexto Challenges and Baro Hard problems are now rows: question + status, then "The problem" | "Where I landed" side by side.
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 11.3 — Prototype-first hero
+### Milestone 11.3 - Prototype-first hero
 - What changed: on all six case studies the live prototype/work leads the page again, then the label, specific title, lede, and meta.
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 12.0 — Centered sidebar, "Currently" removed
+### Milestone 12.0 - Centered sidebar, "Currently" removed
 - What changed: Removed the "Currently" list from the sidebar. The name, role line, nav and social icons stay left-aligned and sit in the vertical middle of the sidebar on desktop, with an even 48px gap between groups (32px on phone). Nav links have 14px between them; social icons have 20px.
 - Primary inspiration used: Sophia's direction
 - Why this is better: The sidebar has fewer elements and reads as one calm, balanced column.
@@ -589,7 +589,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 12.1 — New tagline + proof from the resume
+### Milestone 12.1 - New tagline + proof from the resume
 - What changed: Sidebar tagline is now "a product builder who decides what AI should do, and what stays human." (from the resume summary). Homepage meta descriptions match. Added proof from the resume: Notability (2 concepts later appeared in the app; status meta + outcome), Partake (concepts went live on Instagram), Circuit on Play (1,000+ users).
 - Primary inspiration used: Sophia's product resume (Drive)
 - Why this is better: One positioning across resume and site; adds the outcomes the audit graded C+.
@@ -597,7 +597,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 22.0 — Case-study storytelling pass (overnight, Nov 19)
+### Milestone 22.0 - Case-study storytelling pass (overnight, Nov 19)
 - What changed: Every ending now follows May Wu's QoderWake model: the existing reflection, then "What I learned" (three short headed lessons), then an honest "What I got wrong first" / "What was harder than expected" drawn only from missteps already documented on each page (Notability's day streak, Sand's readiness score, Partake's polished early ideas, Contexto's v2.1/v2.2, Baro's static Figma frames). ASUS gets "What I'm learning by leading it." Contexto's "Wrap-up & key takeaways" became "What building it myself taught me." Hero ledes for Contexto, Sand, Baro and Partake were rewritten as tension → turn (Notability's pattern).
 - Primary inspiration used: May Wu (lessons + honest course corrections), Bao (concrete), Rachel (short)
 - Anti-slop decision: No new facts, quotes or metrics; every lesson cites something already on the page.
@@ -605,14 +605,14 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done · Needs Sophia's voice check (lesson wording is mine)
 - Review: [ ]
 
-### Milestone 23.0 — Case-study structure: less "text floating on white"
+### Milestone 23.0 - Case-study structure: less "text floating on white"
 - What changed: On desktop every section after the hero is a two-column block: numbered section marker + label (sticky) on the left, content on the right, hairline between sections. Quotes become soft tinted panels; reframes ("old question → new question") become a white card; "What I learned" is a tinted panel with large mono numbers; "What I got wrong first" is a white aside with a warm edge. Sub-groups get a dashed rule. Phone stays one column.
 - Primary inspiration used: Sophia ("better separation"), her About page layout
 - Risk: Low (block 23.0 at end of case-b.css; backup case-b-before-structure.css)
 - Status: ✅ Done
 - Review: [ ]
 
-### Milestone 24.0 — Writing centered + performance pass (Nov 20)
+### Milestone 24.0 - Writing centered + performance pass (Nov 20)
 - What changed:
   - Writing list and essays are centered in the page area like the case studies (`.wr` gets auto margins).
   - `hero-field.js` skips the old forest hero when it isn't rendered (hidden by `direction-a.css` on every page). Saves a 294KB download and the pixel processing on Work, About, Play and Writing. Page weight on those pages dropped ~300KB each. (Correction after deploy: blocking JS on the live site is still ~200–230ms on a cold load; the 0–14ms figure came from local file:// testing and was wrong.)
@@ -625,7 +625,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ✅ Done · verified live Nov 20: Baro no scroll shifts, cache headers active, no JS errors
 - Review: [ ]
 
-### Milestone 25.0 — Hover aura on the homepage (Dec 15, branch home-aura)
+### Milestone 25.0 - Hover aura on the homepage (Dec 15, branch home-aura)
 - What changed:
   - Hovering a work card washes the page behind it in that card's own photo field (the baked field image, blurred 90px, about 40% strength, strongest near the card). Two layers crossfade so moving from card to card never flashes back to plain paper. Leaving fades it out.
   - Code lives in `fields.js` (the aura block) and `direction-a.css` (16.0). To let it show, the page background now sits on `html` instead of `body` on pages with `.sb-main` (same color, nothing else moves).
@@ -636,7 +636,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ❌ Removed Dec 15. Sophia said it looked muddy. Code taken out of fields.js and direction-a.css.
 - Review: [x]
 
-### Milestone 26.0 — Dig easter egg: the ant farm you can dig through (Dec 15, branch home-aura)
+### Milestone 26.0 - Dig easter egg: the ant farm you can dig through (Dec 15, branch home-aura)
 - What changed:
   - A small shovel stands in the footer grass (right side). Hover says "dig?". Click it and a full-screen ant farm slides up from her soil photo.
   - Click and drag to dig (works with a finger too). Tunnels have the same stippled edge as the footer. Nine ants walk the ground line and wander into whatever tunnels you dig.
@@ -650,7 +650,7 @@ Branch: `design/direction-a`. All styling lives in `direction-a.css` (remove its
 - Status: ❌ Removed Dec 15. Sophia hated it (blurry dirt, buggy ants). Replaced by the storybook "world" direction, first draft `_world-sand.html`.
 - Review: [ ] Sophia to play it, send 5 photos (assets/dig/) + 8 lines + the "found everything" line
 
-### Milestone 27.0 — Ant farm tile on Play (Dec 15, branch home-aura)
+### Milestone 27.0 - Ant farm tile on Play (Dec 15, branch home-aura)
 - What changed:
   - Her painted glass terrarium (`assets/terrarium/tunnels.webp`) is a Play tile, "Ant farm".
   - 10 soft side-view ants, painted to match (muted brown, slightly see-through, no outlines), walk the tunnel floors and tilt with the slope.

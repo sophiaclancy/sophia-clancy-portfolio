@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { PALETTE } from "./scene-data.js";
 
-// Environment — quiet digital field: distant nodes, tiny fragments, faint long lines.
+// Environment - quiet digital field: distant nodes, tiny fragments, faint long lines.
 // Deliberately sparse; the centre stays the focus.
 
 function mulberry(seed) {

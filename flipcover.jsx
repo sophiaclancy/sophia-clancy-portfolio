@@ -1,4 +1,4 @@
-// flipcover.jsx — Notability project cover: animated wordmark, UI peek on hover
+// flipcover.jsx - Notability project cover: animated wordmark, UI peek on hover
 
 function FlipCover() {
   const { useState, useEffect } = React;
@@ -23,7 +23,7 @@ function FlipCover() {
 
   return (
     <div className="flip-cover">
-      {/* default — animated Notability wordmark */}
+      {/* default - animated Notability wordmark */}
       <div className="cover-front">
         <div className="e-bg">
           <div className="e-squig orbit-squig e-s1" style={{ "--d": "6.5s" }}>
@@ -54,7 +54,7 @@ function FlipCover() {
         </div>
       </div>
 
-      {/* hover — UI peek with AI tutor typing */}
+      {/* hover - UI peek with AI tutor typing */}
       <div className="cover-ui">
         <div className="a-bg"></div>
         <div className="a-note">

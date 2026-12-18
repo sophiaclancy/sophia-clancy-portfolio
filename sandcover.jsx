@@ -1,4 +1,4 @@
-// sandcover.jsx — Sand project cover: an ambient AR rhythm HUD floating over a dusk workspace
+// sandcover.jsx - Sand project cover: an ambient AR rhythm HUD floating over a dusk workspace
 
 function SandCover() {
   const { useState, useEffect } = React;

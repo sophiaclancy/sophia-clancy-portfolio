@@ -1,4 +1,4 @@
-// figs-nb-research.jsx — Notability research & strategy figures
+// figs-nb-research.jsx - Notability research & strategy figures
 (function () {
   const { useState, useRef } = React;
   const d = (s) => ({ "--d": s + "s" });

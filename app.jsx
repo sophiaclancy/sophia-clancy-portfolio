@@ -1,4 +1,4 @@
-// app.jsx — Sophia portfolio
+// app.jsx - Sophia portfolio
 
 const { useState, useEffect, useRef } = React;
 
@@ -53,7 +53,7 @@ function Hero({ colored, font }) {
     <section className="hero">
       <div className="hero-copy">
         <h1 className={"hero-head is-" + font}>
-          Hi, I&rsquo;m Sophia &mdash; a product designer exploring <span className={"role role-designer" + on}>human behavior</span> and building <span className={"role role-developer" + on}>thoughtful products</span> around it.
+          Hi, I&rsquo;m Sophia - a product designer exploring <span className={"role role-designer" + on}>human behavior</span> and building <span className={"role role-developer" + on}>thoughtful products</span> around it.
         </h1>
         <p className="hero-current">
           Currently designing at <a href="https://www.behance.net/berkeleyinnovation" target="_blank" rel="noopener">Berkeley Innovation</a>

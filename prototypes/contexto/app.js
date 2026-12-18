@@ -1,4 +1,4 @@
-/* Contexto v4 — ambient, Grammarly-style.
+/* Contexto v4 - ambient, Grammarly-style.
    No panel to open. As you write or reach an upload field, Contexto notices references to files
    ("my final project from CS 61A", "the supply and demand graphs from ECON 1") and quietly underlines them.
    Click the underline (or press Tab) → one card → one button. Works anywhere you write or upload.

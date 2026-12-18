@@ -1,4 +1,4 @@
-// casestudy-convert.jsx — converts legacy data.jsx projects into the CASE15 section format
+// casestudy-convert.jsx - converts legacy data.jsx projects into the CASE15 section format
 (function () {
   window.CASE15 = window.CASE15 || {};
   const map = (b) => {

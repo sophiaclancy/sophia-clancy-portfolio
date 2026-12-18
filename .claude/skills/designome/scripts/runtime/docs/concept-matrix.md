@@ -42,7 +42,7 @@ Concepts connect specialists that must reach one coherent result. The 33 concept
 - reversibility, feedback proportionality, motion, visual stability, and media resilience;
 - content voice, trust/privacy/transparency, ethical interaction, and design-to-code governance.
 
-Every concept declares reciprocal axis references, inspection targets, screenshot limits, stress tests, and output targets. Concepts prevent local specialist output from becoming contradictory—for example, a color specialist cannot define a positive/negative KPI meaning that the data specialist or trust specialist cannot justify.
+Every concept declares reciprocal axis references, inspection targets, screenshot limits, stress tests, and output targets. Concepts prevent local specialist output from becoming contradictory-for example, a color specialist cannot define a positive/negative KPI meaning that the data specialist or trust specialist cannot justify.
 
 ## Twenty routable UI domains
 

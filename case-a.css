@@ -1,4 +1,4 @@
-/* case-a.css — Bao-method case study shell (rail + TOC, eyebrow → H2 → 40px → component). Tokens = direction-a paper/ink. */
+/* case-a.css - Bao-method case study shell (rail + TOC, eyebrow → H2 → 40px → component). Tokens = direction-a paper/ink. */
 :root{
   --paper:#ffffff; --ink:#2a2520; --i80:rgba(42,37,32,.8); --i70:rgba(42,37,32,.7); --i60:rgba(42,37,32,.6); --i50:rgba(42,37,32,.5);
   --i45:rgba(42,37,32,.45); --i30:rgba(42,37,32,.3); --i20:rgba(42,37,32,.2); --i15:rgba(42,37,32,.15); --i10:rgba(42,37,32,.1); --i08:rgba(42,37,32,.08); --i05:rgba(42,37,32,.05); --i03:rgba(42,37,32,.03);
@@ -267,7 +267,7 @@ footer p{font-size:14px;color:var(--i60);margin:0}
 .loop .stage>div:last-child{max-width:760px;margin-left:auto;margin-right:auto}
 
 /* =====================================================================
-   Notability visual layer — palette + boxes from the product (Learn tiles, progress badges, FigJam stickies)
+   Notability visual layer - palette + boxes from the product (Learn tiles, progress badges, FigJam stickies)
    ===================================================================== */
 :root{--nb:#4278ff;--nb-soft:#ecf2ff;--nb-ink:#171a20;--nb-ink2:#444f60;--nb-mango:#ffa629;--nb-berry:#ff7998;--nb-mint:#2fb77e;--nb-lav:#8b7cf6;--nb-cream:#fff6ea}
 .nb-ico{width:28px;height:28px;color:var(--nb)}
@@ -511,7 +511,7 @@ h1,h2,h3,.statement,.question p{color:#2a2520}
 .gate-ask:hover{color:#2a2520}
 @media (max-width:800px){.m-h1{font-size:40px}.m-meta{grid-template-columns:1fr 1fr}.m-list li{grid-template-columns:36px 1fr}.m-list li span{grid-column:2}.m-time{grid-template-columns:1fr;gap:4px}.m-time::before{left:5px;right:auto;top:0;bottom:0;width:1px;height:auto}.m-time li{padding:0 0 18px 28px}.m-stats{grid-template-columns:1fr;gap:28px}}
 .m-body{margin:-12px 0 28px;max-width:640px;font-size:16.5px;line-height:1.6;color:rgba(42,37,32,.66)}
-/* minimal layout — shared Notability additions */
+/* minimal layout - shared Notability additions */
 .m-soon.m-done i{background:#4278ff;box-shadow:0 0 0 4px rgba(66,120,255,.16);animation:none}
 .m-cover.nb-cover-live{aspect-ratio:auto;display:block;padding:4% 7%;position:relative;
   background:#f4f4f2}

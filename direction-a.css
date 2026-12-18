@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Figtree:wght@400;500;600;700&display=swap");
-/* direction-a.css — Direction A (Bao-led). See DESIGN.md.
+/* direction-a.css - Direction A (Bao-led). See DESIGN.md.
    Loaded last on index / About / Play. Delete the <link> to revert everything. */
 
 /* ---------- 1.1 Foundation: Bao paper + ink, Airla grotesk, Brandon mono ---------- */
@@ -239,7 +239,7 @@ html body .sb-main .card-plate.sc-p7 .card-art{inset:0!important;border-radius:i
 html body .sb-main .cx-cover img.cx-win{left:17%!important;top:11%!important;bottom:auto!important;right:auto!important;width:77%!important;height:auto!important}
 html body .sb-main .cx-cover img.cx-spot{left:6%!important;top:auto!important;bottom:10%!important;right:auto!important;width:44%!important;height:auto!important}
 
-/* 5.2 ASUS: Apple-style — soft pastel field, fine grain, one glass lens holding the lockup */
+/* 5.2 ASUS: Apple-style - soft pastel field, fine grain, one glass lens holding the lockup */
 html body .sb-main .card-plate.sc-asus{background:
   radial-gradient(70% 60% at 12% 100%,rgba(236,206,214,.85),transparent 70%),
   radial-gradient(70% 70% at 100% 100%,rgba(200,206,240,.95),transparent 70%),
@@ -260,7 +260,7 @@ html body .sb-main .ax-lens img{position:relative;width:70%;height:auto;filter:b
 .ax-lens::before{inset:2% 10% auto;height:36%;background:linear-gradient(rgba(255,255,255,.4),transparent);filter:blur(2px)}
 html body .sb-main .ax-lens img{width:74%;filter:brightness(0) invert(1) drop-shadow(0 .2cqw .5cqw rgba(80,70,130,.45)) drop-shadow(0 0 2cqw rgba(120,110,170,.25))}
 
-/* 5.3 Notability: one screen on the sky (no inner pale box) — Bao's Scraps card */
+/* 5.3 Notability: one screen on the sky (no inner pale box) - Bao's Scraps card */
 html body .sb-main .card-plate.sc-p1{background:
   radial-gradient(38% 14% at 18% 14%,rgba(255,255,255,.8),transparent 70%),
   radial-gradient(55% 12% at 70% 8%,rgba(255,255,255,.6),transparent 70%),
@@ -290,7 +290,7 @@ html body .sb-main .card-plate.sc-asus{background:
   radial-gradient(60% 55% at 100% 0%,rgba(92,130,176,.8),transparent 70%),
   radial-gradient(60% 55% at 0% 100%,rgba(46,104,96,.9),transparent 70%),
   linear-gradient(150deg,#5E9A8E 0%,#4C7894 50%,#38557F 100%)!important}
-/* 5.2e ASUS: green + blue, but luminous — satin sheen, soft light behind the lens, glassier lens */
+/* 5.2e ASUS: green + blue, but luminous - satin sheen, soft light behind the lens, glassier lens */
 html body .sb-main .card-plate.sc-asus{background:
   radial-gradient(55% 45% at 18% 8%,rgba(236,250,244,.95),transparent 70%),
   radial-gradient(70% 60% at 0% 30%,rgba(120,190,164,.9),transparent 70%),

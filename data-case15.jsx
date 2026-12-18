@@ -1,4 +1,4 @@
-// data-case15.jsx — case studies restructured into the v15 format (copy kept verbatim from data.jsx)
+// data-case15.jsx - case studies restructured into the v15 format (copy kept verbatim from data.jsx)
 window.CASE15 = window.CASE15 || {};
 window.CASE15.p1 = {
   tags: ["Notability \u00d7 Berkeley Innovation", "Product Design 2025"],

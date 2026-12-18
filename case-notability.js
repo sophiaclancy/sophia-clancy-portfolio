@@ -1,4 +1,4 @@
-/* case-notability.js — TOC scroll-spy, lazy live demos, core-loop strip, tabs, AI↔list demo, reveal. */
+/* case-notability.js - TOC scroll-spy, lazy live demos, core-loop strip, tabs, AI↔list demo, reveal. */
 (function () {
   "use strict";
   // home link works from file:// too

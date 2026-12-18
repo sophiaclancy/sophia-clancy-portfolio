@@ -1,4 +1,4 @@
-# DESIGN.md — sophiaclancy.com
+# DESIGN.md - sophiaclancy.com
 
 Plain-language rules for the redesign. Every rule comes from something visible on Bao's site (baothiento.com/work) unless marked otherwise.
 Styling lives in `direction-a.css` (loaded last on index / About / Play). Remove that one `<link>` to go back to the old look.
@@ -41,7 +41,7 @@ Projects sit in a grid where each row's titles share one line. 24px between colu
 ## Don't
 - Don't put a logo on a blurry gradient as a project image.
 - Don't rotate or animate status text (no carousels, counters, typewriters).
-- Don't bold or highlight words in your bio — color only, regular weight, max two or three words.
+- Don't bold or highlight words in your bio - color only, regular weight, max two or three words.
 - Don't use big glassy pill buttons for navigation or filters.
 - Don't mix in a serif or a third font.
 - Don't strip everything flat: the frame glow, bezel, chips and hover label are what give it life.

@@ -70,7 +70,7 @@ confidence: {course: 0.92, term: 0.99, type: 0.88}
 ---
 Related: [[ECON1_Lecture07_Supply_Demand]] (opened together 3×) · [[ECON 1]] · [[Fall 2023]]
 
-> Excerpt: "Week 3 — elasticity, price ceilings…"
+> Excerpt: "Week 3 - elasticity, price ceilings…"
 ```
 
 **Why this is a great call:**

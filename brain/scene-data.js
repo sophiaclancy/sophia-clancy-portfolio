@@ -1,4 +1,4 @@
-// Scene data — kept separate from rendering logic.
+// Scene data - kept separate from rendering logic.
 // Extension point: add nodes here (later: real embedding positions, sub-nodes, content refs).
 
 export const PALETTE = {

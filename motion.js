@@ -1,4 +1,4 @@
-// motion.js — scroll-reveal layer for the portfolio motion system.
+// motion.js - scroll-reveal layer for the portfolio motion system.
 // Tags content blocks with [data-reveal] and flips them to .is-in via IntersectionObserver.
 // No scroll listeners, no per-frame work, transform + opacity only.
 (function () {

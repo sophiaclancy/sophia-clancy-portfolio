@@ -1,4 +1,4 @@
-/* Sand AR animation — composition */
+/* Sand AR animation - composition */
 const {useComposition, Easing, animate, interpolate} = window;
 const MOTION = {
   enter: (start, len = .45) => animate({from: 0, to: 1, start, end: start + len, ease: Easing.easeOutCubic}),

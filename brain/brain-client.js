@@ -1,4 +1,4 @@
-// Client for /api/brain — the single seam between Clanc-E and the 3D world.
+// Client for /api/brain - the single seam between Clanc-E and the 3D world.
 // No UI here. The scene layer will later do:
 //   const res = await askBrain(messages);
 //   scene.travel(res.destination, res.path);

@@ -1,4 +1,4 @@
-// about-v2.jsx — About page, rendered inside the sidebar shell from app-v13.
+// about-v2.jsx - About page, rendered inside the sidebar shell from app-v13.
 // Written in Sophia's own voice (casual, short, plain). Facts are only what she's told us.
 (function () {
   const COMMUNITIES = [

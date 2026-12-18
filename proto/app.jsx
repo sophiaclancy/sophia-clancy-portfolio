@@ -1,4 +1,4 @@
-// app.jsx — router, state, create animation, scaling.
+// app.jsx - router, state, create animation, scaling.
 
 function App() {
   const initial = (() => {

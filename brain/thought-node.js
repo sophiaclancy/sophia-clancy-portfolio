@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { PALETTE, BRAIN_CENTER } from "./scene-data.js";
 
-// ThoughtNode — small geometric marker + one faint connection back toward the brain.
+// ThoughtNode - small geometric marker + one faint connection back toward the brain.
 // The label lives in the DOM overlay (crisper type, bigger tap target); this module
 // exposes the marker world position so the overlay can project it each frame.
 

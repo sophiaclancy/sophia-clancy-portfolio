@@ -1,5 +1,5 @@
 var HOMEW = location.protocol === "file:" ? "index.html#work" : "./#work";
-// casestudy-v15.jsx — full-page case study: sticky dot TOC, descriptive headings, framed visuals
+// casestudy-v15.jsx - full-page case study: sticky dot TOC, descriptive headings, framed visuals
 (function () {
   const { useState, useEffect, useRef, useCallback } = React;
 
@@ -166,7 +166,7 @@ var HOMEW = location.protocol === "file:" ? "index.html#work" : "./#work";
                 {d.tags.map((t) => <li key={t}>{t}</li>)}
                 {d.status ? <li className="is-status"><i aria-hidden="true"></i>{d.status}</li> : null}
               </ul>
-              <h1 className="c16-title"><span className="c16-star" aria-hidden="true">*</span>{p.title}<span className="c16-dash"> &mdash; </span>{p.headline}</h1>
+              <h1 className="c16-title"><span className="c16-star" aria-hidden="true">*</span>{p.title}<span className="c16-dash"> - </span>{p.headline}</h1>
               {p.summary ? <p className="c16-lead">{p.summary}</p> : null}
               <dl className="c16-meta">
                 {meta.map((m) => <div key={m.k}><dt>{m.k}</dt>{m.v.map((v, i) => <dd key={i}>{v}</dd>)}</div>)}

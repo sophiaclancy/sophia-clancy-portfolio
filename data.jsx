@@ -1,4 +1,4 @@
-// data.jsx — project + experience content (placeholder)
+// data.jsx - project + experience content (placeholder)
 
 const PROJECTS = [
   {

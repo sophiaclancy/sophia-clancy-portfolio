@@ -46,15 +46,15 @@ This is called **learning to rank**. Nobody hand-sorts files; they rank candidat
 | Feature | Meaning | Résumé example |
 |---|---|---|
 | `type_match` | Is it the kind of file asked for? | type = résumé ✓ |
-| `anchor_match` | Same course/term/company? | — |
+| `anchor_match` | Same course/term/company? | - |
 | `role_match` | Cosine(job description, résumé text) | PM posting ↔ PM résumé 0.82 vs. design résumé 0.41 |
 | `is_version_head` | Newest in its lineage? | current ✓, "final_v3 (2)" ✗ |
 | `tailored_penalty` | Tailored for a *different* company? | "…_Notion" on a Figma posting ↓ |
 | `past_success` | Sent to similar roles before? | sent to Linear, Ramp (PM) ↑ |
-| `recency` | Days since edit/open, scaled by the anchor's term | — |
-| `co_access` | Opened with other files from this moment | — |
-| `user_feedback` | Past accepts / "Not this" for this pairing | — |
-| `lexical_score`, `semantic_score` | From candidate generation | — |
+| `recency` | Days since edit/open, scaled by the anchor's term | - |
+| `co_access` | Opened with other files from this moment | - |
+| `user_feedback` | Past accepts / "Not this" for this pairing | - |
+| `lexical_score`, `semantic_score` | From candidate generation | - |
 
 ### 2.4 Rank (start simple, then learn)
 - **v1, hand-weighted:** `score = Σ wᵢ·featureᵢ`, weights set by you and tuned on the golden set (CONTEXTO-ENGINE §6). Fully explainable: the top 2–3 weighted features *are* the "Why this?" chips.
@@ -65,8 +65,8 @@ This is called **learning to rank**. Nobody hand-sorts files; they rank candidat
 | Top score probability | Margin to #2 | Surface |
 |---|---|---|
 | ≥ 0.80 | ≥ 0.15 | One suggestion (preselect / underline) |
-| 0.50–0.80, or small margin | — | Two options, none preselected |
-| < 0.50 | — | Nothing (still findable via search) |
+| 0.50–0.80, or small margin | - | Two options, none preselected |
+| < 0.50 | - | Nothing (still findable via search) |
 
 ### 2.6 The résumé problem specifically (your #1 pain point)
 1. **Group résumés into lineages** (text similarity + filename stem): "PM line," "Design line," each with a **head** (newest).

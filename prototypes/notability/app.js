@@ -1,4 +1,4 @@
-/* Study Session + Profile Personalization — clickable rebuild of the team's Figma (Final Hi-fi › Combined).
+/* Study Session + Profile Personalization - clickable rebuild of the team's Figma (Final Hi-fi › Combined).
    Flows: Onboarding survey → Learn profile → Entry → Selecting Content → Goals → Timer → In Progress → Ending.
    Motion matches the team's flow videos (dissolve + lift, progress fills, check pops, confetti) and only plays on change. */
 (function () {

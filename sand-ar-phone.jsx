@@ -1,4 +1,4 @@
-/* Sand AR animation — phone mock */
+/* Sand AR animation - phone mock */
 const FLOW_PATH = 'M12 96 C 52 92, 66 40, 104 34 S 150 62, 186 66 S 244 88, 300 100';
 
 function PhoneScreen({fill = 1, draw = 1, focus = 'mode'}) {

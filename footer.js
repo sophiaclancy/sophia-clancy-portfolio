@@ -234,7 +234,7 @@
     if (f.dataset.on) return; f.dataset.on = "1";
     f.classList.add("sf-farm");
     f.querySelector(".sf-quote").textContent = q[0];
-    f.querySelector(".sf-by").textContent = "— " + q[1];
+    f.querySelector(".sf-by").textContent = "- " + q[1];
     var old = f.querySelector(".sf-dots"); if (old) old.remove();
     f.insertAdjacentHTML("afterbegin", '<canvas class="sf-soil" aria-hidden="true"></canvas><svg class="sf-life" aria-hidden="true"></svg>');
     var links = document.createElement("div"); links.className = "sf-links"; f.querySelectorAll(".sf-col").forEach(function (n) { links.appendChild(n); }); f.appendChild(links); var top = f.querySelector(".sf-top"); if (top) { var tr = document.createElement("div"); tr.className = "sf-toprow"; tr.appendChild(top); links.appendChild(tr); }

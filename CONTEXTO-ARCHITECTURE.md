@@ -136,7 +136,7 @@ protocol CardWriter   { func write(_ id: FileID) }                           // 
 | Type + course classification | Foundation Models | `claude-haiku-5-5` (Batches for backlog) | first-page excerpt (~2k chars), never sensitive | JSON matching a tag schema |
 | Display title | Foundation Models | `claude-haiku-5-5` | excerpt | short string |
 | Reference extraction (mentions) | Foundation Models | (on-device only by default) | one sentence | `{artifact, anchor, intent}` |
-| Agent mode (later, D-020) | — | `claude-opus-5-5` with local read-only tools | cards and excerpts from tool calls | answers and staged files |
+| Agent mode (later, D-020) | - | `claude-opus-5-5` with local read-only tools | cards and excerpts from tool calls | answers and staged files |
 
 All prompts return **structured output** validated against a schema. Invalid or low-confidence output → no tag (P3).
 

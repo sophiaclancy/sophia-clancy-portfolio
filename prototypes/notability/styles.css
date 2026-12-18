@@ -270,7 +270,7 @@ kbd{font:600 11px -apple-system,sans-serif;padding:1px 6px;border-radius:5px;bac
 .flash .gnote{animation:fadeUp .35s ease-out both}
 
 /* =====================================================================
-   Onboarding survey (Figma: Profile Personalization › Onboarding survey) — improved
+   Onboarding survey (Figma: Profile Personalization › Onboarding survey) - improved
    ===================================================================== */
 .tp{position:absolute;top:0;left:1026px;width:340px;height:1024px;background:#fff;border-left:1px solid var(--fg4);z-index:5}
 .tp .h{position:absolute;left:16px;top:104px;display:flex;align-items:center;gap:14px;font:700 22px var(--ui);color:#000}
@@ -351,7 +351,7 @@ kbd{font:600 11px -apple-system,sans-serif;padding:1px 6px;border-radius:5px;bac
 .lsteps .ok i::after{content:"";width:7px;height:3.5px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
 
 /* =====================================================================
-   Learn Profile (Figma: Profile Personalization › Learn profile) — improved
+   Learn Profile (Figma: Profile Personalization › Learn profile) - improved
    ===================================================================== */
 .prof{position:absolute;left:282px;top:105px;width:822px;height:812px;background:#fff;border-radius:16px;z-index:31;overflow:hidden;box-shadow:0 24px 60px -24px rgba(23,26,32,.35)}
 .prof .body{position:absolute;inset:0;overflow:auto;padding:40px 48px 44px}

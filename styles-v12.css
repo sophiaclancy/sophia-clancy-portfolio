@@ -1,5 +1,5 @@
 .v12{--lime-hi:#2c9169;--accent:#2c9169}
-/* styles-v12.css — 12-column restructure (layout only) */
+/* styles-v12.css - 12-column restructure (layout only) */
 html{overflow-x:clip}
 body{background:#fdfdfc;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1' intercept='-0.32'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .clancy-ai{margin-left:4px;font-size:8px;font-weight:500;letter-spacing:.08em;vertical-align:super;opacity:.75}
 @media (max-width:720px){.clancy-chip{top:8px}.v12-nav{padding-right:118px}}
 
-/* 2. HERO — columns 1–7 */
+/* 2. HERO - columns 1–7 */
 .v12-hero{position:relative;padding-top:96px;padding-bottom:48px;min-height:0;display:block}
 .hero-roles{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:16px;line-height:1.3;color:color-mix(in srgb,var(--ink) 65%,transparent)}
 .hero-orbs{position:absolute;top:0;left:0;right:0;height:0;pointer-events:none;z-index:0;overflow:visible}
@@ -147,7 +147,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .xp-org{align-self:start;font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ink);line-height:1.25;min-height:2.5em}
 .xp-role{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:16px;color:var(--ink-soft);line-height:1.3}
 
-/* 6. FOOTER — full bleed */
+/* 6. FOOTER - full bleed */
 .v12-foot{margin-top:160px;width:100%;border-top:1px solid var(--line);padding:26px 0 34px;font-family:var(--accent-font);text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--ink-soft)}
 .foot-inner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:48px}
 .foot-sign{margin:0;font-size:inherit;line-height:1.4}
@@ -272,7 +272,7 @@ html.cc-on-foot .cc{color:#fcfcfb}
   .wcard,.wcard:hover,.wcard:focus-visible{transform:none;transition:none;box-shadow:none}
 }
 
-/* whole-card lift — must sit after the reveal rules so it wins the transform */
+/* whole-card lift - must sit after the reveal rules so it wins the transform */
 .wcard[data-reveal].is-in{transition:opacity var(--t-reveal) var(--ease),transform 620ms var(--ease);transition-delay:var(--reveal-delay,0ms);will-change:transform}
 .wcard:hover,.wcard:focus-visible,.wcard[data-reveal].is-in:hover,.wcard[data-reveal].is-in:focus-visible{transform:translate3d(0,-14px,0) scale(1.022);transition-delay:90ms;z-index:3}
 .wcard:active,.wcard[data-reveal].is-in:active{transform:translate3d(0,-8px,0) scale(1.008);transition-duration:160ms;transition-delay:0ms}

@@ -1,5 +1,5 @@
-// Mock AI layer. Behaves exactly like POST /api/brain — same fields, same ids,
-// same async latency — so the UI never learns it is talking to a stub.
+// Mock AI layer. Behaves exactly like POST /api/brain - same fields, same ids,
+// same async latency - so the UI never learns it is talking to a stub.
 //
 // SWAP POINT: in main.js replace
 //   import { askBrain } from "./mock-brain.js";
@@ -12,7 +12,7 @@ const INTENTS = [
     match: /cognitive science|psychology|behaviou?r|how do you think|mental model/i,
     res: {
       answer:
-        "Cognitive science is the lens, not a section of the work. I start from how people actually behave under load — what they notice, what they skip, what they'll never read — and design for that version of the person rather than the ideal one.\n\nIt shows up most in Notability, where research said students wanted AI to support their thinking, not replace it.",
+        "Cognitive science is the lens, not a section of the work. I start from how people actually behave under load - what they notice, what they skip, what they'll never read - and design for that version of the person rather than the ideal one.\n\nIt shows up most in Notability, where research said students wanted AI to support their thinking, not replace it.",
       relatedNodes: ["psychology", "cognitive-science", "human-behavior", "mental-models"],
       relatedProjects: ["notability", "partiful"],
       path: ["people", "psychology", "mental-models"],
@@ -24,7 +24,7 @@ const INTENTS = [
     match: /notification|attention|distract|focus|interrupt/i,
     res: {
       answer:
-        "Attention is the resource I'm most careful with. An interruption is never free — it costs the thing the person was already holding in their head, and most products price that at zero.\n\nSo I'd rather earn a return than demand one.",
+        "Attention is the resource I'm most careful with. An interruption is never free - it costs the thing the person was already holding in their head, and most products price that at zero.\n\nSo I'd rather earn a return than demand one.",
       relatedNodes: ["attention", "psychology", "human-behavior"],
       relatedProjects: ["notability", "partiful"],
       path: ["people", "psychology", "attention"],
@@ -36,7 +36,7 @@ const INTENTS = [
     match: /motivat|streak|gamif|badge|progress|accountab/i,
     res: {
       answer:
-        "Students in the Notability research wanted accountability but disliked streaks, points and badges. The reward wasn't the problem — the performance was.\n\nThe principle I kept: progress should feel meaningful, not performative.",
+        "Students in the Notability research wanted accountability but disliked streaks, points and badges. The reward wasn't the problem - the performance was.\n\nThe principle I kept: progress should feel meaningful, not performative.",
       relatedNodes: ["motivation", "learning", "psychology"],
       relatedProjects: ["notability"],
       path: ["people", "motivation", "learning"],
@@ -48,7 +48,7 @@ const INTENTS = [
     match: /notability|learning|student|study/i,
     res: {
       answer:
-        "Notability was personalized AI learning. The finding that reframed it: students wanted AI to support thinking rather than do it for them — help me get unstuck, don't hand me the answer.\n\nThat made restraint the design problem, not capability.",
+        "Notability was personalized AI learning. The finding that reframed it: students wanted AI to support thinking rather than do it for them - help me get unstuck, don't hand me the answer.\n\nThat made restraint the design problem, not capability.",
       relatedNodes: ["learning", "ai", "motivation", "accessibility"],
       relatedProjects: ["notability"],
       path: ["people", "learning", "ai"],
@@ -72,7 +72,7 @@ const INTENTS = [
     match: /technolog|engineer|frontend|code|react|firebase|technical|stack/i,
     res: {
       answer:
-        "I came into product through frontend — React Native, Expo, Firebase — so I design in things that can actually be built, and I can build the thing I'm arguing for.\n\nCircuit is the clearest example: algorithms, a real database, and a human problem underneath.",
+        "I came into product through frontend - React Native, Expo, Firebase - so I design in things that can actually be built, and I can build the thing I'm arguing for.\n\nCircuit is the clearest example: algorithms, a real database, and a human problem underneath.",
       relatedNodes: ["frontend", "technology", "algorithms", "data"],
       relatedProjects: ["circuit", "sand"],
       path: ["technology", "frontend", "algorithms"],
@@ -96,7 +96,7 @@ const INTENTS = [
     match: /creativ|paint|music|writ|art|dance|dancing|hobb|outside of design|outside design|fun|free time/i,
     res: {
       answer:
-        "Outside work: painting, music and concerts, dancing, biking, writing. They're not side-quests from design — they're where I practise noticing things.\n\nPainting in particular is the only one with no undo, which keeps me honest.",
+        "Outside work: painting, music and concerts, dancing, biking, writing. They're not side-quests from design - they're where I practise noticing things.\n\nPainting in particular is the only one with no undo, which keeps me honest.",
       relatedNodes: ["painting", "music", "writing", "dancing", "creativity"],
       relatedProjects: [],
       path: ["creativity", "painting", "music"],
@@ -108,7 +108,7 @@ const INTENTS = [
     match: /finder|information|organiz|retriev|architecture|macos/i,
     res: {
       answer:
-        "Finder was a human-centered redesign about information organization — where people expect things to be versus where the system decided to put them.\n\nMental models first, folders second.",
+        "Finder was a human-centered redesign about information organization - where people expect things to be versus where the system decided to put them.\n\nMental models first, folders second.",
       relatedNodes: ["information-architecture", "mental-models", "hci"],
       relatedProjects: ["finder"],
       path: ["technology", "mental-models", "information-architecture"],
@@ -120,7 +120,7 @@ const INTENTS = [
     match: /\bar\b|augmented|sand|spatial|emerging/i,
     res: {
       answer:
-        "Sand is my AR and emerging-interface experiment. Spatial work is useful precisely because none of the conventions are settled yet — you have to reason from perception instead of copying patterns.",
+        "Sand is my AR and emerging-interface experiment. Spatial work is useful precisely because none of the conventions are settled yet - you have to reason from perception instead of copying patterns.",
       relatedNodes: ["ar", "spatial-interaction", "hci"],
       relatedProjects: ["sand"],
       path: ["technology", "ar", "spatial-interaction"],
@@ -132,7 +132,7 @@ const INTENTS = [
     match: /circuit|dating|match|connection|algorithm/i,
     res: {
       answer:
-        "Circuit is matchmaking — frontend engineering, Firebase, and an algorithm trying to do something humans are bad at describing about themselves.\n\nThe design problem was mostly restraint about what to ask people.",
+        "Circuit is matchmaking - frontend engineering, Firebase, and an algorithm trying to do something humans are bad at describing about themselves.\n\nThe design problem was mostly restraint about what to ask people.",
       relatedNodes: ["algorithms", "human-connection", "frontend"],
       relatedProjects: ["circuit"],
       path: ["technology", "algorithms", "human-connection"],
@@ -156,7 +156,7 @@ const INTENTS = [
     match: /who are you|about (you|sophia)|background|resume|hire|role|looking for|berkeley|teach/i,
     res: {
       answer:
-        "Sophia's a technical product designer — Cognitive Science, Data Science and frontend, currently leading a design team at Berkeley Innovation and teaching through Figma DeCal.\n\nShe's after roles where the technical and the creative thinking aren't separate jobs.",
+        "Sophia's a technical product designer - Cognitive Science, Data Science and frontend, currently leading a design team at Berkeley Innovation and teaching through Figma DeCal.\n\nShe's after roles where the technical and the creative thinking aren't separate jobs.",
       relatedNodes: ["technology", "creativity", "people"],
       relatedProjects: ["notability", "asus"],
       path: ["people", "technology", "creativity"],
@@ -168,7 +168,7 @@ const INTENTS = [
 
 const FALLBACK = {
   answer:
-    "That one's outside the brain — I only know Sophia in here.\n\nAsk me about how she thinks, a project, or what she does when she isn't designing.",
+    "That one's outside the brain - I only know Sophia in here.\n\nAsk me about how she thinks, a project, or what she does when she isn't designing.",
   relatedNodes: ["people", "technology", "creativity"],
   relatedProjects: [],
   path: ["people"],

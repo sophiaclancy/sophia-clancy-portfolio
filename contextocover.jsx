@@ -1,6 +1,6 @@
-// contextocover.jsx — Contexto cover: a choreographed, Apple-grade context-aware
+// contextocover.jsx - Contexto cover: a choreographed, Apple-grade context-aware
 // Spotlight that types a query, surfaces location/calendar awareness, then
-// cascades the files you actually need — looping smoothly.
+// cascades the files you actually need - looping smoothly.
 
 function ContextoCover() {
   const { useState, useEffect } = React;
@@ -21,12 +21,12 @@ function ContextoCover() {
 
     (async () => {
       while (alive) {
-        // 1 — calm, empty field
+        // 1 - calm, empty field
         setPhase("idle");
         setQ("");
         await sleep(900);
 
-        // 2 — type the query with gentle human jitter
+        // 2 - type the query with gentle human jitter
         setPhase("typing");
         for (let i = 1; i <= full.length; i++) {
           if (!alive) return;
@@ -36,15 +36,15 @@ function ContextoCover() {
         }
         await sleep(360);
 
-        // 3 — context + results cascade in
+        // 3 - context + results cascade in
         setPhase("reveal");
         await sleep(1500);
 
-        // 4 — the top result lights up
+        // 4 - the top result lights up
         setPhase("focus");
         await sleep(3400);
 
-        // 5 — clear away and loop
+        // 5 - clear away and loop
         setPhase("out");
         await sleep(620);
         for (let i = full.length; i >= 0; i--) {
@@ -128,7 +128,7 @@ function ContextoCover() {
             <span className="cx-rowbg"></span>
             {FileIcon("PDF", "pdf")}
             <div className="cx-meta">
-              <div className="cx-name">Math 1A &mdash; Lecture Notes.pdf</div>
+              <div className="cx-name">Math 1A - Lecture Notes.pdf</div>
               <div className="cx-chips"><span className="cx-chip">Math 1A</span><span className="cx-chip">Midterm week</span></div>
             </div>
             <div className="cx-open"><span className="cx-ret">&#8629;</span> Open</div>
@@ -143,7 +143,7 @@ function ContextoCover() {
           <div className="cx-row" style={{ "--i": 2 }}>
             {FileIcon("DOC", "doc")}
             <div className="cx-meta">
-              <div className="cx-name">Anthro &mdash; Week 9 Reading</div>
+              <div className="cx-name">Anthro - Week 9 Reading</div>
               <div className="cx-chips"><span className="cx-chip blue">From bCourses</span></div>
             </div>
           </div>

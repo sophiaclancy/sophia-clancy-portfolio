@@ -1,4 +1,4 @@
-// app-v13.jsx — Sophia portfolio, sidebar layout
+// app-v13.jsx - Sophia portfolio, sidebar layout
 
 const WORK_LEFT = [
   { id: "asus", title: "ASUS ProArt", desc: "An AI agent that takes the busywork off creators and keeps the friction that builds their judgment.", tags: ["Product Strategy", "Human–AI Interaction"], href: "ASUS.html", tint: "var(--bg-card)" },
@@ -458,7 +458,7 @@ function AsusBar() {
         <span className="now-count">To be shipped December 2026</span>
         <span className="asus-arr" aria-hidden="true">&rarr;</span>
       </span>
-      <p className="now-msg asus-msg"><b>ASUS ProArt</b> &mdash; AI autonomy in creative workflows. Leading research on what creators are comfortable delegating to agents.</p>
+      <p className="now-msg asus-msg"><b>ASUS ProArt</b> - AI autonomy in creative workflows. Leading research on what creators are comfortable delegating to agents.</p>
     </a>
   );
 }

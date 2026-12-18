@@ -2,33 +2,33 @@
 // Copied omelette starter. Re-running copy_starter_component with this kind overwrites this file with the latest version (page content is unaffected).
 
 /* BEGIN USAGE */
-// animations-v3.jsx — continuous-composition animation engine.
+// animations-v3.jsx - continuous-composition animation engine.
 //
 // THE MODEL: the animation is ONE element tree rendered as a pure function
 // of one authored-time axis. Nothing mounts or unmounts at section
 // boundaries, so any element can move, morph, or persist across them by
 // ordinary interpolation. The scene list (OM_SCENES) is the user-control
-// view — names, order, playback durations — and the engine derives the cue
+// view - names, order, playback durations - and the engine derives the cue
 // table from it, so structure has exactly one source and cannot drift.
 //
 // API INDEX (every export is a window global):
 //   <CompositionStage width height scenes={window.OM_SCENES}
 //                     playback={window.OM_PLAYBACK} bg>
-//     <Piece />   — ONE component, the whole animation
+//     <Piece />   - ONE component, the whole animation
 //   </CompositionStage>
 //   useComposition() -> {T, CUES, time, duration, authoredTotal, playing}
-//     T: authored seconds (warped per-section by user trims/speeds) —
+//     T: authored seconds (warped per-section by user trims/speeds) -
 //        key ALL choreography to T, never to wall-clock time
 //     CUES: {SectionName: authoredStart} derived from OM_SCENES; an unknown
 //        name returns NaN and raises a preview-only badge (never exports);
 //        duplicate section names bind to the first occurrence
-//   <Shot from={CUES.Build} to={CUES.Close}> — children visible between two
+//   <Shot from={CUES.Build} to={CUES.Close}> - children visible between two
 //     authored times (an authored hard cut in one line); children stay
 //     mounted (media keeps its readiness) and are hidden outside the window
-//   <Captions items={[{at, until?, text}, ...]} /> — ONE caption element,
+//   <Captions items={[{at, until?, text}, ...]} /> - ONE caption element,
 //     at most one visible at a time, keyed to T; 'until' defaults to the
 //     next item's 'at'; a last item with no 'until' stays to the end
-//   WATERCOLOR (only when the Watercolor illustration skill is active —
+//   WATERCOLOR (only when the Watercolor illustration skill is active -
 //   otherwise ignore these entries). A painting is a function(p) written
 //   against the paint kit, on a width x height sheet; it needs
 //   watercolor_kit.js loaded by a <script> tag before this engine, must
@@ -36,50 +36,50 @@
 //   arrow), and every component below renders <img> elements, so it all
 //   exports by construction.
 //   <WatercolorPainting painting={fn} from={CUES.X} to={CUES.Y} width height
-//     seed scale quality style /> — the painting assembled from its own
+//     seed scale quality style /> - the painting assembled from its own
 //     STROKES: each wash / ink line / splatter is a separate layer
 //     stacked over the paper, appearing in painting order between two
 //     authored times (washes bloom in, ink draws tip to tail). This is the
 //     default way to show a watercolor being painted. It keeps the sheet's
 //     aspect ratio (size it with style, e.g. {position:'absolute', left,
 //     top, width}). scale is the layers' render resolution over width x
-//     height (default 1, a deliberate weight-over-dpi trade — raise it
+//     height (default 1, a deliberate weight-over-dpi trade - raise it
 //     toward the zoom factor if the composition zooms into the painting,
 //     or toward the devicePixelRatio for a hero-sized sheet); quality is
 //     0..1 layer image quality (default 0.92; 1 is the encoder's maximum).
 //   useWatercolorLayers(fn, {width, height, seed, scale, quality}) -> L
-//     (null if the kit isn't loaded — load watercolor_kit.js before the
-//     engine — or if the painting fails to build) — the painting taken apart into strokes, for
+//     (null if the kit isn't loaded - load watercolor_kit.js before the
+//     engine - or if the painting fails to build) - the painting taken apart into strokes, for
 //     choreography beyond in-order painting: L.count strokes, L.kind(i)
 //     ('wash' | 'gradedWash' | 'glaze' | 'ink' | 'hatch' | 'splatter' |
 //     'dryStroke' | 'reserve' | 'caption'), L.span(i) = the stroke's
 //     {from, to} share of the painting's 0..1 timeline; call L.warm()
 //     once after load so finished strokes pre-render off the critical
 //     path (WatercolorPainting does this itself). Compose with:
-//   <WatercolorSheet layers={L} style>children</WatercolorSheet> — the
+//   <WatercolorSheet layers={L} style>children</WatercolorSheet> - the
 //     paper the strokes sit on (keeps the sheet's aspect ratio), and
-//   <WatercolorStroke index={i} at={0..1} style /> — stroke i as its own
+//   <WatercolorStroke index={i} at={0..1} style /> - stroke i as its own
 //     element, placed where it was painted; at is its painting progress
-//     (0 hidden, 1 finished — drive it from T with animate()); style lets
+//     (0 hidden, 1 finished - drive it from T with animate()); style lets
 //     you move, scale, rotate, or fade the stroke (transform / opacity).
 //     Strokes are paint, so they multiply: overlapping strokes darken
 //     where they cross, as in the still image, within a few 8-bit levels
 //     (tighter still at quality 1). The sheet clips to its
-//     box — for strokes that fly in from outside it, set
+//     box - for strokes that fly in from outside it, set
 //     style={{overflow: 'visible'}} on the WatercolorSheet. 'reserve' strokes
-//     are erasures (lifted paper) — keep them where they were painted and
+//     are erasures (lifted paper) - keep them where they were painted and
 //     reveal them in order after the strokes they erase; moving an erase
 //     around has no sensible meaning.
 //   <WatercolorReveal painting={fn} from={CUES.X} to={CUES.Y} width height
 //     seed steps scale format quality style />, or <WatercolorReveal
-//     frames={[src, ...]} from to /> — the whole painting as ONE flat
+//     frames={[src, ...]} from to /> - the whole painting as ONE flat
 //     image that paints on (frames pre-baked in the background, so it is
 //     the lightest option and the one to zoom or pan over as a single
 //     picture). Prefer WatercolorPainting when the strokes themselves
 //     should appear one by one or be individually animated. format is
 //     the image MIME type (default image/jpeg), quality 0..1 (default
 //     0.88). Frames bake at width x height times scale (default: the
-//     device pixel ratio, capped at 2) — if the composition zooms INTO
+//     device pixel ratio, capped at 2) - if the composition zooms INTO
 //     the painting, raise scale toward the maximum zoom so frames stay
 //     crisp. The kit caps a sheet at ~12M pixels and the components clamp
 //     scale to stay under it; exported video sharpness also depends on
@@ -90,18 +90,18 @@
 //   Plumbing (rarely needed): Stage, PlaybackBar, TimelineContext,
 //     useTime, useTimeline
 //   Seek event (host/export transport): 'data-om-seek-to-time-frame',
-//     detail {time, sync, playing} — the stage owns it; never implement it
+//     detail {time, sync, playing} - the stage owns it; never implement it
 //     yourself
 //
-// THE AUTHORING CONTRACT — this is what makes the host timeline's trim and
+// THE AUTHORING CONTRACT - this is what makes the host timeline's trim and
 // speed gestures write back into YOUR file, so follow it exactly:
 //   1. Declare the scene list as a JSON string literal in a plain inline
 //      <script> of the main document (NOT type="text/babel", NOT a sibling
-//      .jsx — only vanilla inline scripts are addressable for write-back):
+//      .jsx - only vanilla inline scripts are addressable for write-back):
 //        <script>window.OM_SCENES = '[{"name":"Opening","dur":3,"desc":"The logo fades in and the title settles"},{"name":"Build","dur":5,"desc":"Bars grow to their final values"}]';</script>
 //      Give every entry a "desc": one short plain-words sentence saying
 //      what happens in that section. The user reads it in the timeline's
-//      section popover — keep it true whenever you edit the section.
+//      section popover - keep it true whenever you edit the section.
 //   2. Pass the string through untouched:
 //        <CompositionStage scenes={window.OM_SCENES} ...>
 //   3. ALSO declare the playback setting the same way:
@@ -109,11 +109,11 @@
 //      and pass it through untouched (values: '{"mode":"loop"}' or
 //      '{"mode":"times","count":N}'; omitting keeps loop behavior but
 //      leaves the host Repeat control read-only for this document).
-//   IMPORTANT — the exportable-video contract: CompositionStage/Stage OWNS
+//   IMPORTANT - the exportable-video contract: CompositionStage/Stage OWNS
 //   it (the data-om-exportable-video-with-duration-secs attribute, the
 //   data-om-seek-to-time-frame listener, the svg/foreignObject wrapper,
 //   and font inlining). NEVER put the exportable attribute on any other
-//   element — a second "exportable root" makes the host timeline and the
+//   element - a second "exportable root" makes the host timeline and the
 //   video exporter bind to the wrong element, and playback control /
 //   export silently break.
 //
@@ -122,14 +122,14 @@
 // authored lengths, in literal order). useComposition().T is the authored
 // clock: when the user trims or speeds a section on the host timeline, the
 // engine replays that section's SAME authored slice over the new playback
-// length — your choreography retimes, never cuts off. The optional "nat"
-// field on an entry is the engine's authored-length anchor — the host
+// length - your choreography retimes, never cuts off. The optional "nat"
+// field on an entry is the engine's authored-length anchor - the host
 // timeline stamps it on the first retime; don't set it by hand.
 //
 // CUE-FIRST DISCIPLINE (what makes a piece read as one continuous video):
-//   1. Write the OM_SCENES literal FIRST — it is the piece's outline.
+//   1. Write the OM_SCENES literal FIRST - it is the piece's outline.
 //   2. One helper component per section for readability, but ALL of them
-//      render ALL the time inside the one tree, keyed to CUES — never
+//      render ALL the time inside the one tree, keyed to CUES - never
 //      conditionally mounted per section.
 //   3. Define exactly three motion helpers up front (e.g.
 //      MOTION = {enter, draw, pop} wrapping Easing curves) and use no
@@ -141,7 +141,7 @@
 //   slowing either section slows the glide without breaking it.
 //
 // RENDER FROM T ONLY: the exporter seeks each frame with a synchronous
-// commit and may serialize the stage the moment the seek event returns —
+// commit and may serialize the stage the moment the seek event returns -
 // anything painted from useEffect or your own requestAnimationFrame lags
 // that commit and exports stale. Render everything visible from T and this
 // is automatic. A seeked frame is a deterministic render at that time.
@@ -152,12 +152,12 @@
 // perf gate for heavy far-away beats.
 //
 // LOOP SEAMS are the one surviving boundary rule: a looping piece shows
-// its last authored frame immediately before its first — make them match
+// its last authored frame immediately before its first - make them match
 // (settle your choreography by authoredTotal, open it at 0).
 //
 // DIAGNOSTICS: choreography that references an unknown section name (a
 // rename or deletion in OM_SCENES) shows a badge below the stage in the
-// preview, outside the exportable svg — visible in preview screenshots,
+// preview, outside the exportable svg - visible in preview screenshots,
 // never in the exported video. An OM_SCENES section with no choreography
 // keyed to it is a valid empty beat, not an error.
 /* END USAGE */
@@ -249,7 +249,7 @@ function interpolate(input, output, ease = Easing.linear) {
   };
 }
 
-// animate({from, to, start, end, ease})(t) — simpler single-segment tween.
+// animate({from, to, start, end, ease})(t) - simpler single-segment tween.
 // Returns `from` before `start`, `to` after `end`.
 function animate({ from = 0, to = 1, start = 0, end = 1, ease = Easing.easeInOutCubic }) {
   return (t) => {
@@ -270,7 +270,7 @@ const useTimeline = () => React.useContext(TimelineContext);
 // How long a marked (detail.playing === true) host seek keeps the
 // external-playback latch alive with no successor. The host play bar's
 // seek pump is one-in-flight/latest-wins, so its inter-seek gap is tens
-// of milliseconds in the worst case — 400ms is far above that, so a
+// of milliseconds in the worst case - 400ms is far above that, so a
 // marked stream that dies mid-play decays the latch promptly.
 var SS_EXT_PLAY_MS = 400;
 
@@ -293,7 +293,7 @@ function useInlineFontsInto(svgRef) {
         let cssRules;
         try { cssRules = ss.cssRules; } catch {
           // Cross-origin sheet without crossorigin attr (e.g. the standard
-          // fonts.googleapis.com <link>) — fetch the CSS text directly and
+          // fonts.googleapis.com <link>) - fetch the CSS text directly and
           // regex-extract the @font-face blocks.
           if (ss.href) {
             try {
@@ -354,14 +354,14 @@ function Stage({
   loop = true,
   autoplay = true,
   // Parsed playback object ({mode:'loop'} | {mode:'times',count:N}) or
-  // null. When present it overrides the legacy loop prop — CompositionStage
+  // null. When present it overrides the legacy loop prop - CompositionStage
   // passes the validated value from the OM_PLAYBACK authoring contract.
   playback = null,
   persistKey = 'animstage-v3',
   children,
 }) {
   // Props arrive as strings when Stage is mounted via <x-import> (DC
-  // projects) — coerce so style={{width}} gets a number React can px-ify.
+  // projects) - coerce so style={{width}} gets a number React can px-ify.
   width = +width || 1280; height = +height || 720;
   duration = +duration || 10; fps = +fps || 60;
   if (typeof loop === 'string') loop = loop !== 'false';
@@ -379,7 +379,7 @@ function Stage({
   // The external-playback latch: true while the HOST play bar is driving
   // time forward as genuine continuous playback (its play-loop seeks
   // carry detail.playing === true). The engine's own clock stays paused
-  // the whole time — exactly one clock ever drives — so this is a
+  // the whole time - exactly one clock ever drives - so this is a
   // separate bit, not a second meaning for `playing`. Set and cleared
   // in the seek handler below; decays via SS_EXT_PLAY_MS when the
   // marked stream stops without a parting unmarked seek.
@@ -441,7 +441,7 @@ function Stage({
         let next = t + dt;
         if (next >= duration) {
           if (playTimes !== null) {
-            // Play N times then hold the last frame — the partial pass a
+            // Play N times then hold the last frame - the partial pass a
             // mid-timeline start produces counts as a pass, so the piece
             // never runs longer than N full durations.
             passesRef.current += 1;
@@ -490,7 +490,7 @@ function Stage({
   // Video-export protocol + the editor's play bar: hosts dispatch this
   // event per frame; pause + sync the playhead so the frame shows exactly
   // that timestamp. The host play bar marks its play-loop seeks with
-  // detail.playing === true — the mark latches extPlay (playback is
+  // detail.playing === true - the mark latches extPlay (playback is
   // playback even when a host clock drives it), while ANY unmarked seek
   // (scrub, step, export frame, the transport's pause park) clears the
   // latch in the same commit it retimes, so a seeked frame still renders
@@ -503,10 +503,10 @@ function Stage({
     // so the stage DOM reflects the seeked frame the moment dispatchEvent
     // returns. The video exporter keys off the data-om-sync-seek
     // advertisement to drop its two-display-refresh settle (that wait only
-    // exists to let React's async commit land — serialization needs the
+    // exists to let React's async commit land - serialization needs the
     // committed DOM, not the paint). Feature-detected: a runtime without
     // ReactDOM.flushSync never advertises and every seek takes the async
-    // path. Unmarked seeks (scrubs, the host play bar) stay async — a
+    // path. Unmarked seeks (scrubs, the host play bar) stay async - a
     // forced sync render per pointermove would tax the editor for no one.
     const canSyncSeek =
       typeof ReactDOM !== 'undefined' &&
@@ -533,7 +533,7 @@ function Stage({
       };
       // flushSync is safe here: a native DOM listener runs outside React's
       // lifecycle, and the exporter's dispatchEvent is synchronous, so the
-      // commit lands in the same JS task — the engine's own rAF loop can
+      // commit lands in the same JS task - the engine's own rAF loop can
       // never interleave between seek and serialize.
       if (canSyncSeek && e.detail && e.detail.sync === true) {
         ReactDOM.flushSync(apply);
@@ -552,7 +552,7 @@ function Stage({
       }
       // Drop the latch too: this cleanup runs on every duration change
       // (an agent edit can retime mid-host-play, no gesture involved) and
-      // the new effect instance arms no watchdog — clearing only the
+      // the new effect instance arms no watchdog - clearing only the
       // timer could strand extPlay true forever if the marked stream died
       // in the gap. Fail toward cut: the next marked seek re-latches.
       setExtPlay(false);
@@ -560,7 +560,7 @@ function Stage({
   }, [duration]);
 
   // Inline @font-face rules into the svg's foreignObject so the svg is
-  // self-describing — serializing it alone (for video export) then renders
+  // self-describing - serializing it alone (for video export) then renders
   // with the right fonts. Sets data-om-fonts-inlined once done.
   useInlineFontsInto(canvasRef);
 
@@ -569,8 +569,8 @@ function Stage({
   const ctxValue = React.useMemo(
     // extPlaying is ADDITIVE: "time is advancing under an external
     // driver's continuous playback". `playing` keeps meaning the
-    // engine's OWN clock — the hidden PlaybackBar glyph (and through it
-    // the host's clock-reporter/adoption channel) reads that — and
+    // engine's OWN clock - the hidden PlaybackBar glyph (and through it
+    // the host's clock-reporter/adoption channel) reads that - and
     // CompositionClock is the one consumer that widens to either.
     () => ({
       time: displayTime, duration, playing,
@@ -581,7 +581,7 @@ function Stage({
   );
 
   return (
-    // data-om-starter: inert presence marker — Claude Design's starter-usage
+    // data-om-starter: inert presence marker - Claude Design's starter-usage
     // probe reads it; it renders nothing. Keep it on this root element.
     <div
       ref={stageRef}
@@ -594,7 +594,7 @@ function Stage({
         fontFamily: 'Inter, system-ui, sans-serif',
       }}
     >
-      {/* Canvas area — vertically centered in remaining space */}
+      {/* Canvas area - vertically centered in remaining space */}
       <div style={{
         flex: 1,
         width: '100%',
@@ -632,7 +632,7 @@ function Stage({
         </svg>
       </div>
 
-      {/* Playback bar — stacked below canvas, never overlapping */}
+      {/* Playback bar - stacked below canvas, never overlapping */}
       <PlaybackBar
         time={displayTime}
         actualTime={time}
@@ -713,7 +713,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
     <div data-omelette-chrome style={{
       // Slimmed to visually match the host editor bar's basic row (the
       // single-scrubber look): transport first, tighter metrics, quieter
-      // chrome. Shown only outside the app — the host bar suppresses this
+      // chrome. Shown only outside the app - the host bar suppresses this
       // whenever it is present.
       display: 'flex', alignItems: 'center', gap: 10,
       padding: '6px 12px',
@@ -849,7 +849,7 @@ function IconButton({ children, onClick, title }) {
 // ── Scene-list plumbing ──────────────────────────────────────────────────
 // Guest-side validation of a scene list (the engine's own inputs: the
 // authored prop, and host-dispatched updates). Mirrors the host parser's
-// shape rules and constants — keep in sync with parseTimelineScenes in
+// shape rules and constants - keep in sync with parseTimelineScenes in
 // apps/web/src/shared/timeline.ts (16KB raw cap, 50 entries, dur finite in
 // (0, 300]); returns null on any violation.
 function ssParse(raw) {
@@ -866,7 +866,7 @@ function ssParse(raw) {
   return parsed;
 }
 
-// Guest-side validation of the playback value — mirrors the host parser
+// Guest-side validation of the playback value - mirrors the host parser
 // (shared/timeline.ts parseTimelinePlayback): {"mode":"loop"} or
 // {"mode":"times","count":1..99}, strict all-or-nothing, null otherwise.
 // Callers treat null as the loop default.
@@ -889,7 +889,7 @@ function ppParse(raw) {
 // Stamps the playback attribute VERBATIM from the authored raw string (the
 // host's write-back anchors on that exact value) and listens for the
 // host's post-write update event. Same shape as SceneSync; only rendered
-// when the document authors a playback literal — an absent contract means
+// when the document authors a playback literal - an absent contract means
 // the attribute stays absent and the document plays its default.
 function PlaybackSync(props) {
   var ref = React.useRef(null);
@@ -916,7 +916,7 @@ function PlaybackSync(props) {
 
 // Renders inside the Stage (so it can reach the exportable root via
 // closest()): stamps the scenes attribute VERBATIM from the current raw
-// string — the host's write-back anchors on that exact value — and listens
+// string - the host's write-back anchors on that exact value - and listens
 // for the host's post-write update event.
 function SceneSync(props) {
   var ref = React.useRef(null);
@@ -930,7 +930,7 @@ function SceneSync(props) {
     root.setAttribute('data-om-timeline-scenes', raw);
     var onEvent = function (e) {
       var next = e && e.detail;
-      // Ignore anything that doesn't validate — a bad update must not tear
+      // Ignore anything that doesn't validate - a bad update must not tear
       // down a working composition.
       if (ssParse(next)) onUpdate(next);
     };
@@ -1268,7 +1268,7 @@ function WatercolorPainting(props) {
   return <WatercolorSheet layers={L} style={props.style} alt={props.alt}>{strokes}</WatercolorSheet>;
 }
 
-// Paint-on watercolor reveal as a pure function of T — an <img> with a data:
+// Paint-on watercolor reveal as a pure function of T - an <img> with a data:
 // URL (the exporter serializes those as-is; a live canvas would export blank).
 function WatercolorReveal(props) {
   var c = useComposition();

@@ -1,8 +1,8 @@
-// figs-nb-app.jsx — Notability Study Sessions prototype pieces
+// figs-nb-app.jsx - Notability Study Sessions prototype pieces
 (function () {
   const { useState, useEffect, useRef } = React;
   const GOALS_AI = [
-    ["Review 5 questions on dwarf planets", "From last quiz \u2014 64% accuracy"],
+    ["Review 5 questions on dwarf planets", "From last quiz - 64% accuracy"],
     ["Summarize the Kuiper Belt in 3 bullets", "Builds on today\u2019s lecture"],
     ["Revisit definitions from Chapter 6", "Not reviewed yet"],
   ];

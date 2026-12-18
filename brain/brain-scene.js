@@ -5,7 +5,7 @@ import { createBrainCore } from "./brain-core.js";
 import { createThoughtNode } from "./thought-node.js";
 import { createEnvironment } from "./environment.js";
 
-// BrainScene — owns renderer, camera rig, node sets and the render loop.
+// BrainScene - owns renderer, camera rig, node sets and the render loop.
 // All continuous motion runs on refs inside the loop; no per-frame framework state.
 // Travel verbs (focus / dive / branch) are exposed for travel.js to drive.
 
@@ -250,7 +250,7 @@ export function createBrainScene({ canvas, onProject }) {
   setNodeSet(NODES);
   resize();
   frame();
-  // Some embedded/offscreen contexts never fire rAF — fall back to a timer loop.
+  // Some embedded/offscreen contexts never fire rAF - fall back to a timer loop.
   setTimeout(() => {
     if (frames < 3 && mode === "raf") { cancelAnimationFrame(raf); mode = "timer"; schedule(); }
   }, 320);

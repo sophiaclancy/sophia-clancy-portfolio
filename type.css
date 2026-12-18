@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400..700&display=swap");
-/* type.css — Sophia Clancy type system. Load last on every page.
+/* type.css - Sophia Clancy type system. Load last on every page.
    Main: Instrument Sans (all UI + body). Name: Instrument Serif (name / wordmark only). */
 :root{
   --f-main:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;

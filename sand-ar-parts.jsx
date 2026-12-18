@@ -1,4 +1,4 @@
-/* Sand AR animation — AR card on light orange */
+/* Sand AR animation - AR card on light orange */
 const SAND = {cream: '#F6F7F6', ink: '#1E2A2A', dim: '#6B7B7A', hot: '#12806A', bright: '#A3DCC4'};
 const card = (r = 26) => ({background: 'rgba(250,251,250,.94)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', border: '1px solid rgba(255,255,255,.75)', borderRadius: r, boxShadow: '0 50px 80px -34px rgba(16,60,58,.42), 0 2px 0 rgba(255,255,255,.7) inset', color: SAND.ink});
 

@@ -1,4 +1,4 @@
-// hero-field.js — ASCII field behind the hero (bulge, ripples, glitch bands, hidden tiger/eye/flower) + glitch cursor trail
+// hero-field.js - ASCII field behind the hero (bulge, ripples, glitch bands, hidden tiger/eye/flower) + glitch cursor trail
 (function () {
   const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = window.matchMedia && matchMedia("(hover:none),(pointer:coarse)").matches;

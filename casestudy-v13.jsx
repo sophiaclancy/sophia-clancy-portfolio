@@ -1,5 +1,5 @@
 var HOMEW = location.protocol === "file:" ? "index.html#work" : "./#work";
-// casestudy-v13.jsx — windowed case study shell; card view + expanded (full) view
+// casestudy-v13.jsx - windowed case study shell; card view + expanded (full) view
 const { useState, useEffect, useRef, useCallback } = React;
 
 const LOGOS = { p1: "assets/logo-notability.png", p2: "assets/logo-partake.png" };
@@ -95,7 +95,7 @@ function Page() {
       </div>
       <header className="v12-top">
         <div className="wrap top-inner">
-          <a className="mark" href={location.protocol === "file:" ? "index.html" : "./"} aria-label="Sophia — home"><img src="assets/logo-mark.png" alt="" /></a>
+          <a className="mark" href={location.protocol === "file:" ? "index.html" : "./"} aria-label="Sophia - home"><img src="assets/logo-mark.png" alt="" /></a>
           <nav className="v12-nav">
             <a href={HOMEW}>work</a>
             <a href="About.html">about</a>

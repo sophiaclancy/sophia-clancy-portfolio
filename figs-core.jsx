@@ -1,4 +1,4 @@
-// figs-core.jsx — scaled hi-fi figure stage + shared hooks
+// figs-core.jsx - scaled hi-fi figure stage + shared hooks
 (function () {
   const { useState, useEffect, useRef } = React;
   window.CASE_FIGS = window.CASE_FIGS || {};

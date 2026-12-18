@@ -1,4 +1,4 @@
-# Reference screenshot analysis — 2026-08-10 set
+# Reference screenshot analysis - 2026-08-10 set
 
 ## Source health
 

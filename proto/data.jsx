@@ -1,4 +1,4 @@
-// data.jsx — Contexto prototype data: workspaces, files, the "mess", AI answers.
+// data.jsx - Contexto prototype data: workspaces, files, the "mess", AI answers.
 
 const FT = {
   pdf:  { band: "PDF", grad: "linear-gradient(180deg,#ff6a5a,#ec4334)" },
@@ -32,14 +32,14 @@ const WORKSPACES = [
     accent: "teal",
     count: 31,
     active: "1 hour ago",
-    blurb: "iOS app — design, build & ship",
+    blurb: "iOS app - design, build & ship",
     apps: ["figma", "xcode", "github", "notes"],
     why: "31 files you move between across Figma, Xcode & GitHub",
     files: [
       { name: "Dendrite.fig", type: "fig", meta: "Edited 1h ago · Figma" },
       { name: "ContentView.swift", type: "swift", meta: "Xcode · main branch" },
       { name: "api-spec.md", type: "md", meta: "Backend contract" },
-      { name: "Build 42 — TestFlight.app", type: "app", meta: "Shipped to testers" },
+      { name: "Build 42 - TestFlight.app", type: "app", meta: "Shipped to testers" },
       { name: "onboarding-flow.png", type: "png", meta: "Latest export" },
       { name: "DENDRITE_brief.md", type: "md", meta: "Product brief" },
     ],
@@ -75,7 +75,7 @@ const WORKSPACES = [
     files: [
       { name: "lab01.py", type: "py", meta: "Opened in CS 61A lab" },
       { name: "hw03.py", type: "py", meta: "Due Friday" },
-      { name: "Lecture 12 — Trees.pdf", type: "pdf", meta: "From bCourses" },
+      { name: "Lecture 12 - Trees.pdf", type: "pdf", meta: "From bCourses" },
       { name: "discussion09.pdf", type: "pdf", meta: "Section handout" },
     ],
   },
@@ -90,7 +90,7 @@ const WORKSPACES = [
     why: "Created during your Anthro 3AC calendar events",
     files: [
       { name: "Week 9 Reading.pdf", type: "pdf", meta: "From bCourses" },
-      { name: "Lecture — Apr 12.m4a", type: "m4a", meta: "Recorded in class" },
+      { name: "Lecture - Apr 12.m4a", type: "m4a", meta: "Recorded in class" },
       { name: "essay-draft.doc", type: "doc", meta: "Edited 3d ago" },
     ],
   },
@@ -126,7 +126,7 @@ const WORKSPACES = [
   },
 ];
 
-// The "before" — a messy Recents dump (names pulled from a real student desktop).
+// The "before" - a messy Recents dump (names pulled from a real student desktop).
 const MESS = [
   { name: "Maya_Chen_Resume.pdf", type: "pdf", ws: "portfolio" },
   { name: "Screenshot 2026-06-04…50.52 PM.png", type: "png", ws: "portfolio" },
@@ -154,7 +154,7 @@ const ASK = {
   query: "the resume I edited before my MDB interview",
   answerWs: "portfolio",
   answerFile: "Maya_Chen_Resume.pdf",
-  reason: "Opened from Portfolio Refresh, 11 minutes before “MDB — Final round” on your calendar",
+  reason: "Opened from Portfolio Refresh, 11 minutes before “MDB - Final round” on your calendar",
 };
 
 Object.assign(window, { FT, ACCENT, WORKSPACES, MESS, ASK });

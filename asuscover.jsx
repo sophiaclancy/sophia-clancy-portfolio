@@ -1,4 +1,4 @@
-// ARCHIVED — original ASUS ProArt animated cover (lava-lamp gradient + glowing lockup).
+// ARCHIVED - original ASUS ProArt animated cover (lava-lamp gradient + glowing lockup).
 // To restore: copy this file over asuscover.jsx (styles still live in styles-v12.css under "ASUS ProArt cover").
 function AsusCover() {
   const grain = React.useMemo(() => {

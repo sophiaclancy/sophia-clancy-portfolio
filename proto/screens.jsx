@@ -1,4 +1,4 @@
-// screens.jsx — Contexto prototype screens.
+// screens.jsx - Contexto prototype screens.
 const { useState, useEffect, useRef } = React;
 
 /* ---------------- Workspaces Home ---------------- */
@@ -113,7 +113,7 @@ function Recents({ phase, onCreate, onDismiss }) {
           <span className="spark">{I.spark}</span>
           <span className="smeta">
             <div className="stitle">These 14 files look like one project</div>
-            <div className="ssub">You've been working across <b>Figma, VS Code &amp; Safari</b> all week — group them as <b>“Portfolio Refresh”</b>?</div>
+            <div className="ssub">You've been working across <b>Figma, VS Code &amp; Safari</b> all week - group them as <b>“Portfolio Refresh”</b>?</div>
           </span>
           <span className="sactions">
             <button className="btn-ghost" onClick={onDismiss}>Not now</button>
@@ -168,7 +168,7 @@ function Constellation({ openWs }) {
       <div className="graph-wrap">
         <div className="graph-legend">
           <h1 className="pg-title" style={{ fontSize:24 }}>Constellation</h1>
-          <p className="pg-sub" style={{ maxWidth:300 }}>Every file is a node. The links are inferred — files you use together pull into the same cluster. <b>Clusters become Workspaces.</b></p>
+          <p className="pg-sub" style={{ maxWidth:300 }}>Every file is a node. The links are inferred - files you use together pull into the same cluster. <b>Clusters become Workspaces.</b></p>
           <div style={{ display:"flex", flexWrap:"wrap", gap:"8px 14px", marginTop:14 }}>
             {WORKSPACES.map(w=>(
               <span key={w.id} style={{ display:"flex", alignItems:"center", gap:7, fontSize:12.5, color:"#33333a" }}>

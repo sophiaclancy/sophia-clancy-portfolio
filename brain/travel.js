@@ -1,6 +1,6 @@
 import { WORLD_DEF, sceneLabel } from "./worlds.js";
 
-// Travel — turns a brain response's `destination` into camera + world motion.
+// Travel - turns a brain response's `destination` into camera + world motion.
 // The AI says where; this module decides how.
 //   none   answer in place
 //   focus  glide toward the related node
@@ -43,7 +43,7 @@ export function createTravel({ scene, overlay, wipeEl }) {
 
     if (d.transition === "focus") {
       if (target && scene.focus(target)) { announce(); return; }
-      // the named scene is not in this world — dive instead of doing nothing
+      // the named scene is not in this world - dive instead of doing nothing
       if (d.world && WORLD_DEF[d.world] && d.world !== scene.world) {
         await scene.dive({ nodeId: res.path?.[0], world: d.world, scene: d.scene, onFlash: wipe });
       }

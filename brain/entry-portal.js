@@ -1,4 +1,4 @@
-// EntryPortal — DOM pixel object + "click to enter".
+// EntryPortal - DOM pixel object + "click to enter".
 // Audio extension point: onEnter() is the single place a sound cue would fire.
 
 const CELLS = [

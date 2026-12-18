@@ -1,4 +1,4 @@
-/* styles.css — Sophia portfolio */
+/* styles.css - Sophia portfolio */
 
 /* ---------- Layout shell ---------- */
 .page { min-height: 100vh; }
@@ -628,7 +628,7 @@
   letter-spacing: -0.01em;
   opacity: 0.92;
 }
-/* Notability hero — uses the FlipCover thumbnail */
+/* Notability hero - uses the FlipCover thumbnail */
 .case-hero-cover { position: relative; width: 100%; border-radius: 6px; overflow: hidden; }
 .case-hero-cover .flip-cover { aspect-ratio: 16 / 6.2; }
 .case-hero-cover .flip-cover { border-radius: 6px; }
@@ -1358,7 +1358,7 @@
 /* ---------- Contexto cover (app icon → live context search) ---------- */
 .cx-cover { container-type: inline-size; }
 
-/* resting — app icon lockup */
+/* resting - app icon lockup */
 .cx-cover .cx-bg { position: absolute; inset: 0; overflow: hidden;
   background: linear-gradient(150deg, #3fd093 0%, #14ac9f 40%, #1789c4 72%, #155a8c 100%); }
 .cx-cover .cx-lockup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.7cqw; }
@@ -1388,7 +1388,7 @@
 .cx-cover .cx-desk::after { content: ""; position: absolute; inset: 0; z-index: 1;
   background: radial-gradient(120% 90% at 50% 120%, rgba(6,28,54,0.5), transparent 60%); }
 
-/* drifting light blooms — give the frosted panel something live to refract */
+/* drifting light blooms - give the frosted panel something live to refract */
 .cx-cover .cx-bloom { position: absolute; border-radius: 50%; filter: blur(5cqw); will-change: transform; }
 .cx-cover .cx-bloom-a { width: 60cqw; height: 60cqw; top: -20%; left: -12%;
   background: radial-gradient(closest-side, rgba(86,224,180,0.9), transparent 70%);

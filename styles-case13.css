@@ -1,4 +1,4 @@
-/* styles-case13.css — windowed case study (card + full screen) */
+/* styles-case13.css - windowed case study (card + full screen) */
 html,body,#root{height:100%}
 body{overflow:hidden}
 .cs-page{height:100dvh;display:flex;flex-direction:column;background:#eceae5}

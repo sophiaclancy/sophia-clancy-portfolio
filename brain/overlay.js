@@ -1,4 +1,4 @@
-// BrainOverlay — DOM layer: projected node labels, the contextual panel,
+// BrainOverlay - DOM layer: projected node labels, the contextual panel,
 // world breadcrumb and view controls. Node sets are rebuilt on demand so the
 // same overlay serves the brain, a world, or a branched cluster.
 

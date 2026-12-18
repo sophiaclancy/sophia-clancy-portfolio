@@ -1,4 +1,4 @@
-// notabilitycover.jsx — Notability card cover: the live flow animation, scaled into the card.
+// notabilitycover.jsx - Notability card cover: the live flow animation, scaled into the card.
 function NotabilityCover() {
   const wrap = React.useRef(null);
   const [live, setLive] = React.useState(false);

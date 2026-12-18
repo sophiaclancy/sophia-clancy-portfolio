@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { PALETTE, NODES } from "./scene-data.js";
 
-// BrainCore — abstract sculptural core built from pixel squares, outlined boxes,
+// BrainCore - abstract sculptural core built from pixel squares, outlined boxes,
 // short line segments and points. No anatomical model, no glow.
 // A share of the cubes drifts just outside the silhouette and reconnects when a
 // category is selected (cohesion 0 -> 1).

@@ -1,4 +1,4 @@
-// casestudy-blocks.jsx — rich content block renderer (shared)
+// casestudy-blocks.jsx - rich content block renderer (shared)
 
 const { useState, useEffect, useRef } = React;
 

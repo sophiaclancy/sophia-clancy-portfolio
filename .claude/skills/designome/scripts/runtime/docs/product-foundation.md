@@ -1,4 +1,4 @@
-# Product foundation — Designome v0.3
+# Product foundation - Designome v0.3
 
 ## Product thesis
 

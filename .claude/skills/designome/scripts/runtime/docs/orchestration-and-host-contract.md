@@ -31,11 +31,11 @@ The ordered steps are:
 
 1. `doctor`
 2. `initialize-run`
-3. `extract-design-dna` — host-agent handoff
-4. `accept-design-dna` — human handoff
+3. `extract-design-dna` - host-agent handoff
+4. `accept-design-dna` - human handoff
 5. `install-design-dna`
-6. `implement-interface` — host-agent handoff
-7. `capture-browser-evidence` — host-agent and adapter handoff
+6. `implement-interface` - host-agent handoff
+7. `capture-browser-evidence` - host-agent and adapter handoff
 8. `evaluate-audit`
 9. `finalize`
 

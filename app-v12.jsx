@@ -1,4 +1,4 @@
-// app-v12.jsx — Sophia portfolio, 12-column restructure
+// app-v12.jsx - Sophia portfolio, 12-column restructure
 
 const WORK_LEFT = [
   { id: "asus", title: "AI Autonomy in Creative Workflows", meta: "ASUS · IN PROGRESS 2026", href: "CaseStudy.html?p=asus", tint: "var(--bg-card)", h: 272 },

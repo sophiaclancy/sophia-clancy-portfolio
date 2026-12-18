@@ -411,8 +411,8 @@ Use the full `CASE15.p3` content.
 - Inter or the SF system font as a stand-in for Notability's UI font
 
 **Screens and flow** (each one a real, clickable state):
-1. **Open note:** "Astronomy 10 · Lecture 6 — The Solar System", with highlights and the handwritten margin note. A sparkle button opens Learn.
-2. **Entry point:** the Learn panel slides in from the right with a "Study Session" card and the blue mascot ("Hi Alison — let's set today's goals.").
+1. **Open note:** "Astronomy 10 · Lecture 6 - The Solar System", with highlights and the handwritten margin note. A sparkle button opens Learn.
+2. **Entry point:** the Learn panel slides in from the right with a "Study Session" card and the blue mascot ("Hi Alison - let's set today's goals.").
 3. **First-time setup:** an onboarding quiz, 3 questions (how you study best · session length · how much AI help). It is skippable.
 4. **Suggestions:** "Start with your material". Notes are ranked by progress, quiz score and highlights, and the student can adjust them.
 5. **Goals:** the **AI goals ↔ To-do list** toggle. Typing a goal produces 3–5 microtasks scaled to familiarity. Each task can be edited or removed.
