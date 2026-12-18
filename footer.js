@@ -172,7 +172,7 @@
       var p = document.createElementNS(NS, "path"); p.setAttribute("d", smooth(t, W, H)); p.setAttribute("fill", "none"); svg.appendChild(p);
       var len = p.getTotalLength();
       // sample the tunnel once (every 2px), so moving the ants never asks the browser to measure the path again
-      var N = Math.max(2, Math.ceil(len / 2)), lx = new Float32Array(N + 1), ly = new Float32Array(N + 1);
+      var N = Math.max(2, Math.ceil(len / 4)), lx = new Float32Array(N + 1), ly = new Float32Array(N + 1);
       for (var q = 0; q <= N; q++) { var pt = p.getPointAtLength(q / N * len); lx[q] = pt.x; ly[q] = pt.y; }
       p.lut = { x: lx, y: ly, n: N, len: len };
       for (var j = 0, n = Math.max(1, Math.round(len / 140)); j < n; j++) {
@@ -244,7 +244,8 @@
       f.style.height = lay.h + "px";
       f.style.setProperty("--q-x", lay.quote[0] + "%"); f.style.setProperty("--q-y", lay.quote[1] + "%"); f.style.setProperty("--q-w", lay.quote[2] + "%");
       f.style.setProperty("--l-x", lay.links[0] + "%"); f.style.setProperty("--l-y", lay.links[1] + "%");
-      if (soilImg) { var fit = fitChambers(f, lay); paint(f, fit); life(f, fit, st); } st.w = f.clientWidth;
+      // soil and the tunnel ants are built in separate idle moments, so neither lands as one long block
+      if (soilImg) { var fit = fitChambers(f, lay); idle(function () { paint(f, fit); idle(function () { life(f, fit, st); }); }); } st.w = f.clientWidth;
     }
     layout();
     // Load the soil after the page is done (idle), or sooner if the footer comes close. Ants only run while it's visible.
@@ -252,10 +253,11 @@
     function load() { if (asked) return; asked = true; var im = new Image(); im.src = SOIL; (im.decode ? im.decode() : new Promise(function (ok) { im.onload = ok; })).then(function () { soilImg = im; layout(); }, function () { im.onload = function () { soilImg = im; layout(); }; }); /* decode off the main thread */ }
     // Painting the soil is ~300ms of solid work. Never do it while a page transition is playing (it froze the
     // card morph): wait for the transition to finish, then for an idle moment.
+    function idle(fn) { (window.requestIdleCallback || setTimeout)(fn, { timeout: 800 }); }
     function calm(fn) { var vt = document.activeViewTransition; if (vt && vt.finished) vt.finished.finally(function () { setTimeout(fn, 60); }); else fn(); }
     function later() { setTimeout(function () { calm(function () { (window.requestIdleCallback || setTimeout)(load, { timeout: 2500 }); }); }, 1200); }
     if (document.readyState === "complete") later(); else addEventListener("load", later);
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting) calm(load); }, { rootMargin: "400px 0px" }).observe(f);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) calm(function () { idle(load); }); }, { rootMargin: "400px 0px" }).observe(f);
     new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; }).observe(f); // only animate while it is actually on screen
     // hook for the food easter egg: page-space ground line + a way to drop food on it
     window.SfFarm = {

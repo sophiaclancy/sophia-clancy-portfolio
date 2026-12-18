@@ -384,35 +384,31 @@ function NbLiveCover() {
 }
 
 function CxLiveCover() {
-  // The prototype stays mounted (loaded once, when the page is idle) and just gets play/rest messages,
-  // same as Notability: mounting a whole page on hover was a ~350ms freeze right under the cursor.
-  const ref = React.useRef(null), frame = React.useRef(null);
-  const [mounted, setMounted] = React.useState(false);
-  const [on, setOn] = React.useState(false);
+  // A recording of the prototype's mail tour (made from the live prototype). Video decodes off the main thread,
+  // so hovering never stalls the page the way mounting the live prototype did.
+  const ref = React.useRef(null), vid = React.useRef(null), on = React.useRef(false);
+  const [shown, setOn0] = React.useState(false);
+  const setOn = (x) => { on.current = x; setOn0(x); };
   React.useEffect(() => {
-    if (NX_TOUCH) return;
-    const go = () => setMounted(true), ric = window.requestIdleCallback || ((f) => setTimeout(f, 1));
-    const t = setTimeout(() => ric(go, { timeout: 3000 }), 1500);
-    return () => clearTimeout(t);
-  }, []);
-  React.useEffect(() => {
-    const card = ref.current && ref.current.closest(".wcard"); if (!card) return;
+    const card = ref.current && ref.current.closest(".wcard"), v = vid.current; if (!card || !v) return;
     const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let hovered = false;
-    const send = (cx) => { try { frame.current && frame.current.contentWindow.postMessage({ cx }, "*"); } catch (e) {} };
-    const enter = () => { if (reduced) return; hovered = true; setMounted(true); setOn(true); send("play"); };
-    const leave = () => { hovered = false; setOn(false); send("rest"); };
-    // the tour reloads itself when it finishes: keep playing if the card is still hovered
-    const f = () => frame.current, onLoad = () => { if (hovered) send("play"); };
+    let t = 0;
+    // fetch it once the page is idle, so the first hover is instant
+    const ric = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+    const prime = () => { v.removeEventListener("canplaythrough", prime); if (on.current) return; const p = v.play(); if (p && p.then) p.then(() => { if (!on.current) { v.pause(); v.currentTime = 0; } }).catch(() => {}); };
+    // load it once the page is idle and play a single frame while it's invisible, so the decoder is already
+    // warm by the first hover (cold-starting a video decoder is what stalls)
+    const warm = setTimeout(() => ric(() => { v.preload = "auto"; v.addEventListener("canplaythrough", prime); v.load(); }), 1500);
+    const enter = () => { if (reduced || NX_TOUCH) return; clearTimeout(t); try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p && p.catch) p.catch(() => {}); setOn(true); };
+    const leave = () => { setOn(false); clearTimeout(t); t = setTimeout(() => v.pause(), 400); };
     card.addEventListener("mouseenter", enter); card.addEventListener("mouseleave", leave);
     card.addEventListener("focus", enter); card.addEventListener("blur", leave);
-    const iv = setInterval(() => { const el = f(); if (el && !el.dataset.bound) { el.dataset.bound = 1; el.addEventListener("load", onLoad); } }, 500);
-    return () => { clearInterval(iv); card.removeEventListener("mouseenter", enter); card.removeEventListener("mouseleave", leave); card.removeEventListener("focus", enter); card.removeEventListener("blur", leave); };
+    return () => { clearTimeout(warm); clearTimeout(t); card.removeEventListener("mouseenter", enter); card.removeEventListener("mouseleave", leave); card.removeEventListener("focus", enter); card.removeEventListener("blur", leave); };
   }, []);
   return (
     <div className="cx-mail" ref={ref}>
       <img src="assets/contexto/cover-mail.webp" alt="" loading="lazy" />
-      {mounted ? <iframe ref={frame} className={"cx-mail-live" + (on ? " is-on" : "")} src="prototypes/contexto/index.html?embed&scene=mail&tour=scene&wait" title="Contexto prototype" tabIndex="-1" aria-hidden="true"></iframe> : null}
+      <video ref={vid} className={"cx-mail-vid" + (shown ? " is-on" : "")} src="assets/contexto/cx-mail.mp4" muted playsInline loop preload="none" aria-hidden="true" tabIndex="-1"></video>
     </div>
   );
 }
