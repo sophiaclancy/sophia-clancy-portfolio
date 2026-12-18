@@ -108,3 +108,9 @@ html body .sb-main .wcard:hover .card-tag{background:rgba(42,37,32,.1)}
 /* ants set up after a page transition fade in instead of popping */
 html.ants-late [data-ants] .ant,html.ants-late [data-ants] .ant-team{animation:m-ants-in .4s cubic-bezier(.5,0,0,1) both}
 @keyframes m-ants-in{from{opacity:0}}
+
+/* Dec 18: the sidebar stays put between tabs, no fade or slide */
+::view-transition-group(sb),::view-transition-old(sb),::view-transition-new(sb){animation:none!important}
+::view-transition-old(sb){display:none}
+::view-transition-old(sb):only-child{display:block;animation:m-out 140ms cubic-bezier(.5,0,0,1) both!important}
+::view-transition-new(sb):only-child{animation:m-fade-in 360ms cubic-bezier(.5,0,0,1) 110ms both!important}

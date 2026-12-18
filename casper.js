@@ -48,7 +48,11 @@
     host.appendChild(stage);
     var bug = stage.querySelector(".cp-bug"), bubble = stage.querySelector(".cp-bubble");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var W = 60, x = 10, dir = 1, state = "walk", timer = rnd(3000, 6000), li = 0, last = performance.now(), hideAt = 0;
+    var saved = null; try { saved = JSON.parse(sessionStorage.getItem("casper")); } catch (e) {}
+    // Same spot on every page: pick up where he was on the last tab, and only say hi once per visit.
+    var W = 60, x = saved ? saved.x : 10, dir = saved ? saved.dir : 1, state = "walk", timer = rnd(3000, 6000), li = saved ? 1 : 0, last = performance.now(), hideAt = 0, savedAt = 0;
+    function save() { try { sessionStorage.setItem("casper", JSON.stringify({ x: x, dir: dir })); } catch (e) {} }
+    addEventListener("pagehide", save);
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function say(text) {
       bubble.textContent = text; bubble.classList.add("is-on");
@@ -57,7 +61,8 @@
     var order = [];
     function nextLine() { if (li === 0) { li++; return say(LINES[0]); } if (!order.length) { order = LINES.slice(1); for (var k = order.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[r]; order[r] = t; } } say(order.pop()); li++; }
     bug.addEventListener("click", function () { state = "talk"; timer = 3600; nextLine(); });
-    setTimeout(nextLine, 1200);
+    if (!saved) setTimeout(nextLine, 1200);
+    bug.style.transform = "translateX(" + x + "px)"; bug.firstChild.style.transform = "scaleX(" + dir + ")";
 
     function frame(now) {
       var dt = Math.min(64, now - last); last = now;
@@ -74,6 +79,7 @@
       var bw = bubble.offsetWidth, bx = Math.max(0, Math.min(stage.clientWidth - bw, x + W / 2 - bw / 2));
       bubble.style.transform = "translateX(" + bx + "px)";
       bubble.style.setProperty("--tail", (x + W / 2 - bx) + "px");
+      if (now - savedAt > 400) { savedAt = now; save(); }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
