@@ -1119,3 +1119,6 @@ html body .pl-flow img.pl-bgimg{
   -webkit-mask-image:linear-gradient(to right,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px)),linear-gradient(to bottom,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px))!important;
   mask-image:linear-gradient(to right,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px)),linear-gradient(to bottom,transparent 4px,#000 60px,#000 calc(100% - 60px),transparent calc(100% - 4px))!important;
   clip-path:none}
+/* hidden prototype: skip painting it entirely when it isn't showing (it stays loaded for an instant hover) */
+.cx-mail-live{visibility:hidden;transition:opacity .35s cubic-bezier(.5,0,0,1),visibility 0s .35s}
+.cx-mail-live.is-on{visibility:visible;transition:opacity .35s cubic-bezier(.5,0,0,1),visibility 0s}

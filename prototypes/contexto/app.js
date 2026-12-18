@@ -299,7 +299,17 @@
     const c = $("#cursor"); c.hidden = false; c.style.left = "900px"; c.style.top = "700px";
     const W = (ms) => new Promise((r) => setTimeout(r, ms));
     const click = async (get) => { for (let k = 0; k < 40 && !get(); k++) await W(150); const el = get(); if (!el) return; const b = rel(el); c.style.left = b.x + b.w * 0.5 + "px"; c.style.top = b.y + b.h * 0.6 + "px"; await W(850); c.classList.add("click"); await W(120); c.classList.remove("click"); el.click(); };
-    (async () => {
+    // ?wait: stay loaded and still until the page sends {cx:"play"} (the homepage card keeps this iframe mounted,
+    // so hovering never has to load a whole page). {cx:"rest"} resets it, a beat later, when the page is idle.
+    const WAIT = Q.has("wait");
+    let started = false, resetT = 0;
+    if (WAIT) addEventListener("message", (e) => {
+      const m = e.data && e.data.cx;
+      if (m === "play") { clearTimeout(resetT); resetT = 0; if (!started) run(); }
+      // rest: nothing. The hidden tour finishes on its own, reloads once at the end and waits for the next hover.
+    });
+    const run = async () => {
+      started = true;
       for (const s of TOUR === "scene" ? [scene] : ORDER) {
         if (scene !== s) show(s);
         if (s === "form") { await click(() => $("#inlAcc")); await W(2200); continue; }
@@ -310,6 +320,7 @@
       }
       await W(TOUR === "scene" ? 1500 : 0);
       if (TOUR !== "once") location.reload();
-    })();
+    };
+    if (!WAIT) run();
   }
 })();

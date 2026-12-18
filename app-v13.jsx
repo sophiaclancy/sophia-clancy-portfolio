@@ -384,21 +384,35 @@ function NbLiveCover() {
 }
 
 function CxLiveCover() {
-  const ref = React.useRef(null);
-  const [live, setLive] = React.useState(false);
-  const [ready, setReady] = React.useState(false);
+  // The prototype stays mounted (loaded once, when the page is idle) and just gets play/rest messages,
+  // same as Notability: mounting a whole page on hover was a ~350ms freeze right under the cursor.
+  const ref = React.useRef(null), frame = React.useRef(null);
+  const [mounted, setMounted] = React.useState(false);
+  const [on, setOn] = React.useState(false);
+  React.useEffect(() => {
+    if (NX_TOUCH) return;
+    const go = () => setMounted(true), ric = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+    const t = setTimeout(() => ric(go, { timeout: 3000 }), 1500);
+    return () => clearTimeout(t);
+  }, []);
   React.useEffect(() => {
     const card = ref.current && ref.current.closest(".wcard"); if (!card) return;
     const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const on = () => { if (!reduced) setLive(true); }, off = () => { setLive(false); setReady(false); };
-    card.addEventListener("mouseenter", on); card.addEventListener("mouseleave", off);
-    card.addEventListener("focus", on); card.addEventListener("blur", off);
-    return () => { card.removeEventListener("mouseenter", on); card.removeEventListener("mouseleave", off); card.removeEventListener("focus", on); card.removeEventListener("blur", off); };
+    let hovered = false;
+    const send = (cx) => { try { frame.current && frame.current.contentWindow.postMessage({ cx }, "*"); } catch (e) {} };
+    const enter = () => { if (reduced) return; hovered = true; setMounted(true); setOn(true); send("play"); };
+    const leave = () => { hovered = false; setOn(false); send("rest"); };
+    // the tour reloads itself when it finishes: keep playing if the card is still hovered
+    const f = () => frame.current, onLoad = () => { if (hovered) send("play"); };
+    card.addEventListener("mouseenter", enter); card.addEventListener("mouseleave", leave);
+    card.addEventListener("focus", enter); card.addEventListener("blur", leave);
+    const iv = setInterval(() => { const el = f(); if (el && !el.dataset.bound) { el.dataset.bound = 1; el.addEventListener("load", onLoad); } }, 500);
+    return () => { clearInterval(iv); card.removeEventListener("mouseenter", enter); card.removeEventListener("mouseleave", leave); card.removeEventListener("focus", enter); card.removeEventListener("blur", leave); };
   }, []);
   return (
     <div className="cx-mail" ref={ref}>
       <img src="assets/contexto/cover-mail.webp" alt="" loading="lazy" />
-      {live ? <iframe className={"cx-mail-live" + (ready ? " is-on" : "")} src="prototypes/contexto/index.html?embed&scene=mail&tour=scene" title="Contexto prototype" tabIndex="-1" aria-hidden="true" onLoad={() => setTimeout(() => setReady(true), 350)}></iframe> : null}
+      {mounted ? <iframe ref={frame} className={"cx-mail-live" + (on ? " is-on" : "")} src="prototypes/contexto/index.html?embed&scene=mail&tour=scene&wait" title="Contexto prototype" tabIndex="-1" aria-hidden="true"></iframe> : null}
     </div>
   );
 }
