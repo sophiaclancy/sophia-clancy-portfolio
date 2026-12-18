@@ -1098,7 +1098,7 @@ html body .pl-flow.is-waiting .pl-item{opacity:0}
 html body .sf-farm .sf-col::before{font-family:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:11px!important;letter-spacing:.07em!important}
 
 /* Dec 18: Play tiles use her picked images instead of painted fields */
-html body .pl-flow img.pl-bgimg{object-fit:cover;filter:none!important}
+html body .pl-flow img.pl-bgimg{object-fit:cover;filter:saturate(1.18)!important}
 /* Dec 18: one ant colony across the whole Play grid (ants.js initNet); the layer is the grid's sibling */
 html body .pl-flow[data-ant-net]{position:relative}
 html body :has(>.pl-flow[data-ant-net]){position:relative}
