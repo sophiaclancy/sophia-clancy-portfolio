@@ -14,21 +14,59 @@
   };
   addEventListener("scroll", spy, { passive: true }); spy();
 
-  // live demos load only when they come into view (each is the real prototype on a self-playing tour)
+  // Demos: each self-playing tour is a recording of the real prototype (assets/reels). A video decodes off the
+  // main thread, so scrolling past one never stalls the page the way loading a live prototype did.
+  // They play only while on screen. A demo without a recording falls back to the live prototype.
+  const REELS = { asus: ["kickoff", "build", "decide", "review"], nb: ["survey", "profile", "session"], nbloop: ["survey", "content", "goals", "session", "timer"], cx: ["mail", "views", "search", "form"] };
+  const reelFor = (src, inLoop) => {
+    if (!src) return null; const q = new URLSearchParams(src.split("?")[1] || ""), t = q.get("tour");
+    if (src.includes("prototypes/asus/") && REELS.asus.includes(t)) return "asus-" + t;
+    if (src.includes("prototypes/notability/")) { const k = inLoop ? "nbloop" : "nb"; if (REELS[k].includes(t)) return k + "-" + t; }
+    if (src.includes("prototypes/contexto/") && t === "scene" && REELS.cx.includes(q.get("scene"))) return "cx-" + q.get("scene");
+    return null;
+  };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vio = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } if (!reduced) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
+    else v.pause();
+  }), { rootMargin: "200px" });
+  window.CbReel = { reelFor, vio };
+  const toVideo = (f, name) => {
+    const v = document.createElement("video");
+    v.className = "reel"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", f.title || "Prototype demo");
+    v.src = "assets/reels/" + name + ".mp4";
+    f.replaceWith(v); vio.observe(v); return v;
+  };
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; io.unobserve(e.target); }
   }), { rootMargin: "300px" });
-  document.querySelectorAll("iframe[data-src]").forEach((f) => io.observe(f));
+  document.querySelectorAll("iframe[data-src]").forEach((f) => {
+    if (f.closest(".loop")) return; // the step strip handles its own frame below
+    const name = reelFor(f.dataset.src, false);
+    if (name) toVideo(f, name); else io.observe(f);
+  });
 
   // core loop strip
   const loop = document.querySelector(".loop");
   if (loop) {
-    const btns = [...loop.querySelectorAll(".steps button")], frame = loop.querySelector("iframe"), panes = [...loop.querySelectorAll("[data-pane]")];
+    const btns = [...loop.querySelectorAll(".steps button")], panes = [...loop.querySelectorAll("[data-pane]")];
+    let frame = loop.querySelector("iframe"), vid = null;
     const show = (i) => {
       btns.forEach((b, k) => b.classList.toggle("on", k === i));
       panes.forEach((p, k) => (p.hidden = k !== i));
       const src = (loop.dataset.proto || "prototypes/notability/index.html") + "?embed&tour=" + btns[i].dataset.tour;
-      if (frame.src || frame.dataset.loaded) frame.src = src; else frame.dataset.src = src;
+      const name = reelFor(src, true);
+      // recorded step: swap the video's source (instant, no page load). Otherwise the live prototype.
+      if (name) {
+        if (!vid) { vid = document.createElement("video"); vid.className = "reel"; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "none"; vid.setAttribute("muted", ""); vid.setAttribute("playsinline", ""); frame.replaceWith(vid); vio.observe(vid); }
+        const was = vid.getAttribute("src"); vid.src = "assets/reels/" + name + ".mp4"; vid.setAttribute("aria-label", btns[i].textContent + " demo");
+        if (was) { vid.preload = "auto"; const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+        return;
+      }
+      if (vid) { vid.replaceWith(frame); vid = null; }
+      if (frame.src || frame.dataset.loaded) frame.src = src; else { frame.dataset.src = src; io.observe(frame); }
       frame.dataset.loaded = 1;
     };
     btns.forEach((b, i) => b.addEventListener("click", () => show(i)));
