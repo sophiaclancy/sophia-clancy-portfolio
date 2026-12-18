@@ -51,7 +51,7 @@ html body .sb-main .wcard:hover .card-title::after,html body .sb-main .wcard:foc
 /* Play: in-progress tile, a quiet label under the chip */
 html body .pl-flow .pl-art>.pl-soon{position:absolute!important;inset:auto!important;left:50%!important;top:66%!important;width:auto!important;height:auto!important;z-index:4;transform:translateX(-50%)!important;margin:0;padding:0;background:none;box-shadow:none;border-radius:0;font:500 11.5px/1 Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:rgba(22,32,64,.62)}
 .pl-soon i{display:none}
-html body .pl-flow .pl-item.is-soon .pl-art{filter:saturate(.75)}
+html body .pl-flow .pl-item.is-soon .pl-art{filter:none}
 html body .pl-flow .pl-item.is-soon:hover .da-field{-webkit-mask-size:100% 100%;mask-size:100% 100%}
 
 /* sidebar nav: a size up (was 12.5px) */

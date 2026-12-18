@@ -1106,3 +1106,11 @@ html body :has(>.pl-flow[data-ant-net]){position:relative}
 .ants-late .ant-net{animation:m-fade-in .5s cubic-bezier(.5,0,0,1) both}
 .ant-net .ant{transition:opacity .3s cubic-bezier(.5,0,0,1)}
 .ant-net .ant.is-under{opacity:0}
+/* Dec 18: Play tiles fade out evenly on all four sides (the homepage blob has a flat, sharper top), and sit a bit closer */
+html body .pl-flow img.pl-bgimg{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent)!important;
+  mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent)!important;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+html body .pl-grid.pl-flow{column-gap:14px}
+html body .pl-flow .pl-item{margin:0 0 12px!important}
+html body .pl-flow img.pl-bgimg{clip-path:inset(2px)}
