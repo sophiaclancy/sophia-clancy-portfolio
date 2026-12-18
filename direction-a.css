@@ -1093,3 +1093,6 @@ html body .abn-hi{margin-top:24px!important}
 .sb-now.is-night .sb-now-ic svg{transition:transform .5s cubic-bezier(.5,0,0,1)}
 .sb-now.is-night:hover .sb-now-ic svg{transform:rotate(-24deg)}
 html body .pl-flow.is-waiting .pl-item{opacity:0}
+
+/* Dec 17: footer Pages / Contact labels in the nav font */
+html body .sf-farm .sf-col::before{font-family:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:11px!important;letter-spacing:.07em!important}

@@ -69,7 +69,7 @@
     edge: function (host) {
       var tgt = host.querySelector(host.dataset.antsTarget || ".device, img");
       function path() { var r = rel(host, tgt, 1); return build([[r.x, r.y + r.h * .9], [r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h * .9]], false); }
-      return [walker(host, path, { speed: 22, start: 40, size: 18 }), walker(host, path, { speed: 19, start: 260, size: 16 }), walker(host, path, { speed: 24, start: 520, size: 17 })];
+      return [walker(host, path, { speed: 22, start: 40, size: 18 }), walker(host, path, { speed: 19, start: 260, size: 16 }), walker(host, path, { speed: 24, start: 520, size: 17 }), walker(host, path, { speed: 21, start: 140, size: 15 }), walker(host, path, { speed: 18, start: 380, size: 17 }), walker(host, path, { speed: 23, start: 660, size: 16 }), walker(host, path, { speed: 20, start: 820, size: 15 })];
     },
     // ASUS: a loose loop around the lockup
     logo: function (host) {
@@ -80,7 +80,7 @@
     // ASUS (productive friction): a disciplined single file. Evenly spaced, same speed, no pauses,
     // marching a closed square-wave (zigzag) loop around the logo with crisp 90-degree turns.
     march: function (host) {
-      var tgt = host.querySelector(host.dataset.antsTarget || ".cb-asus-logo"), N = 6, L0 = 0;
+      var tgt = host.querySelector(host.dataset.antsTarget || ".cb-asus-logo"), N = 10, L0 = 0;
       function path() {
         var b = rel(host, tgt, 0), x0 = b.x + b.w * .033 - 18, x1 = b.x + b.w * .966 + 18, yt = b.y + b.h * .28 - 18, yb = b.y + b.h * .694 + 18;
         var teeth = 6, step = (x1 - x0) / teeth, d = 12, pts = [];
@@ -107,14 +107,14 @@
         pts.push([b.x + b.w + 40, b.y - 14]);
         return build(pts, false);
       }
-      return [walker(host, path, { speed: 20, start: 0, size: 17, onStop: press }), walker(host, path, { speed: 17, start: 120, size: 15, onStop: press })];
+      return [walker(host, path, { speed: 20, start: 0, size: 17, onStop: press }), walker(host, path, { speed: 17, start: 120, size: 15, onStop: press }), walker(host, path, { speed: 19, start: 60, size: 16, onStop: press }), walker(host, path, { speed: 15, start: 200, size: 14, onStop: press })];
     },
     // Partake: five ants carrying one cookie together, slowly across the bottom
     cookie: function (host) {
       var team = document.createElement("div"); team.className = "ant-team";
       team.innerHTML = '<svg class="ant-cookie" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.4" fill="#E9C99A"/><circle r="10.4" fill="none" stroke="#D4AE78" stroke-width=".9"/><circle r="8.3" fill="#F7EEE4"/><circle r="8.3" fill="none" stroke="#EADBCB" stroke-width=".6"/><g stroke-width="1.5" stroke-linecap="round"><path d="M-4.6 -3.4 l1.6 -.9" stroke="#E86A8E"/><path d="M1.6 -5.4 l1.4 1" stroke="#5DB0E6"/><path d="M4.4 -1 l.3 1.7" stroke="#F2C94C"/><path d="M-1.2 .2 l1.6 .6" stroke="#8FD18A"/><path d="M-5.2 2.4 l.8 1.5" stroke="#B58BE0"/><path d="M2.4 3.8 l1.6 -.5" stroke="#E86A8E"/><path d="M-1.6 5.4 l1.5 .5" stroke="#5DB0E6"/><path d="M-2.4 -6 l1.3 -.6" stroke="#F2C94C"/><path d="M5.6 -4 l.9 1.2" stroke="#8FD18A"/><path d="M-6.4 -.4 l.4 1.6" stroke="#5DB0E6"/><path d="M.4 -2.6 l1.4 -.7" stroke="#B58BE0"/><path d="M5.2 2 l.4 1.6" stroke="#F2C94C"/></g><path d="M-6.6 -5.8 A9 9 0 0 1 -.6 -8.4" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
       host.appendChild(team);
-      var SPOTS = [[-8, -15], [8, -15], [-17, 0], [17, 0], [0, 17]], ants = SPOTS.map(function (p) { var a = makeAnt(team, 16); var h = 8 * SCALE, k = SCALE * .92; a.style.left = (p[0] * k - h) + "px"; a.style.top = (p[1] * k - h) + "px"; return a; });
+      var SPOTS = [[-8, -15], [8, -15], [-17, 0], [17, 0], [-9, 15], [9, 15]], ants = SPOTS.map(function (p) { var a = makeAnt(team, 16); var h = 8 * SCALE, k = SCALE * .92; a.style.left = (p[0] * k - h) + "px"; a.style.top = (p[1] * k - h) + "px"; return a; });
       var s = -1, path = null;
       return [{
         reset: function () { var w = host.clientWidth, h = host.clientHeight, y = h - Math.max(26, h * .06); path = build([[-60, y], [w * .3, y - 8], [w * .6, y + 4], [w + 60, y - 6]], false); s = s < 0 ? path.L * .3 : Math.min(s, path.L); },
