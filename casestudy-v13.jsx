@@ -99,7 +99,7 @@ function Page() {
           <nav className="v12-nav">
             <a href={HOMEW}>work</a>
             <a href="About.html">about</a>
-            <a href="https://drive.google.com/file/d/1GIows9LH66bg54ZCnIzIRnhw2FW8bAw-/view?usp=sharing" target="_blank" rel="noopener">resume</a>
+            <a href="https://drive.google.com/file/d/1Q8NbFRRwf8xR1sJ7CrwNsvrf8umipCL0/view?usp=sharing" target="_blank" rel="noopener">resume</a>
           </nav>
         </div>
       </header>

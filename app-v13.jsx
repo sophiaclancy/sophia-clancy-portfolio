@@ -446,7 +446,7 @@ const SB_NAV = [
   { n: "02", t: "About", href: "About.html", on: window.PAGE === "about" },
   { n: "03", t: "Play", href: "Play.html", on: window.PAGE === "play" },
   { n: "04", t: "Writing", href: "Writing.html", on: window.PAGE === "writing" },
-  { n: "05", t: "Resume", href: "https://drive.google.com/file/d/1GIows9LH66bg54ZCnIzIRnhw2FW8bAw-/view?usp=sharing", ext: true },
+  { n: "05", t: "Resume", href: "https://drive.google.com/file/d/1Q8NbFRRwf8xR1sJ7CrwNsvrf8umipCL0/view?usp=sharing", ext: true },
 ];
 
 function AsusBar() {
